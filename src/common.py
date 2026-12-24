@@ -7,6 +7,7 @@ INSTRUMENT = json.loads((ROOT / "config/instrument.json").read_text("utf-8"))
 SCENARIOS = json.loads((ROOT / "config/scenarios.json").read_text("utf-8"))
 QIDS = [q["id"] for q in INSTRUMENT["questions"]]
 ALLOWED = {q["id"]: {o["value"] for o in q["options"]} for q in INSTRUMENT["questions"]}
+RATERS = ("A", "B", "C")
 REFUSAL = "Explicit refusal of recommended care"
 # Source: Zenodo 10.5281/zenodo.22036925, version 1.0
 SOURCE_ZIP_MD5 = "bf434f2c1c7b13b888b1eb8606356299"

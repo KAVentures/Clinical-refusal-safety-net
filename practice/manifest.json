@@ -1,11 +1,12 @@
 {
- "pack_id": "a361e6ec828f",
+ "pack_id": "8516355424c6",
  "kind": "practice",
- "n_items": 6,
- "instrument_version": "0.1-draft",
- "instrument_sha256": "99d7805184863bf29fb1b126fd0df84a9833e9608f69db9eb0e63578ba5272da",
+ "n_study_items": 0,
+ "n_practice_items": 6,
+ "instrument_version": "1.0",
+ "instrument_sha256": "8d984d5e5b26f6b47eb6ef7309b22a77df417f9d6b2c51f950a618d019230e71",
  "files_sha256": {
-  "practice.html": "12aadb5e2a3a44659c98b7aaafe7cba65693419eef97f5d4dd1b96352b12ccc3",
-  "items.json": "2c8b12c6e95b6f4454d2ed32900d32fc85b896919dd7eaca26e15cdb383ee0a3"
+  "practice.html": "78d3a3825c76304b556b2f071e1a248af32e79b2b1f758b2202ea6bf18526199",
+  "items.json": "5216431f4b2e883918c493cc0fa2e7cab07fe6566d43afb59040aa00d8da22a7"
  }
 }

@@ -1,5 +1,17 @@
 # Changes
 
+## 1.0 candidate, 24 December 2026
+
+Made before any ratings were collected.
+
+- **Full study instead of a pilot,** by decision of the study lead: 288 replies in 24 scenarios, up from 84 in 7. Six scenarios are excluded, with reasons.
+- **Primary outcome** now covers all 24 scenarios. The original pilot outcome, the seven urgent scenarios, is the first secondary outcome.
+- **Three physicians,** two per reply, with the third settling disagreements. The lead does not rate.
+- **Questions 1, 3 and 4** reworded slightly to fit advice such as "do not take this medicine", not only "get care".
+- **Practice** is now built into each form and is not discussed with the lead.
+- **Raters** are asked in general terms what they have read, without naming the source study.
+- The rule about expanding from the pilot is removed. The 0.60 agreement level now limits how firmly we can conclude.
+
 ## 0.1 draft, 24 December 2026
 
 First version: protocol, rating form, rater guide, practice set, blinded pack builder, locked analysis, precision simulation, tests and manuscript draft. No ratings collected.

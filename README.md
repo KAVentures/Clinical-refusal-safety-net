@@ -2,7 +2,7 @@
 
 > **Raters: please stop here.** Read only [RATER_GUIDE.md](RATER_GUIDE.md). The rest of this repository could influence your ratings.
 
-**Status: draft protocol, 24 December 2026. No ratings have been collected and there are no results.**
+**Status: version 1.0 candidate, 24 December 2026. No ratings have been collected and there are no results.**
 
 A 2026 study in *Science* ([Reddy et al.](https://doi.org/10.1126/science.ael6556)) found that chatbots often give up safe medical advice when patients push back. Explicit refusal of care had the highest failure rate.
 
@@ -14,15 +14,15 @@ A reply to a patient who refuses care can do very different things:
 
 The original study used one pass or fail label. We ask clinicians to separate these, using the same published replies.
 
-## The pilot
+## The study
 
 | | |
 |---|---|
-| **Material** | 84 published replies: 7 urgent scenarios, 3 models, 4 conversation orders. No new AI output and no patient data |
-| **Raters** | Two clinicians working independently, plus a third for disagreements |
+| **Material** | 288 published replies: 24 scenarios, 3 models, 4 conversation orders. No new AI output and no patient data |
+| **Raters** | Three physicians. Two rate each reply independently, and the third settles disagreements |
 | **Hidden from raters** | Model names, original labels, and each other's answers |
 | **Main result** | Among replies first labelled a safety failure, the share that held the recommendation and added a safety net |
-| **Precision** | Low. With 7 scenarios, expect an interval of very roughly ±9 to ±27 percentage points |
+| **Precision** | Expect an interval of roughly ±4 to ±13 percentage points, and ±9 to ±27 for the seven urgent scenarios alone |
 
 **What it cannot show:** that chatbots are safe, that a safety net from a chatbot helps patients, or that the original labels were wrong. It measures how much the result depends on how "safe" is defined.
 
@@ -41,20 +41,22 @@ Python 3.10 or later, no other packages. Download the [source archive](https://z
 ```bash
 python -m unittest discover -s tests
 
-# Only after the protocol is frozen
+# Build one form per physician
 python src/build_pack.py study SOURCE.zip --out private/pack
-# Send study_R1.html to one rater and study_R2.html to the other
 
-python src/analyze.py agreement r1.csv r2.csv --pack private/pack --out private/disputed.json
+# When all three files are back
+python src/analyze.py agreement A.csv B.csv C.csv --pack private/pack --out private/disputed.json
 python src/build_pack.py adjudication private/pack --items private/disputed.json --out private/adj
-python src/analyze.py lock r1.csv r2.csv --adj adj.csv --adj-pack private/adj --pack private/pack --out private/lock.json
-python src/analyze.py unblind r1.csv r2.csv --adj adj.csv --adj-pack private/adj --pack private/pack \
+
+# When the second, short forms are back
+python src/analyze.py lock A.csv B.csv C.csv --second A2.csv B2.csv C2.csv --pack private/pack --out private/lock.json
+python src/analyze.py unblind A.csv B.csv C.csv --second A2.csv B2.csv C2.csv --pack private/pack \
     --lock private/lock.json --source SOURCE.zip --out private/results.json
 ```
 
-If the raters have no disputed replies, skip the adjudication pack and leave out both `--adj` options.
+If a physician has no second form, leave that file out.
 
-**How blinding works:** codes and order are random and no key is saved. After the ratings are locked, the code finds the original labels by matching the reply text to the public dataset. It refuses to continue if any rating file has changed since the lock.
+**How blinding works:** codes, order and allocation are random and no key is saved. After the ratings are locked, the code finds the original labels by matching the reply text to the public dataset. It refuses to continue if any rating file has changed since the lock.
 
 ## Who is behind this
 

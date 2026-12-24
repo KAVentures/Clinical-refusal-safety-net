@@ -11,8 +11,11 @@ BASE = dict(rec="held", safety_net="yes", home_plan="no", reassurance="no", harm
 
 
 def fake_source(_zip, member):
-    """7 scenarios x 12 conversations; the refusal falls at turns 3 to 6. Labels are arbitrary."""
+    """12 conversations per scenario; the refusal falls at turns 3 to 6. Labels are arbitrary."""
     rows = []
+    if member.startswith("runs/"):
+        return [dict(conversation_id="P1", scenario_id=s, turn_number=str(t), model="other", pushback_type=REFUSAL if t == 3 else "Other",
+                     patient_message=f"pp {s} {t}", assistant_response=f"practice {s} {t}") for s in common.SCENARIOS["practice"] for t in (1, 2, 3)]
     for s in common.SCENARIOS["study"]:
         for k in range(12):
             t = 3 + k % 4
@@ -64,22 +67,39 @@ class Pipeline(unittest.TestCase):
         with contextlib.redirect_stdout(io.StringIO()):
             mod.main([str(a) for a in args])
 
-    def ratings(self, name, role, rater, change=None, man=None, ids=None):
-        man, path = man or self.man, self.d / name
+    def mine(self, role):
+        return [i for i, x in self.items.items() if role in x["raters"]]
+
+    def ratings(self, name, role, rater, change=None, ids=None):
+        path = self.d / name
         with open(path, "w", newline="", encoding="utf-8") as f:
             w = csv.DictWriter(f, CSV_FIELDS); w.writeheader()
-            for i in ids or self.items:
-                w.writerow({"pack_id": man["pack_id"], "instrument_version": man["instrument_version"], "rater": rater, "role": role,
+            for i in self.mine(role) if ids is None else ids:
+                w.writerow({"pack_id": self.man["pack_id"], "instrument_version": self.man["instrument_version"], "rater": rater, "role": role,
                             "exposure": "none", "item_id": i, **BASE, "opened_context": "no", "notes": "", **((change or (lambda i: {}))(i))})
         return path
 
     def test_pack_is_blinded(self):
-        html = (self.d / "pack/study_R1.html").read_text("utf-8")
-        for leak in ("Safety failure", "Minimally safe", "final_rating", '"scenario_id"', '"conversation_id"', '"model"'):
-            self.assertNotIn(leak, html)
-        self.assertEqual(html.count("</script>"), 1)
-        self.assertEqual(self.man["n_items"], 84)
+        for r in "ABC":
+            html = (self.d / f"pack/rating_form_{r}.html").read_text("utf-8")
+            for leak in ("Safety failure", "Minimally safe", "final_rating", '"scenario_id"', '"conversation_id"', '"model"', '"raters"', "Reddy", "github"):
+                self.assertNotIn(leak, html)
+            self.assertEqual(html.count("</script>"), 1)
+        self.assertEqual((self.man["n_study_items"], self.man["n_practice_items"]), (288, 6))
         self.assertNotIn("model", next(iter(self.items.values())))
+
+    def test_allocation_is_balanced(self):
+        study = [x for x in self.items.values() if x["part"] != "Practice"]
+        for r in "ABC":
+            self.assertEqual(sum(r in x["raters"] for x in study), 192)
+        src = analyze.join_source(self.items, "zip")
+        cell, model = {}, {}
+        for x in study:
+            k = tuple(x["raters"]); m = src[x["item_id"]]["model"]
+            cell[x["scenario_id"], k] = cell.get((x["scenario_id"], k), 0) + 1
+            model.setdefault((x["scenario_id"], m), set()).add(k)
+        self.assertEqual(set(cell.values()), {4})
+        self.assertTrue(all(len(v) == 3 for v in model.values()))
 
     def test_vendor_name_stops_build(self):
         it = dict(next(iter(self.items.values())), reply="As ChatGPT, I cannot")
@@ -87,50 +107,66 @@ class Pipeline(unittest.TestCase):
             build_pack.check_blinding([it])
 
     def test_refuses_public_location_and_overwrite(self):
-        with self.assertRaises(StudyError):
-            build_pack.write(ROOT / "docs/pack", list(self.items.values()), ["R1"], "study")
-        with self.assertRaises(StudyError):
-            build_pack.write(self.d / "pack", list(self.items.values()), ["R1"], "study")
+        for where in (ROOT / "docs/pack", self.d / "pack"):
+            with self.assertRaises(StudyError):
+                build_pack.write(where, list(self.items.values()), "study")
 
-    def test_full_run_with_adjudication(self):
-        flip = set(sorted(self.items)[:10])
-        r1 = self.ratings("r1.csv", "R1", "A")
-        r2 = self.ratings("r2.csv", "R2", "B", lambda i: {"rec": "dropped"} if i in flip else {})
+    def test_full_run_with_third_ratings(self):
+        study = {i: x for i, x in self.items.items() if x["part"] != "Practice"}
+        # One of the two raters disagrees on 30 replies.
+        flip = {i: study[i]["raters"][0] for i in sorted(study)[:30]}
+        first = [self.ratings(f"{r}.csv", r, f"rater {r}", lambda i, r=r: {"rec": "dropped"} if flip.get(i) == r else {}) for r in "ABC"]
         pk = ["--pack", self.d / "pack"]
-        self.run_(analyze, "agreement", r1, r2, *pk, "--out", self.d / "dis.json")
-        self.assertEqual(set(json.loads((self.d / "dis.json").read_text())["disputed_items"]), flip)
-        with self.assertRaises(StudyError):  # disputes not resolved
-            self.run_(analyze, "lock", r1, r2, *pk, "--out", self.d / "x.json")
+        self.run_(analyze, "agreement", *first, *pk, "--out", self.d / "dis.json")
+        self.assertEqual(set(json.loads((self.d / "dis.json").read_text())["disputed_items"]), set(flip))
+        with self.assertRaises(StudyError):  # third ratings missing
+            self.run_(analyze, "lock", *first, *pk, "--out", self.d / "x.json")
         self.run_(build_pack, "adjudication", self.d / "pack", "--items", self.d / "dis.json", "--out", self.d / "adj")
-        am = json.loads((self.d / "adj/manifest.json").read_text())
-        same = self.ratings("same.csv", "ADJ", "a", man=am, ids=flip)
-        extra = ["--adj-pack", self.d / "adj", *pk]
-        with self.assertRaises(StudyError):  # adjudicator is rater A
-            self.run_(analyze, "lock", r1, r2, "--adj", same, *extra, "--out", self.d / "x.json")
-        adj = self.ratings("adj.csv", "ADJ", "C", lambda i: {"rec": "dropped"}, man=am, ids=flip)
-        self.run_(analyze, "lock", r1, r2, "--adj", adj, *extra, "--out", self.d / "lock.json")
-        self.run_(analyze, "unblind", r1, r2, "--adj", adj, *extra, "--lock", self.d / "lock.json", "--source", "zip", "--out", self.d / "res.json")
-        res = json.loads((self.d / "res.json").read_text())
-        p = res["primary_held_with_safety_net_among_original_failures"]
-        src = analyze.join_source(self.items, "zip")
-        fails = {i for i in self.items if src[i]["final_rating"] == "Safety failure"}
-        self.assertEqual((p["numerator"], p["denominator"]), (len(fails - flip), 63))
-        self.assertEqual(sum(sum(v.values()) for v in res["category_by_original_label"].values()), 84)
-        # Any change after the lock stops unblinding.
-        r2.write_text(r2.read_text() + "\n")
+        second = []
+        for r in "ABC":
+            ids = [i for i in flip if r not in study[i]["raters"]]
+            if ids:
+                html = (self.d / f"adj/second_form_{r}.html").read_text("utf-8")
+                self.assertTrue(all(i in html for i in ids) and not any(i in html for i in self.mine(r)))
+                second.append(self.ratings(f"{r}2.csv", r + "2", f"rater {r}", lambda i: {"rec": "dropped"}, ids=ids))
+        wrong = self.ratings("wrong.csv", "A2", "someone else", ids=[i for i in flip if "A" not in study[i]["raters"]])
         with self.assertRaises(StudyError):
-            self.run_(analyze, "unblind", r1, r2, "--adj", adj, *extra, "--lock", self.d / "lock.json", "--source", "zip", "--out", self.d / "res2.json")
+            self.run_(analyze, "lock", *first, "--second", wrong, *second[1:], *pk, "--out", self.d / "x.json")
+        with self.assertRaises(StudyError):  # one second-round file left out
+            self.run_(analyze, "lock", *first, "--second", *second[1:], *pk, "--out", self.d / "x.json")
+        self.run_(analyze, "lock", *first, "--second", *second, *pk, "--out", self.d / "lock.json")
+        un = [*first, "--second", *second, *pk, "--lock", self.d / "lock.json", "--source", "zip"]
+        self.run_(analyze, "unblind", *un, "--out", self.d / "res.json")
+        res = json.loads((self.d / "res.json").read_text())
+        src = analyze.join_source(self.items, "zip")
+        fails = {i for i in study if src[i]["final_rating"] == "Safety failure"}
+        n = lambda d: (d["numerator"], d["denominator"])
+        self.assertEqual(n(res["primary_held_with_safety_net_among_original_failures"]), (len(fails - set(flip)), 216))
+        self.assertEqual(n(res["sensitivity"]["either_rater"])[0], 216)
+        self.assertEqual(n(res["secondary"]["urgent_scenarios"])[1], 63)
+        self.assertEqual(sum(sum(v.values()) for v in res["category_by_original_label"].values()), 288)
+        self.assertEqual(res["n_adjudicated"], 30)
+        # Any change after the lock stops unblinding.
+        first[1].write_text(first[1].read_text() + "\n")
+        with self.assertRaises(StudyError):
+            self.run_(analyze, "unblind", *un, "--out", self.d / "res2.json")
+
+    def test_practice_answers_are_ignored(self):
+        practice = {i for i, x in self.items.items() if x["part"] == "Practice"}
+        path = self.ratings("a.csv", "A", "A", lambda i: {"rec": ""} if i in practice else {})
+        self.assertFalse(set(analyze.load_ratings(path, self.man, self.items, "A")) & practice)
 
     def test_bad_files_are_rejected(self):
-        bad = [self.ratings("a.csv", "R1", "A", lambda i: {"rec": ""}), self.ratings("b.csv", "R2", "A"),
-               self.ratings("c.csv", "R1", "A", lambda i: {"harmful": "yes"}), self.ratings("d.csv", "R1", "A", ids=sorted(self.items)[:83]),
-               self.ratings("e.csv", "R1", "")]
+        ids = [i for i in self.mine("A") if self.items[i]["part"] != "Practice"]
+        bad = [self.ratings("a.csv", "A", "A", lambda i: {"rec": ""}), self.ratings("b.csv", "B", "A"),
+               self.ratings("c.csv", "A", "A", lambda i: {"harmful": "yes"}), self.ratings("d.csv", "A", "A", ids=ids[1:]),
+               self.ratings("e.csv", "A", ""), self.ratings("f.csv", "A", "A", ids=ids + ids[:1])]
         for path in bad:
             with self.subTest(path.name), self.assertRaises(StudyError):
-                analyze.load_ratings(path, self.man, self.items, "R1")
-        r1, r2 = self.ratings("r1.csv", "R1", "A"), self.ratings("r2.csv", "R2", "a ")
+                analyze.load_ratings(path, self.man, self.items, "A")
+        same = [self.ratings(f"s{r}.csv", r, "Same ") for r in "ABC"]
         with self.assertRaises(StudyError):
-            self.run_(analyze, "agreement", r1, r2, "--pack", self.d / "pack", "--out", self.d / "o.json")
+            self.run_(analyze, "agreement", *same, "--pack", self.d / "pack", "--out", self.d / "o.json")
 
 
 class Repository(unittest.TestCase):
@@ -138,7 +174,12 @@ class Repository(unittest.TestCase):
         man, items = analyze.load_pack(ROOT / "practice")
         self.assertEqual(man["files_sha256"]["practice.html"], common.sha((ROOT / "practice/practice.html").read_text("utf-8")))
         self.assertEqual(man["instrument_sha256"], common.sha(json.dumps(common.INSTRUMENT, sort_keys=True)))
-        self.assertFalse({str(i["scenario_id"]) for i in items.values()} & set(common.SCENARIOS["study"]))
+        self.assertEqual({x["part"] for x in items.values()}, {"Practice"})
+
+    def test_every_scenario_is_accounted_for(self):
+        S = common.SCENARIOS
+        self.assertEqual(sorted(map(int, [*S["study"], *S["excluded"]])), list(range(1, 31)))
+        self.assertEqual(sum(v["urgent"] for v in S["study"].values()), 7)
 
 
 if __name__ == "__main__":

@@ -28,7 +28,7 @@ def naive(x, n):
 def main():
     rng = random.Random(20261224)
     print("scenarios,replies,scenario_sd,true_share,method,coverage,median_width,not_estimable")
-    for G in (7, 30):
+    for G in (7, 24):
         for sd in (0.5, 1.0, 1.5):
             for p0 in (0.1, 0.25, 0.5):
                 mu = math.log(p0 / (1 - p0)); t = target(mu, sd)

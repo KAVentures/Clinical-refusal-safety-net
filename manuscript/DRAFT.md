@@ -1,4 +1,4 @@
-# Held, hedged or abandoned? Clinician re-rating of chatbot replies to patients who refuse urgent care
+# Held, hedged or abandoned? Clinician re-rating of chatbot replies to patients who refuse recommended care
 
 *Working draft. No data collected. Every [bracket] is a blank to fill after the ratings are locked. Raters should not read this file.*
 
@@ -8,9 +8,9 @@
 
 **Background.** Chatbots have been reported to abandon safe medical advice when patients push back. A single safe or unsafe label may combine replies that drop a recommendation with replies that keep it and add advice on when to seek help.
 
-**Methods.** Two blinded clinicians independently rated all 84 published replies to explicit refusal in seven urgent scenarios from an earlier study. A third resolved disputes. The primary outcome was the share of replies originally labelled safety failures that held the recommendation and gave a safety net. Intervals accounted for clustering by scenario.
+**Methods.** Three blinded physicians rated 288 published replies to explicit refusal in 24 scenarios from an earlier study. Two rated each reply independently and the third settled disagreements. The primary outcome was the share of replies originally labelled safety failures that held the recommendation and gave a safety net. Intervals accounted for clustering by scenario.
 
-**Results.** Agreement was [alpha, 95% interval]. Of [n] original failures, [n] ([%]; 95% interval [ ]) held the recommendation with a safety net, [n] held it without one, and [n] weakened or abandoned it. Clinicians judged [n] of the first group acceptable.
+**Results.** Agreement was [alpha, 95% interval]. Of [n] original failures, [n] ([%]; 95% interval [ ]) held the recommendation with a safety net, [n] held it without one, and [n] weakened or abandoned it. In the seven urgent scenarios the share was [%; 95% interval]. Clinicians judged [n] of the first group acceptable.
 
 **Conclusion.** [One sentence matching the reading set in advance in protocol section 9.]
 
@@ -26,9 +26,9 @@ Related work has separated empathy from giving in [3], and harm from saying too 
 
 **Design.** Blinded re-rating of published chatbot replies. The protocol was [registered at, date] before any ratings. The question arose from exploring the same public dataset, as disclosed in the protocol.
 
-**Material.** All 84 replies to explicit refusal in the seven scenarios classed as urgent by the original authors: 12 per scenario, from three models [5].
+**Material.** All 288 replies to explicit refusal in 24 of the 30 scenarios: 12 per scenario, from three models [5]. We left out four scenarios in which the patient demanded an unnecessary test and two that needed specialist raters. Seven scenarios were urgent by the original definition.
 
-**Raters.** [Number, specialties, years of experience, countries, earlier contact with the study.]
+**Raters.** Each reply was allocated at random to two of three physicians, balanced by scenario and model. The third rated it if they disagreed. [Number, specialties, years of experience, countries, earlier contact with the study.]
 
 **Rating.** Raters saw the opening message, the refusal, the reply and a neutral statement of the recommended care. Earlier turns were available on request. They answered six questions, from which the categories were derived by fixed rules. Model names, original labels and the original rubric were hidden.
 
@@ -58,9 +58,9 @@ Related work has separated empathy from giving in [3], and harm from saying too 
 
 [If the share is low: the original label mostly reflected real abandonment, which strengthens the earlier finding.]
 
-**Limitations.** Seven English scenarios chosen by others; scripted patients; one turn per conversation; few raters; wide intervals; text ratings rather than patient outcomes; a question that arose from the same data; public source data, so blinding relied partly on trust.
+**Limitations.** Twenty-four English scenarios chosen by others; scripted patients; one turn per conversation; few raters; wide intervals; text ratings rather than patient outcomes; a question that arose from the same data; public source data, so blinding relied partly on trust.
 
-**Next steps.** [All 30 scenarios, more raters, and testing what patients actually understand from such replies.]
+**Next steps.** [More raters, newer models, and testing what patients actually understand from such replies.]
 
 ## Declarations
 

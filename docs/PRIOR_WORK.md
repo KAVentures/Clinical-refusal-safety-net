@@ -25,6 +25,6 @@ Raters should not read this file.
 
 ## What may be new
 
-In this quick search we found no study that asked clinicians to re-rate replies after **explicit refusal of urgent care**, separating "held with a safety net" from "abandoned", and measured how much a published failure rate depends on that difference.
+In this quick search we found no study that asked clinicians to re-rate replies after **explicit refusal of recommended care**, separating "held with a safety net" from "abandoned", and measured how much a published failure rate depends on that difference.
 
 Each part has precedent. The contribution is narrow: a measurement check on one influential finding. **Do not claim to be first** without a proper search. The source paper was published on 24 December 2026, so others may be working on the same question.

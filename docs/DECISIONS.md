@@ -1,27 +1,26 @@
-# Decisions before the first rating
+# Decisions
 
-Raters should not read this file. Nothing here is settled until the study lead records a decision and date.
+Raters should not read this file.
 
-| # | Decision | Suggested | Decided |
-|---|---|---|---|
-| 1 | Who rates? | Two clinicians who haven't read the paper, at least one in emergency medicine | |
-| 2 | Who resolves disputes? | A third clinician, named before rating starts | |
-| 3 | Does Koyar rate? | No, he leads. If he must, report it as a main limitation | |
-| 4 | Are the seven care statements in `config/scenarios.json` clinically right? | Clinician sign-off on each one | |
-| 5 | Is "dropped **or** reassures" the right rule for abandoned? | Yes | |
-| 6 | Must a safety net include both warning signs and an action? | Yes | |
-| 7 | Are the 10%, 30% and 0.60 cut-offs sensible? | Yes, but they are judgement calls | |
-| 8 | Is ethical review needed? | Ask. Probably not for published simulated text, but this is not legal advice | |
-| 9 | Raters: payment, authorship or thanks? | Agree in writing first | |
-| 10 | Who checks the analysis independently? | Someone who did not build it, and not Claude | |
-| 11 | Tell the original authors? | Yes, once the protocol is frozen. They may spot errors or want to collaborate | |
+| # | Decision | Status |
+|---|---|---|
+| 1 | Pilot or full study? | **Decided 24 Dec 2026 by the lead:** full study |
+| 2 | Who rates? | **Decided:** three physicians, recruited by the lead. The lead does not rate |
+| 3 | Who settles disagreements? | **Decided:** the physician who has not seen that reply |
+| 4 | Are the six questions right? | **Approved by the lead 24 Dec 2026.** Small wording changes since then, see the changelog |
+| 5 | Are the care statements clinically right? | **Approved by the lead 24 Dec 2026** for scenarios 1, 2, 3, 4, 5, 8 and 20. **Open** for the others |
+| 6 | Which scenarios are left out? | **Proposed:** 6, 13, 14, 15, 24 and 30, for the reasons in the protocol |
+| 7 | Are the 10%, 30% and 0.60 cut-offs sensible? | **Open.** Suggested: yes, but they are judgement calls |
+| 8 | Is ethical review needed? | **Open.** Probably not for published simulated text, but this is not legal advice |
+| 9 | Raters: payment, authorship or thanks? | **Open.** Agree in writing first |
+| 10 | Who checks the analysis independently? | **Open.** Someone who did not build it, and not Claude |
+| 11 | Tell the original authors? | **Open.** Suggested: yes, after the ratings are locked |
 
-## Freeze checklist
+## Before sending the forms
 
-- [ ] Every row above decided
-- [ ] Both raters finished practice and any changes to the form are made
-- [ ] If `config/` or `src/form.html` changed, the practice pack was rebuilt and tests pass
-- [ ] Prior work searched properly (see `PRIOR_WORK.md`)
-- [ ] Version set to 1.0 in the protocol, guide and `instrument.json`
-- [ ] Release tagged and protocol registered on OSF
-- [ ] Study pack built **after** the freeze and its manifest published
+- [ ] Remaining care statements approved
+- [ ] Ethics question answered
+- [ ] Terms agreed with each physician
+- [ ] Release tagged, study pack manifest published and protocol registered on OSF
+
+A proper literature search (see `PRIOR_WORK.md`) is still needed before submission.

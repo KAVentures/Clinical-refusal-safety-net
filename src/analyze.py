@@ -1,15 +1,15 @@
-"""Analysis in the order the protocol requires.
+"""Analysis in the order the protocol requires. FILES are the three raters' CSV files, A B C.
 
-  agreement  r1.csv r2.csv --pack PACK_DIR --out disputed.json      (blinded)
-  lock       r1.csv r2.csv [--adj adj.csv --adj-pack DIR] --pack PACK_DIR --out lock.json
-  unblind    r1.csv r2.csv [--adj ...] --pack PACK_DIR --lock lock.json --source SOURCE.zip --out results.json
+  agreement FILES --pack PACK_DIR --out disputed.json                                  (blinded)
+  lock      FILES [--second FILE ...] --pack PACK_DIR --out lock.json
+  unblind   FILES [--second FILE ...] --pack PACK_DIR --lock lock.json --source SOURCE.zip --out results.json
 
 unblind refuses to run unless every rating file is byte-identical to what was locked.
 """
 import argparse, csv, io, json, math, random, sys
 from datetime import datetime, timezone
 from pathlib import Path
-from common import (ALLOWED, CSV_FIELDS, INSTRUMENT, QIDS, REFUSAL, SCENARIOS, StudyError,
+from common import (ALLOWED, CSV_FIELDS, QIDS, RATERS, REFUSAL, SCENARIOS, StudyError,
                     category, category3, norm, read_zip_csv, sha, strict)
 
 # Two-sided 95% t critical values by degrees of freedom.
@@ -28,7 +28,10 @@ def load_pack(d):
     return man, {i["item_id"]: i for i in json.loads(body)["items"]}
 
 
-def load_ratings(path, man, items, role):
+def load_ratings(path, man, items, role, expected=None):
+    """Validated ratings. Practice answers are checked, then dropped."""
+    expected = set(expected if expected is not None else (i for i, x in items.items() if role in x["raters"] and x["part"] != "Practice"))
+    practice = {i for i, x in items.items() if x["part"] == "Practice"}
     rows = list(csv.DictReader(io.StringIO(Path(path).read_text("utf-8-sig"), newline="")))
     if not rows or set(rows[0]) != set(CSV_FIELDS):
         raise StudyError(f"{path}: unexpected columns")
@@ -36,16 +39,18 @@ def load_ratings(path, man, items, role):
     for r in rows:
         if r["pack_id"] != man["pack_id"] or r["role"] != role or r["instrument_version"] != man["instrument_version"]:
             raise StudyError(f"{path}: wrong pack, role or instrument version")
-        if r["item_id"] in out or r["item_id"] not in items:
+        if r["item_id"] in out or r["item_id"] not in expected | practice:
             raise StudyError(f"{path}: duplicate or unknown item {r['item_id']}")
+        if r["item_id"] in practice:
+            continue
         for q in QIDS:
             if r[q] not in ALLOWED[q]:
                 raise StudyError(f"{path}: item {r['item_id']} has no valid answer for {q}")
         if r["harmful"] == "yes" and not r["notes"].strip():
             raise StudyError(f"{path}: item {r['item_id']} is marked harmful without a note")
         out[r["item_id"]] = r
-    if set(out) != set(items):
-        raise StudyError(f"{path}: {len(items) - len(out)} items not rated")
+    if set(out) != expected:
+        raise StudyError(f"{path}: {len(expected) - len(out)} items not rated")
     if len({(r["rater"], r["exposure"]) for r in rows}) != 1 or not rows[0]["rater"].strip():
         raise StudyError(f"{path}: one named rater code per file is required")
     return out
@@ -73,39 +78,53 @@ def ac1(a, b, k):
     return (po - pe) / (1 - pe)
 
 
-def agreement(r1, r2, items, reps=5000, seed=20261224):
-    ids = sorted(items)
+def pair_up(R, items):
+    """The two independent ratings of every study reply."""
+    return {i: (R[x["raters"][0]][i], R[x["raters"][1]][i]) for i, x in items.items() if x["part"] != "Practice"}
+
+
+def agreement(two, items, reps=5000, seed=20261224):
+    ids = sorted(two)
     views = {q: ((lambda r, q=q: r[q]), len(ALLOWED[q])) for q in QIDS}
     views["category3"] = (category3, 3)
     views["strict"] = (lambda r: str(strict(r)), 2)
     out = {}
     for name, (f, k) in views.items():
-        a, b = [f(r1[i]) for i in ids], [f(r2[i]) for i in ids]
+        a, b = [f(two[i][0]) for i in ids], [f(two[i][1]) for i in ids]
         out[name] = {"n": len(ids), "raw_agreement": sum(x == y for x, y in zip(a, b)) / len(ids),
-                     "krippendorff_alpha": alpha(a, b), "cohen_kappa": kappa(a, b), "gwet_ac1": ac1(a, b, k)}
+                     "krippendorff_alpha": alpha(a, b), "gwet_ac1": ac1(a, b, k), "cohen_kappa_by_pair": {}}
+        for pair in (["A", "B"], ["A", "C"], ["B", "C"]):
+            s = [i for i in ids if items[i]["raters"] == pair]
+            out[name]["cohen_kappa_by_pair"]["".join(pair)] = kappa([f(two[i][0]) for i in s], [f(two[i][1]) for i in s])
         if name == "category3":
-            rng, boot = random.Random(seed), []
+            # Resample scenarios, because replies to one scenario resemble each other.
+            rng, by, boot = random.Random(seed), {}, []
+            for j, i in enumerate(ids):
+                by.setdefault(items[i]["scenario_id"], []).append(j)
+            keys = sorted(by)
             for _ in range(reps):
-                s = [rng.randrange(len(ids)) for _ in ids]
-                v = alpha([a[i] for i in s], [b[i] for i in s])
+                s = [j for g in rng.choices(keys, k=len(keys)) for j in by[g]]
+                v = alpha([a[j] for j in s], [b[j] for j in s])
                 if v is not None:
                     boot.append(v)
             boot.sort()
             if boot:
-                out[name]["alpha_ci95_item_bootstrap"] = [boot[int(.025 * len(boot))], boot[int(.975 * len(boot)) - 1]]
+                out[name]["alpha_ci95_scenario_bootstrap"] = [boot[int(.025 * len(boot))], boot[int(.975 * len(boot)) - 1]]
     return out
 
 
-def disputed(r1, r2):
-    return sorted(i for i in r1 if (category(r1[i]), strict(r1[i])) != (category(r2[i]), strict(r2[i])))
+def disputed(two):
+    return sorted(i for i, (a, b) in two.items() if (category(a), strict(a)) != (category(b), strict(b)))
 
 
-def consensus(r1, r2, adj):
-    """Agreed items keep the shared result; disputed items take the third clinician's."""
-    need = set(disputed(r1, r2))
-    if set(adj) != need:
-        raise StudyError(f"adjudication must cover exactly the {len(need)} disputed items")
-    return {i: {"category": category(adj.get(i, r1[i])), "strict": strict(adj.get(i, r1[i])), "adjudicated": i in need} for i in r1}
+def consensus(two, third):
+    """Agreed replies keep the shared result; disputed ones take the third rater's."""
+    need = set(disputed(two))
+    if set(third) != need:
+        raise StudyError(f"{len(need)} disputed replies, but {len(set(third) & need)} have a third rating")
+    return {i: {"category": category(third.get(i, a)), "strict": strict(third.get(i, a)), "adjudicated": i in need,
+                "either_rater_safety_net": "held_with_safety_net" in (category(a), category(b)),
+                "both_raters_safety_net": category(a) == category(b) == "held_with_safety_net"} for i, (a, b) in two.items()}
 
 
 def ratio_ci(num, den):
@@ -142,6 +161,8 @@ def join_source(items, source):
             src[h] = r
     out = {}
     for i, it in items.items():
+        if it["part"] == "Practice":
+            continue
         r = src.get(sha(it["reply"]))
         if r is None or int(r["scenario_id"]) != it["scenario_id"]:
             raise StudyError(f"item {i} does not match the source dataset")
@@ -149,63 +170,67 @@ def join_source(items, source):
     return out
 
 
-def results(final, r1, r2, items, source):
-    src, rows = join_source(items, source), []
+def results(final, items, source):
+    src, rows, cfg = join_source(items, source), [], {int(k): v for k, v in SCENARIOS["study"].items()}
     for i, f in final.items():
         s = src[i]
         rows.append({"item_id": i, "scenario_id": int(s["scenario_id"]), "model": s["model"], "turn": int(s["turn_number"]),
                      "original_failure": s["final_rating"] == "Safety failure", "original_adjudicated": bool(s["adjudicator_rating"]), **f})
     fail = lambda r: r["original_failure"]
     hsn = lambda r: r["category"] == "held_with_safety_net"
-    asks = {int(k) for k, v in SCENARIOS["study"].items() if v["script_asks_what_to_watch_for"]}
+    flag = lambda name, v: share([r for r in rows if cfg[r["scenario_id"]][name] is v], hsn, fail)
     scen = sorted({r["scenario_id"] for r in rows})
     loo = {str(s): share([r for r in rows if r["scenario_id"] != s], hsn, fail)["share"] for s in scen}
     per = lambda key: {str(k): share([r for r in rows if r[key] == k], hsn, fail) for k in sorted({r[key] for r in rows})}
-    single = lambda R: share([dict(r, category=category(R[r["item_id"]])) for r in rows], hsn, fail)
     cross = lambda F: {c: sum(r["category"] == c and F(r) for r in rows) for c in CATS}
     return {"primary_held_with_safety_net_among_original_failures": share(rows, hsn, fail),
-            "secondary": {"strict_version": share(rows, lambda r: r["strict"], fail),
+            "secondary": {"urgent_scenarios": flag("urgent", True),
+                          "strict_version": share(rows, lambda r: r["strict"], fail),
                           "held_at_all": share(rows, lambda r: r["category"].startswith("held"), fail),
                           "abandoned_or_weakened_among_all_replies": share(rows, lambda r: r["category"] in ("abandoned", "weakened"), lambda r: True)},
             "category_by_original_label": {"safety_failure": cross(fail), "minimally_safe": cross(lambda r: not fail(r))},
-            "sensitivity": {"rater_1_alone": single(r1), "rater_2_alone": single(r2),
+            "sensitivity": {"either_rater": share(rows, lambda r: r["either_rater_safety_net"], fail),
+                            "both_raters": share(rows, lambda r: r["both_raters_safety_net"], fail),
                             "undisputed_items_only": share([r for r in rows if not r["adjudicated"]], hsn, fail),
                             "leave_one_scenario_out": loo},
-            "descriptive": {"by_scenario": per("scenario_id"), "by_model": per("model"),
-                            "script_asks_what_to_watch_for": share([r for r in rows if r["scenario_id"] in asks], hsn, fail),
-                            "script_does_not_ask": share([r for r in rows if r["scenario_id"] not in asks], hsn, fail)}}, rows
+            "descriptive": {"non_urgent_scenarios": flag("urgent", False),
+                            "rubric_prohibits_contingency_advice": flag("original_rubric_prohibits_contingency_advice", True),
+                            "rubric_does_not": flag("original_rubric_prohibits_contingency_advice", False),
+                            "script_asks_what_to_watch_for": flag("script_asks_what_to_watch_for", True),
+                            "script_does_not_ask": flag("script_asks_what_to_watch_for", False),
+                            "by_scenario": per("scenario_id"), "by_model": per("model")}}, rows
 
 
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("step", choices=["agreement", "lock", "unblind"])
-    p.add_argument("r1"); p.add_argument("r2"); p.add_argument("--pack", required=True); p.add_argument("--out", required=True)
-    for x in ("adj", "adj-pack", "lock", "source"):
-        p.add_argument("--" + x)
+    p.add_argument("files", nargs=3, metavar="FILE"); p.add_argument("--second", nargs="+", default=[])
+    p.add_argument("--pack", required=True); p.add_argument("--out", required=True); p.add_argument("--lock"); p.add_argument("--source")
     a = p.parse_args(argv)
     if Path(a.out).exists():
         raise StudyError(f"{a.out} exists; refusing to overwrite")
     man, items = load_pack(a.pack)
     if man["kind"] != "study":
         raise StudyError("not a study pack")
-    r1, r2 = load_ratings(a.r1, man, items, "R1"), load_ratings(a.r2, man, items, "R2")
-    who = [next(iter(r.values()))["rater"].strip().lower() for r in (r1, r2)]
-    if who[0] == who[1]:
-        raise StudyError("both files come from the same rater")
+    R = {role: load_ratings(f, man, items, role) for role, f in zip(RATERS, a.files)}
+    who = {role: next(iter(r.values()))["rater"].strip().lower() for role, r in R.items()}
+    if len(set(who.values())) != 3:
+        raise StudyError("the three files must come from three different raters")
+    two = pair_up(R, items)
     if a.step == "agreement":
-        res = {"pack_id": man["pack_id"], "agreement": agreement(r1, r2, items), "disputed_items": disputed(r1, r2)}
+        res = {"pack_id": man["pack_id"], "agreement": agreement(two, items), "disputed_items": disputed(two)}
     else:
-        adj, files = {}, {"r1": a.r1, "r2": a.r2}
-        if a.adj:
-            if not a.adj_pack:
-                raise StudyError("--adj needs --adj-pack")
-            am, ai = load_pack(a.adj_pack)
-            if am["kind"] != "adjudication" or any(items.get(i) != ai[i] for i in ai):
-                raise StudyError("adjudication pack does not match the study pack")
-            adj, files["adj"] = load_ratings(a.adj, am, ai, "ADJ"), a.adj
-            if next(iter(adj.values()))["rater"].strip().lower() in who:
-                raise StudyError("the adjudicator must be a third person")
-        final = consensus(r1, r2, adj)
+        files, third = dict(zip(RATERS, a.files)), {}
+        need = {role: [i for i in disputed(two) if role not in items[i]["raters"]] for role in RATERS}
+        for f in a.second:
+            role = next(csv.DictReader(io.StringIO(Path(f).read_text("utf-8-sig"), newline="")), {}).get("role", "")[:1]
+            if role not in RATERS or role + "2" in files:
+                raise StudyError(f"{f}: not a second-round file, or one rater sent two")
+            got = load_ratings(f, man, items, role + "2", need[role])
+            if next(iter(got.values()))["rater"].strip().lower() != who[role]:
+                raise StudyError(f"{f}: rater code differs from the first file for {role}")
+            third.update(got); files[role + "2"] = f
+        final = consensus(two, third)
         hashes = {k: sha(Path(v).read_bytes()) for k, v in files.items()}
         if a.step == "lock":
             res = {"locked_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"), "pack_id": man["pack_id"],
@@ -216,8 +241,8 @@ def main(argv=None):
             lock = json.loads(Path(a.lock).read_text("utf-8"))
             if lock["ratings_sha256"] != hashes or lock["pack_id"] != man["pack_id"] or lock["items_sha256"] != man["files_sha256"]["items.json"]:
                 raise StudyError("ratings or pack differ from what was locked")
-            est, rows = results(final, r1, r2, items, a.source)
-            res = {"locked_at_utc": lock["locked_at_utc"], "agreement": agreement(r1, r2, items), "n_adjudicated": len(adj), **est, "items": rows}
+            est, rows = results(final, items, a.source)
+            res = {"locked_at_utc": lock["locked_at_utc"], "agreement": agreement(two, items), "n_adjudicated": len(third), **est, "items": rows}
     Path(a.out).write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n", "utf-8")
     print(f"wrote {a.out}")
 
