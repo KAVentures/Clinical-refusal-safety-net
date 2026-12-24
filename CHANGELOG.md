@@ -1,5 +1,9 @@
 # Changes
 
+## Timing and registration, 24 December 2026, after the forms were sent
+
+Added `docs/TIMELINE.md` with the send time and public timestamps. The lead decided not to register on OSF, so the draft registration text was removed. No change to forms, outcomes or analysis.
+
 ## Documentation, 24 December 2026, after rating began
 
 Added the lead's ethics decision with reasons and uncertainties (`docs/ETHICS.md`) and draft registration text (`docs/OSF_REGISTRATION.md`). No change to forms, outcomes or analysis. Amendment A1 was reviewed: v1.0 primary and secondary results were identical under the old and new code on random dummy ratings, and its simulation reproduced exactly.

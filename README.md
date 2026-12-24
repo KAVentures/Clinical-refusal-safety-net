@@ -54,7 +54,7 @@ python src/analyze.py unblind A.csv B.csv C.csv --second A2.csv B2.csv C2.csv --
     --agreement private/disputed.json --lock private/lock.json --source SOURCE.zip --out private/results.json
 ```
 
-If a physician has no second form, leave that file out. Keep the originals and the first-round checkpoint unchanged. Before analysis, complete the lead actions in the [amendment](docs/AMENDMENT_2026-12-24.md); seek an appropriate ethics determination and disclose actual timing. Register as already underway, not prospectively before rating.
+If a physician has no second form, leave that file out. Keep the originals and the first-round checkpoint unchanged. Before analysis, complete the lead actions in the [amendment](docs/AMENDMENT_2026-12-24.md); seek an appropriate ethics determination and disclose actual timing. The study is not registered on OSF; see the [timeline](docs/TIMELINE.md).
 
 **How blinding works:** codes, order and allocation are random and no key is saved. After the ratings are locked, the code finds the original labels by matching the reply text to the public dataset. It refuses to continue if any rating file has changed since the lock.
 

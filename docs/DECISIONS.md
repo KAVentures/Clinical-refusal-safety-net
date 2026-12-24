@@ -22,8 +22,8 @@ Raters should not read this file.
 - [ ] Ethics question answered
 - [ ] Terms agreed with each physician
 - [x] Version 1.0 frozen and study pack fingerprints published
-- [ ] Release v1.0 created on GitHub
-- [ ] Protocol registered on OSF
+- [x] Release v1.0 created on GitHub (23:05, after the forms were sent)
+- Protocol registered on OSF: **not done,** by decision of the lead
 
 A proper literature search (see `PRIOR_WORK.md`) is still needed before submission.
 
@@ -31,9 +31,10 @@ A proper literature search (see `PRIOR_WORK.md`) is still needed before submissi
 
 - [x] Verify issued forms and coordinator ZIP against original frozen fingerprints.
 - [x] Preserve v1.0 rating instrument, primary and third-rater rule; document amendment A1.
-- [ ] Lead records actual start/dispatch, ratings exposure, consent and terms.
+- [x] Lead reported the send time (22:40) and that he has seen no ratings. See [TIMELINE.md](TIMELINE.md).
+- [ ] Lead records consent and terms, and says who wrote amendment A1 and whether AI was used.
 - [x] Lead's ethics decision documented in [ETHICS.md](ETHICS.md).
 - [ ] Lead confirms the reasons and ticks the facts in ETHICS.md.
 - [ ] Independent medical and statistical check; full source article/supplement and literature review.
-- [ ] Register original protocol plus A1 as already underway; do not imply prospective preregistration. Text ready in [OSF_REGISTRATION.md](OSF_REGISTRATION.md).
+- [x] Registration: the lead decided against OSF. This replaces the registration steps in the protocol and amendment A1. Do not call the study preregistered.
 - [ ] Checkpoint first ratings before adjudication, publish lock before unblinding.

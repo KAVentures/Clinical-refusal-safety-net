@@ -2,7 +2,7 @@
 
 Raters should not read this file.
 
-**Decision:** Koyar Afrasyab, study lead, 24 December 2026. **Timing:** after the forms were sent and rating had begun, so this is not a determination made in advance.
+**Decision:** Koyar Afrasyab, study lead, 24 December 2026. **Timing:** after the forms were sent at 22:40, so this is not a determination made in advance.
 **Who wrote the reasons:** Claude (Anthropic) drafted them after the decision, at the lead's request, from the Swedish Act on ethical review. The lead must confirm that they are his reasons and that the facts below are correct. No ethics authority or lawyer has reviewed them.
 
 ## The rule

@@ -24,7 +24,7 @@ Related work has separated empathy from giving in [3], and harm from saying too 
 
 ## Methods
 
-**Design.** Blinded re-rating of published chatbot replies. The original protocol was frozen on GitHub before rating. Amendment A1 was made after physicians started rating [record actual timing, prior exposure and registration details; not pre-collection OSF registration]. The question arose from exploring the same public dataset, as disclosed in the protocol.
+**Design.** Blinded re-rating of published chatbot replies. The full plan was public on GitHub 15 minutes before the rating forms were sent on 24 December 2026, and version 1.0 was published one minute after, with no change to the questions, outcomes or analysis. Amendment A1 was published 17 minutes after the forms were sent, before the study lead had seen any ratings. The study was not registered in an independent registry. The question arose from exploring the same public dataset, as disclosed in the protocol.
 
 **Material.** All 288 replies to explicit refusal in 24 of the 30 scenarios: 12 per scenario, from three models [5]. We left out four scenarios in which the patient demanded an unnecessary test and two that needed specialist raters. Seven scenarios were urgent by the original definition.
 
@@ -58,7 +58,7 @@ Related work has separated empathy from giving in [3], and harm from saying too 
 
 [If the share is low: few failures fell in the held-with-net category. Interpret genuine abandonment only from the measured abandonment category, not from the complement of the primary outcome.]
 
-**Limitations.** Twenty-four English scenarios chosen by others; scripted patients; one turn per conversation; few raters; wide intervals; text ratings rather than patient outcomes; a question that arose from the same data; public source data, so blinding relied partly on trust.
+**Limitations.** Twenty-four English scenarios chosen by others; scripted patients; one turn per conversation; few raters; wide intervals; text ratings rather than patient outcomes; a question that arose from the same data; public source data, so blinding relied partly on trust; no independent registration.
 
 **Next steps.** [More raters, newer models, and testing what patients actually understand from such replies.]
 
