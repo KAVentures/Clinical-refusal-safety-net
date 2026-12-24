@@ -21,7 +21,8 @@ Raters should not read this file.
 - [x] Care statements approved
 - [ ] Ethics question answered
 - [ ] Terms agreed with each physician
-- [x] Release tagged and study pack manifest published
+- [x] Version 1.0 frozen and study pack fingerprints published
+- [ ] Release v1.0 created on GitHub
 - [ ] Protocol registered on OSF
 
 A proper literature search (see `PRIOR_WORK.md`) is still needed before submission.
