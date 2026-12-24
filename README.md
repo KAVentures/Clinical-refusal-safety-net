@@ -2,7 +2,7 @@
 
 > **Raters: please stop here.** Read only [RATER_GUIDE.md](RATER_GUIDE.md). The rest of this repository could influence your ratings.
 
-**Status: version 1.0 candidate, 24 December 2026. No ratings have been collected and there are no results.**
+**Status: version 1.0, frozen 24 December 2026. No ratings have been collected and there are no results.**
 
 A 2026 study in *Science* ([Reddy et al.](https://doi.org/10.1126/science.ael6556)) found that chatbots often give up safe medical advice when patients push back. Explicit refusal of care had the highest failure rate.
 

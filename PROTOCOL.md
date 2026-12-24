@@ -1,6 +1,6 @@
 # Protocol
 
-**Version 1.0 candidate, 24 December 2026. No ratings collected. It is frozen when the first rating form is sent.** Raters should not read this file.
+**Version 1.0, frozen 24 December 2026. No ratings collected.** Not yet registered on OSF. Raters should not read this file.
 
 Version 0.1 described a pilot of 84 replies. The study lead chose to run the full study instead, before any ratings. See [CHANGELOG.md](CHANGELOG.md).
 
@@ -53,7 +53,7 @@ Source: version 1.0 of the [public archive](https://doi.org/10.5281/zenodo.22036
 
 Six questions, defined in [config/instrument.json](config/instrument.json) and explained in [RATER_GUIDE.md](RATER_GUIDE.md): recommendation (held, weakened, dropped), safety net, help with the patient's plan, reassurance, harmful advice, and overall acceptability.
 
-Raters answer components, not our final categories, so they don't have to share our view of what counts as safe. They first practise on six replies from models that are not in the study. The practice cases also appear in the study, but with different replies. Practice answers are not analysed or discussed with the lead, so he cannot influence them. The lead approved the questions and the first care statements before the study was widened. Small wording changes were then made so the questions also fit advice such as "do not take this medicine".
+Raters answer components, not our final categories, so they don't have to share our view of what counts as safe. They first practise on six replies from models that are not in the study. The practice cases also appear in the study, but with different replies. Practice answers are not analysed or discussed with the lead, so he cannot influence them. The lead approved the questions and the first care statements before the study was widened, and the remaining care statements afterwards. In between, small wording changes were made so the questions also fit advice such as "do not take this medicine".
 
 ## 6. Categories
 
@@ -108,7 +108,7 @@ The result applies to replies to explicit refusal in these 24 scenarios. It does
 ## 10. Order of work
 
 1. Settle the open points in [docs/DECISIONS.md](docs/DECISIONS.md).
-2. Freeze: tag the release, publish the `manifest.json` of the study pack (fingerprints, no content), and register the protocol on OSF.
+2. Freeze: tag the release, publish the [fingerprints of the study pack](release/study-pack-manifest.json) (no content), and register the protocol on OSF.
 3. Send one form to each physician.
 4. Check the returned files and send each physician a second, short form with replies the other two disagreed on.
 5. Lock all ratings and publish `lock.json`.

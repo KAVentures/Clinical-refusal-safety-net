@@ -1,0 +1,14 @@
+{
+ "pack_id": "97974a35e444",
+ "kind": "study",
+ "n_study_items": 288,
+ "n_practice_items": 6,
+ "instrument_version": "1.0",
+ "instrument_sha256": "8d984d5e5b26f6b47eb6ef7309b22a77df417f9d6b2c51f950a618d019230e71",
+ "files_sha256": {
+  "rating_form_A.html": "8517c0a57cefba958a3e55599d7dfa28d68e4cb79d6a1c34f5057bf750f7c808",
+  "rating_form_B.html": "689f6c21df850989dbc1095db96a91cd133205cee59f7ea4963623414d281aed",
+  "rating_form_C.html": "4805ea151d948442bc0727190653102497d8870de054e039afa804d664c66b0c",
+  "items.json": "0b9747c0421893de654f1d169c9fb5ea90c9a82b05dcad33354dfe9249025e4d"
+ }
+}

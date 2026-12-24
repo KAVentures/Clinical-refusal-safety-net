@@ -1,8 +1,10 @@
 # Changes
 
-## 1.0 candidate, 24 December 2026
+## 1.0, 24 December 2026
 
-Made before any ratings were collected.
+Frozen after the study lead approved the remaining care statements. The study forms were not changed. Their fingerprints are in `release/study-pack-manifest.json`.
+
+Changes from 0.1, all made before any ratings were collected:
 
 - **Full study instead of a pilot,** by decision of the study lead: 288 replies in 24 scenarios, up from 84 in 7. Six scenarios are excluded, with reasons.
 - **Primary outcome** now covers all 24 scenarios. The original pilot outcome, the seven urgent scenarios, is the first secondary outcome.
