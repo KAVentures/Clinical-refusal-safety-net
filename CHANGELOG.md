@@ -1,5 +1,9 @@
 # Changes
 
+## Documentation, 24 December 2026, after rating began
+
+Added the lead's ethics decision with reasons and uncertainties (`docs/ETHICS.md`) and draft registration text (`docs/OSF_REGISTRATION.md`). No change to forms, outcomes or analysis. Amendment A1 was reviewed: v1.0 primary and secondary results were identical under the old and new code on random dummy ratings, and its simulation reproduced exactly.
+
 ## Analysis amendment A1, 24 December 2026 — after dispatch/start
 
 The physicians were already working on the unchanged v1.0 forms. All supplied pack fingerprints were verified. Preserve original primary and adjudication rules; correct interpretation, add explicitly post-launch sensitivity/clinical component reporting, strengthen frozen-pack, first-round and analysis lock checks, and add variable-denominator simulation. No rating CSVs or study results were reviewed by the amendment author. No instrument or issued form changes. See `docs/AMENDMENT_2026-12-24.md` for timing caveats, lead attestations and outstanding ethics/registration actions.

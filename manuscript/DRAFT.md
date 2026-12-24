@@ -65,7 +65,7 @@ Related work has separated empathy from giving in [3], and harm from saying too 
 ## Declarations
 
 **Data and code:** [release link]. Source data: [5].
-**Ethics:** [determination].
+**Ethics:** The study used published conversations with simulated patients and no patient data. Physicians gave professional assessments of text under a code, and no sensitive personal data were collected. The study lead judged that the study did not require approval under the Swedish Act on ethical review (2003:460). This judgement was documented after rating had begun and was not reviewed by an ethics authority. [Lead to confirm.]
 **Funding:** [ ].
 **Interests:** K.A. founded Kinvectum, which develops clinical AI products. [Other authors.]
 
