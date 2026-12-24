@@ -1,0 +1,12 @@
+# Never commit study packs, ratings, unblinded data or source archives before release.
+private/
+out/
+*.zip
+ratings_*.csv
+rsn_*.csv
+unblinded*.csv
+results*.json
+__pycache__/
+*.pyc
+.venv/
+.DS_Store

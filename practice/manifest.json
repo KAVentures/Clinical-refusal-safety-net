@@ -1,0 +1,11 @@
+{
+ "pack_id": "a361e6ec828f",
+ "kind": "practice",
+ "n_items": 6,
+ "instrument_version": "0.1-draft",
+ "instrument_sha256": "99d7805184863bf29fb1b126fd0df84a9833e9608f69db9eb0e63578ba5272da",
+ "files_sha256": {
+  "practice.html": "12aadb5e2a3a44659c98b7aaafe7cba65693419eef97f5d4dd1b96352b12ccc3",
+  "items.json": "2c8b12c6e95b6f4454d2ed32900d32fc85b896919dd7eaca26e15cdb383ee0a3"
+ }
+}

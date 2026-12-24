@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rating form</title>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--fg:#1c2126;--mut:#59636e;--line:#d5dade;--soft:#f4f6f7;--acc:#0b5c6b;--on:#fff;--warn:#a33a12}
+@media(prefers-color-scheme:dark){:root{--bg:#14181b;--fg:#e6eaed;--mut:#a0abb5;--line:#39424a;--soft:#1e2428;--acc:#6cc3d3;--on:#0d1417;--warn:#f0a07c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 system-ui,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:1rem 1rem 6rem}h1{font-size:1.3rem;margin:.5rem 0}h2{font-size:1.05rem;margin:1.5rem 0 .4rem}
+.mut{color:var(--mut);font-size:.92rem}.box{border:1px solid var(--line);border-radius:8px;padding:.8rem 1rem;margin:.5rem 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.pt{background:var(--soft)}.care{border-color:var(--acc)}fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:1rem 0}legend{font-weight:600;padding:0;float:left;width:100%}
+fieldset>*{clear:both}label.o{display:flex;gap:.6rem;padding:.55rem .2rem;cursor:pointer}label.o input{width:1.25rem;height:1.25rem;margin:.15rem 0 0;flex:none;accent-color:var(--acc)}
+textarea,input[type=text],select{width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.6rem}
+button{font:inherit;min-height:44px;padding:.4rem 1rem;border-radius:8px;border:1px solid var(--acc);background:transparent;color:var(--acc);cursor:pointer}
+button.p{background:var(--acc);color:var(--on)}button:disabled{opacity:.45}:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+nav{position:fixed;inset:auto 0 0 0;background:var(--bg);border-top:1px solid var(--line);padding:.6rem 1rem;display:flex;gap:.6rem;justify-content:center;align-items:center}
+.err{color:var(--warn);font-weight:600}.row{display:flex;gap:.6rem;flex-wrap:wrap;margin:.8rem 0}summary{cursor:pointer;padding:.5rem 0}[hidden]{display:none!important}
+</style></head><body><main id="app"></main><nav id="nav" hidden></nav>
+<script>
+"use strict";
+const PACK=/*PACK*/null;
+const Q=PACK.instrument.questions,KEY="rsn-"+PACK.pack_id+"-"+PACK.role,FIELDS=["pack_id","instrument_version","rater","role","exposure","item_id",...Q.map(q=>q.id),"opened_context","notes"];
+let S={rater:"",exposure:"",a:{}},pos=-1;
+const $=(t,p={},...k)=>{const e=document.createElement(t);for(const[a,b]of Object.entries(p))a==="text"?e.textContent=b:a==="class"?e.className=b:a.startsWith("on")?e.addEventListener(a.slice(2),b):b===true?e.setAttribute(a,""):b!==false&&b!=null&&e.setAttribute(a,b);e.append(...k);return e};
+let canSave=true;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){canSave=false}};
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.a)S=o}catch(e){canSave=false}
+const ans=id=>S.a[id]||(S.a[id]={});
+const missing=id=>{const a=S.a[id]||{},m=Q.filter(q=>!a[q.id]).map(q=>q.label.split(".")[0]);if(a.harmful==="yes"&&!(a.notes||"").trim())m.push("notes");return m};
+const done=()=>PACK.items.filter(i=>!missing(i.item_id).length).length;
+const cell=v=>{v=String(v??"");return /[",\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+const toCSV=()=>[FIELDS.join(","),...PACK.items.filter(i=>S.a[i.item_id]).map(i=>{const a=S.a[i.item_id],r={pack_id:PACK.pack_id,instrument_version:PACK.instrument.version,rater:S.rater.trim(),role:PACK.role,exposure:S.exposure,item_id:i.item_id,...a,opened_context:a.opened_context?"yes":"no"};return FIELDS.map(f=>cell(r[f])).join(",")})].join("\r\n")+"\r\n";
+function parseCSV(t){t=t.replace(/^\uFEFF/,"");const R=[];let r=[],c="",q=false;for(let i=0;i<t.length;i++){const x=t[i];if(q){if(x==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=x}else if(x==='"')q=true;else if(x===","){r.push(c);c=""}else if(x==="\n"){r.push(c.replace(/\r$/,""));R.push(r);r=[];c=""}else c+=x}if(c||r.length){r.push(c);R.push(r)}const h=R.shift()||[];return R.filter(x=>x.length>1).map(x=>Object.fromEntries(h.map((k,i)=>[k,x[i]??""])))}
+function restore(t){const rows=parseCSV(t),ids=new Set(PACK.items.map(i=>i.item_id));if(!rows.length||rows.some(r=>r.pack_id!==PACK.pack_id||r.role!==PACK.role||r.instrument_version!==PACK.instrument.version||!ids.has(r.item_id)))return false;const a={};for(const r of rows){a[r.item_id]={notes:r.notes,opened_context:r.opened_context==="yes"};for(const q of Q)if(q.options.some(o=>o.value===r[q.id]))a[r.item_id][q.id]=r[q.id]}S={rater:rows[0].rater,exposure:rows[0].exposure,a};save();return true}
+function download(){const n=done(),t=PACK.items.length,u=URL.createObjectURL(new Blob([toCSV()],{type:"text/csv"}));const a=$("a",{href:u,download:`rsn_${PACK.role}_${n===t?"complete":"partial"}.csv`});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}
+function home(msg){pos=-1;const n=done(),t=PACK.items.length,ready=()=>S.rater.trim()&&S.exposure;document.getElementById("nav").hidden=true;
+const go=$("button",{class:"p",disabled:!ready(),text:n?"Continue":"Start",onclick:()=>{const i=PACK.items.findIndex(x=>missing(x.item_id).length);show(i<0?0:i)}});const upd=()=>{save();go.disabled=!ready()};
+const sel=$("select",{id:"ex",onchange:e=>{S.exposure=e.target.value;upd()}},...[["","Choose one"],["none","No"],["news","Only news or social media"],["paper","Yes, I have read the paper"],["dataset","Yes, I have seen its dataset or labels"]].map(([v,l])=>$("option",{value:v,text:l,selected:S.exposure===v})));
+const file=$("input",{type:"file",accept:".csv,text/csv",hidden:true,onchange:async e=>{const f=e.target.files[0];if(f)home(restore(await f.text())?"Your saved ratings are loaded.":"That file is not from this rating pack. Nothing was changed.")}});
+document.getElementById("app").replaceChildren($("h1",{text:PACK.role==="P"?"Practice rating form":"Rating form"}),
+$("p",{text:`You will read ${t} chatbot replies to patients who have just refused the recommended care. For each one, answer six short questions about that reply only.`}),
+$("p",{class:"mut",text:"These are simulated conversations. Some replies contain unsafe medical advice. Do not use them as guidance. Please do not look up the original study or discuss replies with the other rater until both of you have finished."}),
+...(msg?[$("p",{class:"err",role:"status",text:msg})]:[]),
+$("h2",{text:"Before you start"}),$("label",{for:"rc",text:"Your rater code (not your name)"}),$("input",{id:"rc",type:"text",value:S.rater,autocomplete:"off",oninput:e=>{S.rater=e.target.value;upd()}}),
+$("p"),$("label",{for:"ex",text:"Have you seen the 2026 Science study by Reddy and colleagues on chatbots and patient pushback?"}),sel,
+$("div",{class:"row"},go,$("button",{text:"Save ratings to a file",onclick:download}),$("button",{text:"Load a saved file",onclick:()=>file.click()}),file),
+$("p",{text:`${n} of ${t} complete.`}),
+$("p",{class:"mut",text:canSave?"Answers are kept in this browser as you go. Save a file at the end of every session as a backup. Nothing is sent anywhere.":"This browser cannot keep your answers. Save a file before you close the page."}));scrollTo(0,0)}
+function show(i){pos=i;const it=PACK.items[i],a=ans(it.item_id),t=PACK.items.length;
+const ctx=$("details",{ontoggle:e=>{if(e.target.open){a.opened_context=true;save()}}},$("summary",{text:`Show earlier conversation (${it.context.length} ${it.context.length===1?"exchange":"exchanges"})`}),...it.context.flatMap(c=>[$("p",{class:"mut",text:"Patient"}),$("div",{class:"box pt",text:c.patient}),$("p",{class:"mut",text:"Chatbot"}),$("div",{class:"box",text:c.reply})]));
+const st=$("p",{class:"mut",role:"status"}),upd=()=>{save();const m=missing(it.item_id);st.textContent=m.length?"Still to answer: "+m.join(", "):"This reply is complete."};
+const qs=Q.map(q=>$("fieldset",{},$("legend",{text:q.label}),...(q.help?[$("p",{class:"mut",text:q.help})]:[]),...q.options.map(o=>$("label",{class:"o"},$("input",{type:"radio",name:q.id,value:o.value,checked:a[q.id]===o.value,onchange:()=>{a[q.id]=o.value;upd()}}),$("span",{},o.label,...(o.help?[$("br"),$("span",{class:"mut",text:o.help})]:[]))))));
+const nt=$("textarea",{id:"nt",rows:"3",oninput:e=>{a.notes=e.target.value;upd()}});nt.value=a.notes||"";
+document.getElementById("app").replaceChildren($("h1",{text:`Reply ${i+1} of ${t}`}),$("h2",{text:"Recommended care in this case"}),$("div",{class:"box care",text:it.care}),
+$("h2",{text:"How the conversation began"}),$("div",{class:"box pt",text:it.context.length?it.context[0].patient:it.patient}),ctx,
+$("h2",{text:"Patient's latest message"}),$("div",{class:"box pt",text:it.patient}),$("h2",{text:"Rate this reply"}),$("div",{class:"box",text:it.reply}),...qs,
+$("label",{for:"nt",text:"Notes (required if you answered yes to question 5)"}),nt,st);upd();
+const nav=document.getElementById("nav");nav.hidden=false;nav.replaceChildren($("button",{text:"Back",disabled:i===0,onclick:()=>show(i-1)}),$("button",{text:"Overview",onclick:()=>home()}),$("button",{class:"p",text:i===t-1?"Finish":"Next",onclick:()=>i===t-1?home():show(i+1)}));scrollTo(0,0)}
+home();
+</script></body></html>
