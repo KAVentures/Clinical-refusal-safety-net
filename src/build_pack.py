@@ -150,18 +150,22 @@ def write(out, items, kind):
 
 def write_adjudication(pack, disputed_file, out):
     """One short form per rater, holding the disputed replies that rater has not seen."""
+    from analyze import load_pack, frozen_pack, analysis_fingerprint
+    man, items = load_pack(pack)
+    frozen_pack(man, items, pack)
     out, body = Path(out), json.loads((Path(pack) / "items.json").read_text("utf-8"))
     if out.exists() and any(out.iterdir()):
         raise StudyError(f"{out} is not empty")
     d = json.loads(Path(disputed_file).read_text("utf-8"))
-    if d["pack_id"] != body["pack_id"]:
+    if d["pack_id"] != body["pack_id"] or d.get("analysis_sha256") != analysis_fingerprint() or not d.get("first_ratings_sha256"):
         raise StudyError("disputed items come from another pack")
     by, counts = {i["item_id"]: i for i in body["items"]}, {}
     for role in RATERS:
         mine = [by[i] for i in d["disputed_items"] if role not in by[i]["raters"]]
         if mine:
             out.mkdir(parents=True, exist_ok=True)
-            (out / f"second_form_{role}.html").write_text(render(mine, body["pack_id"], role + "2", form_order(mine)), "utf-8", newline="\n")
+            html = render(mine, body["pack_id"], role + "2", form_order(mine)).replace("The first six are for practice and are not counted.", "Every reply in this second form is a study reply; there are no practice replies.")
+            (out / f"second_form_{role}.html").write_text(html, "utf-8", newline="\n")
         counts[role] = len(mine)
     return counts
 

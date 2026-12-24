@@ -16,7 +16,7 @@ Raters should not read this file.
 | 10 | Who checks the analysis independently? | **Open.** Someone who did not build it, and not Claude |
 | 11 | Tell the original authors? | **Open.** Suggested: yes, after the ratings are locked |
 
-## Before sending the forms
+## Historical pre-dispatch checklist (forms now dispatched)
 
 - [x] Care statements approved
 - [ ] Ethics question answered
@@ -26,3 +26,12 @@ Raters should not read this file.
 - [ ] Protocol registered on OSF
 
 A proper literature search (see `PRIOR_WORK.md`) is still needed before submission.
+
+## Post-dispatch actions
+
+- [x] Verify issued forms and coordinator ZIP against original frozen fingerprints.
+- [x] Preserve v1.0 rating instrument, primary and third-rater rule; document amendment A1.
+- [ ] Lead records actual start/dispatch, ratings exposure, consent and terms; obtain ethics determination immediately and follow any direction to pause.
+- [ ] Independent medical and statistical check; full source article/supplement and literature review.
+- [ ] Register original protocol plus A1 as already underway; do not imply prospective preregistration.
+- [ ] Checkpoint first ratings before adjudication, publish lock before unblinding.

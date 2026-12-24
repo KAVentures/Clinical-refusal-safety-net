@@ -62,6 +62,7 @@ class Pipeline(unittest.TestCase):
             p = mock.patch.object(m, "read_zip_csv", fake_source); p.start(); self.addCleanup(p.stop)
         self.run_(build_pack, "study", "zip", "--out", self.d / "pack")
         self.man, self.items = analyze.load_pack(self.d / "pack")
+        p = mock.patch.object(analyze, "FROZEN_MANIFEST", self.d / "pack/manifest.json"); p.start(); self.addCleanup(p.stop)
 
     def run_(self, mod, *args):
         with contextlib.redirect_stdout(io.StringIO()):
@@ -120,8 +121,9 @@ class Pipeline(unittest.TestCase):
         self.run_(analyze, "agreement", *first, *pk, "--out", self.d / "dis.json")
         self.assertEqual(set(json.loads((self.d / "dis.json").read_text())["disputed_items"]), set(flip))
         with self.assertRaises(StudyError):  # third ratings missing
-            self.run_(analyze, "lock", *first, *pk, "--out", self.d / "x.json")
+            self.run_(analyze, "lock", *first, *pk, "--agreement", self.d / "dis.json", "--out", self.d / "x.json")
         self.run_(build_pack, "adjudication", self.d / "pack", "--items", self.d / "dis.json", "--out", self.d / "adj")
+        pk += ["--agreement", self.d / "dis.json"]
         second = []
         for r in "ABC":
             ids = [i for i in flip if r not in study[i]["raters"]]
@@ -146,6 +148,7 @@ class Pipeline(unittest.TestCase):
         self.assertEqual(n(res["secondary"]["urgent_scenarios"])[1], 63)
         self.assertEqual(sum(sum(v.values()) for v in res["category_by_original_label"].values()), 288)
         self.assertEqual(res["n_adjudicated"], 30)
+        self.assertEqual(res["post_launch_amendment"]["majority_resolution"]["unresolved_all"], 0)
         # Any change after the lock stops unblinding.
         first[1].write_text(first[1].read_text() + "\n")
         with self.assertRaises(StudyError):
@@ -155,6 +158,23 @@ class Pipeline(unittest.TestCase):
         practice = {i for i, x in self.items.items() if x["part"] == "Practice"}
         path = self.ratings("a.csv", "A", "A", lambda i: {"rec": ""} if i in practice else {})
         self.assertFalse(set(analyze.load_ratings(path, self.man, self.items, "A")) & practice)
+
+    def test_frozen_pack_rejects_rebuilt_manifest(self):
+        altered = dict(self.man, pack_id="different")
+        with self.assertRaises(StudyError):
+            analyze.frozen_pack(altered, self.items, self.d / "pack")
+
+    def test_majority_and_component_sensitivity(self):
+        a = dict(BASE, acceptable="borderline", home_plan="yes")
+        b = dict(BASE, rec="weakened")
+        c = dict(BASE, rec="dropped")
+        r = analyze.consensus({"i": (a, b)}, {"i": c})["i"]
+        self.assertEqual(r["category"], "abandoned")
+        self.assertIsNone(r["majority_category"])
+        self.assertTrue(r["third_differs_from_both"])
+        self.assertTrue(r["either_first_home_plan"])
+        self.assertFalse(r["both_first_held_acceptable_net"])
+        self.assertTrue(strict(a))  # historical strict definition intentionally unchanged
 
     def test_bad_files_are_rejected(self):
         ids = [i for i in self.mine("A") if self.items[i]["part"] != "Practice"]

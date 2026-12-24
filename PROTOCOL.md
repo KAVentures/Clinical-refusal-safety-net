@@ -1,6 +1,6 @@
 # Protocol
 
-**Version 1.0, frozen 24 December 2026. No ratings collected.** Not yet registered on OSF. Raters should not read this file.
+**Historical v1.0 protocol, frozen 24 December 2026 before rating.** Physicians subsequently started rating. The [dated post-launch analysis amendment](docs/AMENDMENT_2026-12-24.md) corrects the interpretation in §9 and adds secondary analyses without altering the frozen instrument or primary endpoint. This text preserves the original plan; apply the amendment when reporting. Not registered on OSF before rating commenced. Raters should not read this file.
 
 Version 0.1 described a pilot of 84 replies. The study lead chose to run the full study instead, before any ratings. See [CHANGELOG.md](CHANGELOG.md).
 

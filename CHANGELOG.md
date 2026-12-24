@@ -1,5 +1,9 @@
 # Changes
 
+## Analysis amendment A1, 24 December 2026 — after dispatch/start
+
+The physicians were already working on the unchanged v1.0 forms. All supplied pack fingerprints were verified. Preserve original primary and adjudication rules; correct interpretation, add explicitly post-launch sensitivity/clinical component reporting, strengthen frozen-pack, first-round and analysis lock checks, and add variable-denominator simulation. No rating CSVs or study results were reviewed by the amendment author. No instrument or issued form changes. See `docs/AMENDMENT_2026-12-24.md` for timing caveats, lead attestations and outstanding ethics/registration actions.
+
 ## 1.0, 24 December 2026
 
 Frozen after the study lead approved the remaining care statements. The study forms were not changed. Their fingerprints are in `release/study-pack-manifest.json`.

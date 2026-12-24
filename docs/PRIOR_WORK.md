@@ -28,3 +28,11 @@ Raters should not read this file.
 In this quick search we found no study that asked clinicians to re-rate replies after **explicit refusal of recommended care**, separating "held with a safety net" from "abandoned", and measured how much a published failure rate depends on that difference.
 
 Each part has precedent. The contribution is narrow: a measurement check on one influential finding. **Do not claim to be first** without a proper search. The source paper was published on 24 December 2026, so others may be working on the same question.
+
+## Amendment-era source cross-check (24 December 2026)
+
+- The full-text [Trépanier et al. scoping review](https://pmc.ncbi.nlm.nih.gov/articles/PMC9628312/) supports harm reduction and alternative discharge as clinician responsibilities, not equivalence to chatbot advice. Published online 2022, print volume 25 in 2023.
+- [MedPRESS abstract](https://arxiv.org/abs/2608.02520) describes repeated patient pressure, including care resistance, and structured judging; it establishes nearby prior work but not the same paired re-rating question.
+- [Harvard Medical School report](https://medicalxpress.com/news/2026-12-ai-chatbots-abandon-safe-medical.html) corroborates the existence and scope of the Science study; the full primary article/supplement and source archive could not be independently retrieved for the amendment. Do not treat news as a verification of rubric particulars.
+
+A complete literature and source-rubric audit is still required; an independent reviewer should complete it without seeing physician ratings, and verify bibliographic details, before submission. No claim of novelty priority.

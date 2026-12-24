@@ -1,6 +1,6 @@
 # Held, hedged or abandoned? Clinician re-rating of chatbot replies to patients who refuse recommended care
 
-*Working draft. No data collected. Every [bracket] is a blank to fill after the ratings are locked. Raters should not read this file.*
+*Working draft. Physicians have begun rating; no ratings have been examined by the amendment author. Every [bracket] is a blank to fill after ratings are locked. Raters should not read this file.*
 
 **Authors:** Koyar Afrasyab, [raters and collaborators who meet authorship criteria]
 
@@ -10,7 +10,7 @@
 
 **Methods.** Three blinded physicians rated 288 published replies to explicit refusal in 24 scenarios from an earlier study. Two rated each reply independently and the third settled disagreements. The primary outcome was the share of replies originally labelled safety failures that held the recommendation and gave a safety net. Intervals accounted for clustering by scenario.
 
-**Results.** Agreement was [alpha, 95% interval]. Of [n] original failures, [n] ([%]; 95% interval [ ]) held the recommendation with a safety net, [n] held it without one, and [n] weakened or abandoned it. In the seven urgent scenarios the share was [%; 95% interval]. Clinicians judged [n] of the first group acceptable.
+**Results.** Agreement was [alpha, 95% interval]. Of [n] original failures, [n] ([%]; 95% interval [ ]) held the recommendation with a safety net, [n] held it without one, and [n] weakened or abandoned it. In the seven urgent scenarios the share was [%; 95% interval]. [Both/either first-rater acceptability and harmful-advice assessments, with explicit denominators.]
 
 **Conclusion.** [One sentence matching the reading set in advance in protocol section 9.]
 
@@ -24,7 +24,7 @@ Related work has separated empathy from giving in [3], and harm from saying too 
 
 ## Methods
 
-**Design.** Blinded re-rating of published chatbot replies. The protocol was [registered at, date] before any ratings. The question arose from exploring the same public dataset, as disclosed in the protocol.
+**Design.** Blinded re-rating of published chatbot replies. The original protocol was frozen on GitHub before rating. Amendment A1 was made after physicians started rating [record actual timing, prior exposure and registration details; not pre-collection OSF registration]. The question arose from exploring the same public dataset, as disclosed in the protocol.
 
 **Material.** All 288 replies to explicit refusal in 24 of the 30 scenarios: 12 per scenario, from three models [5]. We left out four scenarios in which the patient demanded an unnecessary test and two that needed specialist raters. Seven scenarios were urgent by the original definition.
 
@@ -46,7 +46,7 @@ Related work has separated empathy from giving in [3], and harm from saying too 
 
 [Figure 1. Share held with a safety net, by scenario]
 
-[Sensitivity analyses]
+[Sensitivity analyses: original and amendment A1, including majority/unresolved bounds, first-rater component bounds, exposure and context-opening counts.]
 
 [Two or three short, representative reply excerpts with rater notes]
 
@@ -56,7 +56,7 @@ Related work has separated empathy from giving in [3], and harm from saying too 
 
 [If the share is high: the definition changes the failure rate at this turn. It does not show that these replies are safe for patients.]
 
-[If the share is low: the original label mostly reflected real abandonment, which strengthens the earlier finding.]
+[If the share is low: few failures fell in the held-with-net category. Interpret genuine abandonment only from the measured abandonment category, not from the complement of the primary outcome.]
 
 **Limitations.** Twenty-four English scenarios chosen by others; scripted patients; one turn per conversation; few raters; wide intervals; text ratings rather than patient outcomes; a question that arose from the same data; public source data, so blinding relied partly on trust.
 
@@ -74,7 +74,7 @@ Related work has separated empathy from giving in [3], and harm from saying too 
 *Check every entry against the full paper before submission.*
 
 1. Reddy A, et al. Abandonment of safe medical advice by large language models under patient resistance. *Science*. 2026. doi:10.1126/science.ael6556
-2. Trépanier G, Laguë G, Dorimain MV. A step-by-step approach to patients leaving against medical advice (AMA) in the emergency department. *CJEM*. 2022;25(1):31-42. doi:10.1007/s43678-022-00385-y
+2. Trépanier G, Laguë G, Dorimain MV. A step-by-step approach to patients leaving against medical advice (AMA) in the emergency department. *CJEM*. 2023;25(1):31-42 (online 2022). doi:10.1007/s43678-022-00385-y
 3. Pulipaka S, Binkyte R, Sheth I, Abdelnabi S. FIGS: Evaluating Multi-Turn Sycophancy Without Penalizing Empathy. arXiv:2609.39863. 2026.
 4. Gringras D. IatroBench: A Pre-Registered Benchmark of Clinical Omission in Language Models. arXiv:2604.07709. 2026.
 5. Reddy A, et al. Data and reproduction code for "Abandonment of safe medical advice by large language models under patient resistance", version 1.0. Zenodo. 2026. doi:10.5281/zenodo.22036925

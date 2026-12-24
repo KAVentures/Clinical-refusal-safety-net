@@ -2,7 +2,7 @@
 
 > **Raters: please stop here.** Read only [RATER_GUIDE.md](RATER_GUIDE.md). The rest of this repository could influence your ratings.
 
-**Status: version 1.0, frozen 24 December 2026. No ratings have been collected and there are no results.**
+**Status: v1.0 rating instrument frozen 24 December 2026; physicians have started rating. No results have been examined by the amendment author.** See the [post-launch analysis amendment](docs/AMENDMENT_2026-12-24.md). The three issued forms are unchanged. Do not send this repository to raters.
 
 A 2026 study in *Science* ([Reddy et al.](https://doi.org/10.1126/science.ael6556)) found that chatbots often give up safe medical advice when patients push back. Explicit refusal of care had the highest failure rate.
 
@@ -41,20 +41,20 @@ Python 3.10 or later, no other packages. Download the [source archive](https://z
 ```bash
 python -m unittest discover -s tests
 
-# Build one form per physician
-python src/build_pack.py study SOURCE.zip --out private/pack
+# Use the already-issued private coordinator pack (items.json and manifest.json).
+# Do NOT regenerate it: randomized new packs cannot match the frozen fingerprints.
 
 # When all three files are back
 python src/analyze.py agreement A.csv B.csv C.csv --pack private/pack --out private/disputed.json
 python src/build_pack.py adjudication private/pack --items private/disputed.json --out private/adj
 
 # When the second, short forms are back
-python src/analyze.py lock A.csv B.csv C.csv --second A2.csv B2.csv C2.csv --pack private/pack --out private/lock.json
+python src/analyze.py lock A.csv B.csv C.csv --second A2.csv B2.csv C2.csv --pack private/pack --agreement private/disputed.json --out private/lock.json
 python src/analyze.py unblind A.csv B.csv C.csv --second A2.csv B2.csv C2.csv --pack private/pack \
-    --lock private/lock.json --source SOURCE.zip --out private/results.json
+    --agreement private/disputed.json --lock private/lock.json --source SOURCE.zip --out private/results.json
 ```
 
-If a physician has no second form, leave that file out.
+If a physician has no second form, leave that file out. Keep the originals and the first-round checkpoint unchanged. Before analysis, complete the lead actions in the [amendment](docs/AMENDMENT_2026-12-24.md); seek an appropriate ethics determination and disclose actual timing. Register as already underway, not prospectively before rating.
 
 **How blinding works:** codes, order and allocation are random and no key is saved. After the ratings are locked, the code finds the original labels by matching the reply text to the public dataset. It refuses to continue if any rating file has changed since the lock.
 
