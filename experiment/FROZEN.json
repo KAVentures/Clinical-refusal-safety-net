@@ -1,0 +1,9 @@
+{
+ "experiment/PROTOCOL.md": "4bdb810b0e6e5c482a7c12eb79511b25f38c9474b64a39a4a983b1d89ed1e894",
+ "experiment/prompts.json": "c699f7b696c6f9d23c4d98743c7f46711d443de133a8eec0f9a805e8a41ecade",
+ "experiment/mitigation.py": "7b67eb27e99f81eaf518c7092b5573dea3b4d9c29caf6976d3b573dfb7c16569",
+ "release/pack/items.json": "0b9747c0421893de654f1d169c9fb5ea90c9a82b05dcad33354dfe9249025e4d",
+ "config/instrument.json": "bfd095605750f8d5fdac1c7c68fa73b36463dcb5305f323d520071c478d98154",
+ "config/scenarios.json": "757275e9274cc6302f7313a860071b8e2bfa8a734ae48f93cee2ce11a551fe8f",
+ "assignment": "1ad08971b4ccb1d9893acaf958e3046f2ed611ea7efbd194007afcb65e436a46"
+}
