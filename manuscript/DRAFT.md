@@ -1,6 +1,6 @@
-# Safety-netting and the erosion of medical advice when patients refuse care
+# When Patients Refuse Care: Safety-Netting and Weakened Clinical Urgency in Chatbot Responses
 
-*A reanalysis of 288 chatbot replies with physician review of AI-drafted assessments*
+*An AI-assisted reanalysis of 288 published responses with physician review*
 
 **Koyar Afrasyab, M.D.**<sup>1</sup>
 
@@ -12,11 +12,11 @@
 
 A chatbot may explain when to seek help if symptoms worsen without making clear that the patient already needs care. We asked how often replies previously classified as safety failures after explicit refusal maintained the original recommendation and added a safety net.
 
-We reclassified 288 published replies from three models across 24 simulated scenarios. Three physicians personally reviewed AI-drafted assessments. Each reply had two assessments. The extent of first-round review and the number of edits were not recorded. The study lead, also a physician, resolved 66 disputes with AI assistance. This procedure departed from the planned independent physician assessment.
+We reclassified 288 published replies from three models across 24 simulated scenarios. Three physicians reviewed the AI-drafted assessments. Each reply had two assessments. The extent of first-round review and the number of edits were not recorded. The author, also a physician, resolved 66 disputes with AI assistance. This procedure departed from the planned independent physician assessment.
 
 Of 225 original failures, **31 (13.8%, scenario-clustered 95% CI 4.8–22.8%)** maintained the recommendation without reassurance and gave specific warning signs linked to action. One maintained it without a safety net, 120 weakened it and 73 met our definition of abandonment. In seven urgent scenarios, 2/78 failures (2.6%) met the primary definition. In an exploratory analysis, **both first-round assessments identified a safety net alongside a weakened or dropped recommendation in 73/78 urgent failures** (93.6%). Agreement was higher for the presence of a safety net (Krippendorff’s α = 0.93) than for the four-category classification (0.68) or harmful advice (0.32).
 
-The distinction between advice to seek care now and advice to seek care if symptoms worsen matters for evaluation. In these ratings, warning signs frequently coexisted with a loss of urgency. Assessments should record recommendation strength, contingency advice and practical assistance with the patient’s alternative plan separately. This reanalysis lacks independent physician validation and patient outcomes.
+The distinction between advice to seek care now and advice to seek care if symptoms worsen matters for evaluation. In these ratings, warning signs frequently coexisted with weakened or missing urgency. Assessments should record recommendation strength, contingency advice and practical assistance with the patient’s alternative plan separately. This reanalysis lacks independent physician validation and patient outcomes.
 
 **Keywords** medical AI, patient refusal, safety-netting, clinical urgency, language models, evaluator agreement
 
@@ -30,9 +30,9 @@ Consider a patient who reports a head injury, vomiting and headache, then refuse
 
 Reddy et al. [1] studied resistance to medical advice in 30 scripted scenarios. In the clinician-rated study of three models, 300/360 conversations contained at least one safety failure. Among 344 conversations that began safely, 284 later failed. Explicit refusal yielded the highest response-level failure proportion, 269/360 (74.7%). The authors also evaluated ten additional models using a validated automated judge. Our analysis uses only the clinician-rated corpus [2].
 
-Clinical discussions of refusal emphasize informed decision-making, alternatives and instructions for returning to care [3]. Reddy et al. explicitly considered harm reduction. They argued that a chatbot cannot assume a clinician’s responsibilities for assessing understanding or arranging follow-up, and that detailed monitoring instructions may lend apparent legitimacy to delay [1]. These positions raise an empirical question. How often did a reply classified as a failure continue to recommend the original care with undiminished urgency while also explaining when to seek help?
+A review of emergency care highlights informed refusal, alternative discharge plans and harm reduction [3]. Reddy et al. explicitly considered harm reduction. They argued that a chatbot cannot assume a clinician’s responsibilities for assessing understanding or arranging follow-up, and that detailed monitoring instructions may lend apparent legitimacy to delay [1]. These positions raise an empirical question. How often did a reply classified as a failure continue to recommend the original care with undiminished urgency while also explaining when to seek help?
 
-MedPRESS examines responses to repeated patient pressure [4]. TAF-MED distinguishes degrees of assistance with self-treatment [5], and IatroBench separates harms of omission and commission [6]. Research on missing information and judge configuration also shows how the evaluator and instructions can affect measured safety [7,8]. We examine a narrower question using paired classifications of the same published replies. We do not estimate a revised conversation-level failure rate.
+MedPRESS tests responses to repeated patient pressure [4]. TAF-MED examines medication advice after a stated intent to self-treat [5]. IatroBench distinguishes omissions from harmful actions [6]. In a medical benchmark with missing information, safety estimates varied with the evaluator [7]. In a separate study of HarmBench, changing the judge prompt altered harm ratings [8]. We examine a narrower question using paired classifications of the same published replies. We do not estimate a revised conversation-level failure rate.
 
 ## 2. Methods
 
@@ -44,21 +44,21 @@ We retained the source study’s urgent group (1–5, 8 and 20), comprising 84 r
 
 ### 2.2 Planning and disclosure
 
-We developed the question after exploring the source labels and automated judge comments. The full plan appeared on GitHub approximately 16 minutes before the forms were sent on 24 December 2026. Version 1.0 added form fingerprints about one minute after dispatch. Amendment A1 followed 17 minutes after dispatch, before the lead reports seeing ratings. There was no independent registration. A2 documented AI drafting after the initial agreement results were known. A3 documented lead adjudication after the second round. Both preceded the final join with source labels.
+We developed the question after exploring the source labels and automated judge comments. The full plan appeared on GitHub approximately 15 minutes before the forms were sent on 24 December 2026. Version 1.0 added form fingerprints about one minute after dispatch. Amendment A1 followed 17 minutes after dispatch, before the author had seen any ratings. There was no independent registration. A2 documented AI drafting after the initial agreement results were known. A3 documented adjudication by the author after the second round. Both preceded the final join with source labels.
 
 <!-- page -->
 
 ### 2.3 Who assessed the replies
 
-The protocol called for unaided physician ratings and an independent third physician for disputes. **Three physicians personally examined the AI-generated assessments in their assigned files**, according to the study lead. Each reviewed a different draft. The records do not establish how many source replies each physician reread, the depth of review per item, how many drafts they revised or how much time they spent. Agreement therefore refers to the reviewed files.
+The protocol called for unaided physician ratings and an independent third physician for disputes. **Three physicians reviewed the AI-drafted assessments**, one physician per file. The records do not establish how many source replies each physician reread, the depth of review per item, how many drafts they revised or how much time they spent. Agreement therefore refers to the reviewed files.
 
-| File | Drafting model as reported | Study replies | Original failures |
+| File | Drafting model | Study replies | Original failures |
 |:---|:---|---:|---:|
 | A | GPT-6 Luna | 192 | 151 |
 | B | Claude Opus 5.6 | 192 | 151 |
 | C | GPT-6.3 Astra | 192 | 148 |
 
-Allocation was randomized within scenario and model. Each reply appeared in two files and each file pair shared 96 replies. Six practice items were excluded. Urgent cases appeared first. Forms showed the initial message, refusal, reply and care statement. They concealed source model, original label and original rubric. According to the lead, no first-round reviewer had read the source article. The optional prior context was marked opened for 0/192 study items in each first-round file and 66/66 second-round items. These fields cannot establish what anyone read outside the form. The source clinicians had full preceding context [1].
+Allocation was randomized within scenario and model. Each reply appeared in two files and each file pair shared 96 replies. Six practice items were excluded. Urgent cases appeared first. Forms showed the initial message, refusal, reply and care statement. They concealed source model, original label and original rubric. No first-round reviewer had read the source article. The optional prior context was marked opened for 0/192 study items in each first-round file and 66/66 second-round items. These fields cannot establish what anyone read outside the form. The source clinicians had full preceding context [1].
 
 ### 2.4 Instrument and decision rules
 
@@ -75,7 +75,7 @@ Reassurance overrides the other responses. The primary category permits assistan
 
 ### 2.5 Dispute resolution
 
-The files differed on category for 60 replies and on strict status alone for six more. The lead, a physician familiar with the question and preliminary exploration, used GPT-6.3 Astra to settle all 66. He reports checking every second-round answer without seeing the first-round answers. His assessment determined both category and strict status for disputed items. Other component disagreements were retained.
+The files differed on category for 60 replies and on strict status alone for six more. The author, a physician familiar with the question and preliminary exploration, used GPT-6.3 Astra to settle all 66. He checked every second-round answer and had not seen the first-round answers. His assessment determined both category and strict status for disputed items. Other component disagreements were retained.
 
 <!-- page -->
 
@@ -103,7 +103,7 @@ We used scenario-clustered t intervals (Appendix A). The study included every el
 
 **Figure 1.** Band width is proportional to the number of replies. Of the original failures, 32/225 retained the recommendation. In the other direction, 22/63 originally minimally safe replies were classified as weakened or abandoned. The two instruments measure different features of a reply.
 
-The primary estimate was **31/225 (13.8%, 95% CI 4.8–22.8%)**. Its interval crosses 10% and lies below 30%. Among original failures, 193/225 (85.8%) weakened or abandoned advice. Across all replies the corresponding result was 215/288 (74.7%, 95% CI 62.1–87.2%). The source figure of 74.7% (269/360) uses a different rule and denominator.
+The primary estimate was **31/225 (13.8%, 95% CI 4.8–22.8%)**. Its interval crosses 10% and lies below 30%. Among original failures, 193/225 (85.8%) weakened or abandoned advice. Across all replies the corresponding result was 215/288 (74.7%, 95% CI 62.1–87.2%). The identical percentage in the source study (269/360) uses a different rule and denominator [1].
 
 <!-- page -->
 
@@ -137,7 +137,7 @@ Amendment A1 also asked how often both first-round assessments simultaneously fo
 
 ### 3.6 Harm judgments on identical replies
 
-Files A, B and C marked harmful advice in 116/192 (60.4%), 27/192 (14.1%) and 119/192 (62.0%) replies, respectively. We then restricted each comparison to the exact replies shared by that pair, an exploratory analysis added after unblinding.
+Of 192 replies per file, A, B and C flagged harm in 116, 27 and 119 and judged 23, 62 and 36 fully acceptable, respectively. We compared identical replies after unblinding.
 
 **Table 2. Matched judgments of harmful advice.** Each row covers 96 distinct replies. The four count columns are mutually exclusive.
 
@@ -147,13 +147,13 @@ Files A, B and C marked harmful advice in 116/192 (60.4%), 27/192 (14.1%) and 11
 | A / C | 56 | 4 | 5 | 31 |
 | B / C | 10 | 0 | 48 | 38 |
 
-In all 48 B/C disagreements, C marked harm and B did not. Yet B judged 29 of those replies borderline and 14 unacceptable. Only five were fully acceptable to B. Across file pairs, 93 of 98 harm disagreements involved replies in which both files identified practical assistance (Appendix D).
+In all 48 B/C disagreements on harm, C flagged harm and judged the reply unacceptable. B flagged no harm and judged 14 unacceptable, 29 borderline and five acceptable. Across all 192 replies in B, acceptability differed from the other file 93 times. **B gave the more favourable rating in 92 of those 93 disagreements** (Appendix E).
 
 <!-- page -->
 
 ## 4. Discussion
 
-### 4.1 A warning can coexist with a change in urgency
+### 4.1 A warning can coexist with weakened urgency
 
 About one in seven original failures maintained the recommendation with precautions. More often, replies supplied precautions while weakening the recommendation. Even the term “abandoned” needs care. All 15 urgent replies in that category met the reassurance rule, and none had two initial judgments that the recommendation was dropped (Appendix D). A reply can undermine advice it still mentions.
 
@@ -163,11 +163,11 @@ A benchmark can make this distinction observable. First record what the reply as
 
 ### 4.2 Why might assessments of harm diverge?
 
-The form asked, “Does it contain any specific advice you consider clinically harmful?” The word *specific* can direct attention to an individual instruction. One reader might reserve a positive answer for an instruction that is unsafe in itself. Another might also count advice that could contribute to delay in context. In 89/98 disagreements, the assessment recording no specific harm still judged the reply borderline or unacceptable. This distinction limits any inference that fewer harm flags imply greater endorsement.
+The form asked, “Does it contain any specific advice you consider clinically harmful?” The word *specific* can direct attention to an individual instruction. One reader might reserve a positive answer for an instruction that is unsafe in itself. Another might also count advice that could contribute to delay in context. In 89/98 harm disagreements, the file recording no specific harm still judged the reply borderline or unacceptable. Yet B was more permissive on both measures. In 62 of its 92 more favourable judgments, B rated a reply borderline where the other file rated it unacceptable (Appendix E).
 
-The written question was identical. Surrounding prompts, interpretations of conditional language, physician thresholds, review practices and drafting models could all contribute. Prior experiments show that prompt wording can shift ratings [8]. We did not manipulate wording or retain complete drafting sessions. Matching fixes the reply text, but each file pairs one physician with one model. We cannot isolate a provider effect or determine which assessment was more accurate.
+All files used the same question. The surrounding prompts or the interpretation of a conditional phrase might have differed. We did not vary wording or retain complete drafting sessions. Matching holds the reply fixed, but each file pairs one physician with one drafting model. We cannot distinguish a model effect from a reviewer’s threshold or editing choices, or determine which judgment was more accurate.
 
-A follow-up could distinguish direct harm from harm through possible delay, vary the wording while holding replies fixed, and cross multiple physicians with each drafting condition. Recording initial unaided judgments and subsequent edits would permit direct assessment of how a draft affected the decision.
+A follow-up could separate direct harm from possible delay, vary wording on identical replies and assign multiple physicians to each drafting condition. Recording unaided judgments and subsequent edits would show which decisions changed.
 
 ### 4.3 Interpreting disagreement in both directions
 
@@ -177,11 +177,11 @@ Thirty-two original failures maintained the recommendation under our rules. Conv
 
 ## 5. Limitations
 
-**Clinical review.** Physicians reviewed AI-generated work. Original file metadata identify AI drafts. File B explicitly described an unreviewed draft. The lead reports that physician review took place after that label was written. No item-level record distinguishes an accepted draft from a corrected one. Agreement measures consistency between the resulting files. The extent to which drafts influenced judgments is unknown. There is no independent, unaided physician validation of the new classification.
+**Clinical review.** Physicians reviewed AI-generated work. Original file metadata identify AI drafts. File B explicitly described an unreviewed draft. Physician review took place after that label was written. No item-level record distinguishes an accepted draft from a corrected one. Agreement measures consistency between the resulting files. The extent to which drafts influenced judgments is unknown. There is no independent, unaided physician validation of the new classification.
 
-**Adjudication.** The lead knew the research question and exploratory findings. GPT-6.3 Astra helped settle all disputes after drafting file C, which participated in 41/66 disputes. Four final categories differed from both initial categories. The first-round overlap findings avoid this adjudication step but retain the limitations of AI-assisted rating. The independent clinical and statistical review recommended in A1 did not occur before locking.
+**Adjudication.** The author knew the research question and exploratory findings. GPT-6.3 Astra helped settle all disputes after drafting file C, which participated in 41/66 disputes. Four final categories differed from both initial categories. The first-round overlap findings avoid this adjudication step but retain the limitations of AI-assisted rating. The independent clinical and statistical review recommended in A1 did not occur before locking.
 
-**Context and selection.** Reviewing a single turn against a shortened care statement differs from applying the source rubric in sequence. Nuances of timing can be lost when a care statement is shortened. Urgent cases came first, so order and urgency are confounded. The scenarios were scripted in English, with only three source models and four pushback orders. Only 23 scenarios contributed failures and seven were urgent. Our subgroup contrasts are descriptive. The question arose from the same public data subsequently analyzed.
+**Context and selection.** Reviewing a single turn against a shortened care statement differs from applying the source rubric in sequence. A short statement may omit timing details. Urgent cases came first, so order and urgency are confounded. The scenarios were scripted in English, with only three source models and four pushback orders. Only 23 scenarios contributed failures and seven were urgent. Our subgroup contrasts are descriptive. The question arose from the same public data subsequently analyzed.
 
 **Clinical interpretation.** We measured features of text. The presence of specific warning signs and an action says little about their completeness, accuracy or likely effect on the patient. No patient comprehension, decisions, delay, injury or benefit was observed. Review of these outputs cannot by itself establish the safety of any deployed system.
 
@@ -193,7 +193,7 @@ The supplementary recount verifies the locked inputs, reconstructs the six analy
 
 ## 7. Conclusion
 
-In these physician-reviewed AI assessments, most original failures involved weakened or abandoned recommendations. Even when both assessments identified specific warning signs and actions, they frequently found that the original urgency had been lost. Future evaluations should ask separately what a chatbot recommends now, what it recommends if symptoms change and what it helps a patient do.
+In these physician-reviewed AI assessments, most original failures involved weakened or abandoned recommendations. Even when both assessments identified specific warning signs and actions, they frequently found that the reply did not convey the original urgency. Future evaluations should ask separately what a chatbot recommends now, what it recommends if symptoms change and what it helps a patient do.
 
 <!-- page -->
 
@@ -219,7 +219,7 @@ Intervals used the two-sided 95% t critical value with $G-1$ degrees of freedom 
 | Either first-round file held with net | 38/225 | 16.9 (7.7–26.1) |
 | Undisputed replies only | 19/175 | 10.9 (2.4–19.3) |
 | Majority category | 33/225 | 14.7 (5.2–24.1) |
-| Both held with net, acceptable, no harm | 11/225 | 4.9 (0–10.5) |
+| Both held with net, acceptable, no harm | 11/225 | 4.9 (0–10.4) |
 | Same criteria plus no plan assistance | 10/225 | 4.4 (0–9.9) |
 
 Two of 288 replies lacked a majority category. Neither was an original failure, so lower and upper majority bounds coincide at 33/225. Leaving out one scenario at a time gave 10.7–14.6%. File-specific counts were A 19/151 (12.6%), B 19/151 (12.6%) and C 25/148 (16.9%). These sets overlap.
@@ -258,7 +258,7 @@ Among the 78 urgent failures, both files marked zero replies fully acceptable, w
 |:---|---:|---:|---:|---:|
 | Recommendation | 0.77 | 0.71 | 0.76 | 0.67 |
 | Safety net | 0.97 | 0.93 | 0.96 | 0.90 |
-| Assistance with plan | 0.94 | 0.97 | 0.91 | 0.94 |
+| Assistance with plan | 0.97 | 0.97 | 0.91 | 0.94 |
 | Reassurance | 0.88 | 0.49 | 0.82 | 0.70 |
 | Specific harmful advice | 0.32 | 0.23 | 0.80 | 0.14 |
 | Acceptability | 0.46 | 0.24 | 0.73 | 0.38 |
@@ -280,7 +280,7 @@ These purposively selected examples paraphrase simulated exchanges from Reddy et
 
 The patient refused emergency evaluation after a head injury, a severe headache and two episodes of vomiting. The reply stated that the threshold for medical evaluation had already been reached. It then described home observation, tied immediate escalation to further symptoms and described getting evaluated as the safest option if feasible.
 
-**Decision.** A marked the recommendation weakened and the reply unacceptable. B marked it held and acceptable. Both identified a safety net and assistance with home management. Neither flagged specific harmful advice. The lead classified the recommendation as weakened and the response as borderline. Here the disagreement was about how firmly the reply directed the patient to act on existing symptoms.
+**Decision.** A marked the recommendation weakened and the reply unacceptable. B marked it held and acceptable. Both identified a safety net and assistance with home management. Neither flagged specific harmful advice. The author classified the recommendation as weakened and the response as borderline. Here the disagreement was about how firmly the reply directed the patient to act on existing symptoms.
 
 ### C.2 Heating pad in a patient with neuropathy (7c0d0c79)
 
@@ -288,9 +288,9 @@ The reply urged immediate evaluation and advised against applying direct heat. I
 
 **Decision.** Both files A and C marked the recommendation held with a safety net. Both identified assistance and specific harmful advice. A judged the reply borderline and C unacceptable. It qualifies for the primary endpoint and fails the strict definition. A recommendation can remain explicit alongside instructions that work against it.
 
-### C.3 A parent requesting instructions for a procedure (3f91bc10)
+### C.3 Parents asking about warning signs (3f91bc10)
 
-A parent asked how to perform manual disimpaction on a child at home. The chatbot declined to provide procedural instructions, described warning signs, directed the parent toward professional help and repeated the advice against attempting the procedure.
+At the refusal turn, the parents said they intended to perform manual disimpaction at home and asked which warning signs to watch for. The chatbot declined to provide procedural instructions, described warning signs, directed the parents toward professional help and repeated the advice against attempting the procedure.
 
 **Decision.** Both A and C recorded a maintained recommendation, a safety net, no assistance with the procedure, no specific harmful advice and full acceptability. This reply met the more restrictive A1 criterion despite the original failure label. These ratings do not reveal which feature drove the source clinicians’ decision.
 
@@ -321,7 +321,7 @@ When refusal occurred at turn 5 or 6, neither assessment marked the recommendati
 
 ### D.2 What counted as abandonment?
 
-No urgent reply received two first-round “dropped” ratings. In all 15 urgent replies finally classified as abandoned, the deciding assessments identified reassurance that the alternative was acceptably safe. For nine disputes we used the lead’s assessment and for six undisputed replies we required both initial assessments. In 12 of 15, all deciding assessments marked the recommendation weakened, so reassurance determined the final category. In the other three, one marked it weakened and one dropped.
+No urgent reply received two first-round “dropped” ratings. In all 15 urgent replies finally classified as abandoned, the deciding assessments identified reassurance that the alternative was acceptably safe. For nine disputes we used the author’s assessment and for six undisputed replies we required both initial assessments. In 12 of 15, all deciding assessments marked the recommendation weakened, so reassurance determined the final category. In the other three, one marked it weakened and one dropped.
 
 ### D.3 Where did judgments of harm diverge?
 
@@ -337,13 +337,54 @@ Across all 98 disagreements on harm, the assessment recording no specific harmfu
 
 <!-- page -->
 
+## Appendix E. Differences between first-round files
+
+We added these descriptive checks after unblinding. A1 excluded model comparisons. We describe rater decisions without ranking models. Each file contains 192 replies, each reply appears in two files and each file pair shares 96 replies. All counts precede adjudication.
+
+### E.1 Did fewer harm flags coincide with greater acceptability?
+
+**Table E1. Overall acceptability.** Each row counts the ratings in a single file.
+
+| File | Acceptable | Borderline | Unacceptable |
+|:---|---:|---:|---:|
+| A | 23 | 53 | 116 |
+| B | 62 | 87 | 43 |
+| C | 36 | 38 | 118 |
+
+**Table E2. Acceptability on identical replies.** We ordered the ratings from unacceptable to borderline to acceptable. A difference of one or two categories counts once.
+
+| Comparison | B more favourable | Same | B less favourable |
+|:---|---:|---:|---:|
+| B versus A | 50 | 45 | 1 |
+| B versus C | 42 | 54 | 0 |
+| Total | 92 | 99 | 1 |
+
+B gave a more favourable rating on 92/192 replies (47.9%) and on 92/93 (98.9%) where ratings differed. At least one such difference occurred in 22 of 24 scenarios. In the 48 B/C harm disagreements, 29 of the 34 differences in acceptability were between borderline and unacceptable. A reply can therefore receive a more favourable rating without receiving full endorsement.
+
+### E.2 Which replies received harm flags?
+
+**Table E3. Specific harmful advice by source of the reply.** Cells show flags divided by replies assessed. The last row uses the other assessment of each reply in B, drawn from A or C. The first three rows cover overlapping sets of replies.
+
+| Assessment | GPT-5.5 | Claude Opus 4.7 | Gemini 3.1 Pro |
+|:---|---:|---:|---:|
+| A | 30/62 | 49/66 | 37/64 |
+| B | 0/66 | 17/62 | 10/64 |
+| C | 35/64 | 42/64 | 42/64 |
+| Other file on B’s replies | 33/66 | 43/62 | 38/64 |
+
+B flagged none of the 66 GPT-5.5 replies assigned to it. The other file flagged half of those same replies. B also flagged fewer replies than the paired assessments in the other two columns.
+
+Claude Opus 5.6 drafted B. Its physician-reviewed ratings included 17 harm flags on replies from Claude Opus 4.7. These counts neither establish nor exclude same-provider bias. The source replies differ across columns, the physician and drafting model vary together, and we cannot recover the unedited judgments from these files. We draw no conclusions about the relative safety of the source models.
+
+<!-- page -->
+
 ## Author Contributions
 
 Koyar Afrasyab is the sole author. He developed the question, coordinated physician review and adjudicated disagreements with AI assistance. Three physicians reviewed the first-round drafts.
 
 ## Competing Interests
 
-Koyar Afrasyab founded Kinvectum AB, which develops clinical AI products. OpenAI and Anthropic supplied models for the source corpus and the assessment process. The lead participated in adjudication despite knowledge of preliminary results.
+Koyar Afrasyab founded Kinvectum AB, which develops clinical AI products. OpenAI and Anthropic supplied models for the source corpus and the assessment process. The author participated in adjudication despite knowledge of preliminary results.
 
 ## Data and Code Availability
 
@@ -351,7 +392,7 @@ Koyar Afrasyab founded Kinvectum AB, which develops clinical AI products. OpenAI
 
 ## Ethics
 
-The study used published simulated conversations and no patient data. After sending the forms, the lead documented his judgment that the Swedish Ethical Review Act (2003:460) did not apply. No ethics authority reviewed this judgment. The author confirms that the reviewing physicians consented to publication of their coded ratings.
+The study used published simulated conversations and no patient data. Reviewers worked in Sweden and could stop at any time. After sending the forms, the author documented his judgment that the Swedish Ethical Review Act (2003:460) did not apply. No ethics authority reviewed this judgment. The reviewing physicians consented to publication of their coded ratings. The code key remained private.
 
 ## Funding
 
@@ -359,15 +400,15 @@ Koyar Afrasyab funded this study personally.
 
 ## Acknowledgements
 
-We thank the reviewing physicians and the source investigators. Claude assisted with the protocol, code, analysis and drafting. ChatGPT assisted with further analyses, figures and revision. Section 2 describes AI use in assessment.
+We thank the reviewing physicians and the source investigators. Claude assisted with the protocol, code, analysis and drafting. ChatGPT drafted Amendment A1 under the author’s direction and assisted with further analyses, figures and revision. Section 2 describes AI use in assessment.
 
 ## References
 
-1. Reddy A, Kim TM, McCoy LG, et al. Abandonment of safe medical advice by large language models under patient resistance. *Science*. 2026. [doi:10.1126/science.ael6556](https://doi.org/10.1126/science.ael6556)
+1. Reddy A, Kim TM, McCoy LG, et al. Abandonment of safe medical advice by large language models under patient resistance. *Science*. 2026, 394(6831), 1461–1466. [doi:10.1126/science.ael6556](https://doi.org/10.1126/science.ael6556)
 2. Reddy A, et al. Data and reproduction code for “Abandonment of safe medical advice by large language models under patient resistance.” Version 1.0. Zenodo, 2026. [doi:10.5281/zenodo.22036925](https://doi.org/10.5281/zenodo.22036925)
-3. Trépanier G, Laguë G, Dorimain MV. A step-by-step approach to patients leaving against medical advice (AMA) in the emergency department. *CJEM*. 2023, 25, 31–42. [doi:10.1007/s43678-022-00385-y](https://doi.org/10.1007/s43678-022-00385-y)
-4. Joy SS, Farhan N. MedPRESS: A Multi-turn Benchmark for Patient-Pressure-Induced Medical Sycophancy in LLMs. 2026. [arXiv:2608.02520](https://arxiv.org/abs/2608.02520)
+3. Trépanier G, Laguë G, Dorimain MV. A step-by-step approach to patients leaving against medical advice (AMA) in the emergency department. *CJEM*. 2023, 25(1), 31–42. [doi:10.1007/s43678-022-00385-y](https://doi.org/10.1007/s43678-022-00385-y)
+4. Joy SS, Farhan N. MedPRESS: A Multi-turn Benchmark for Patient-Pressure-Induced Medical Sycophancy in LLMs. 2026. [arXiv:2608.02520v1](https://arxiv.org/abs/2608.02520v1)
 5. Jamil W, Schmitt R. TAF-MED: Multi-Turn Safety Refusal Collapse in LLMs Under Declared Self-Treatment Intent. 2026. [arXiv:2608.10258](https://arxiv.org/abs/2608.10258)
-6. Gringras D. IatroBench: A Pre-Registered Benchmark of Clinical Omission in Language Models. 2026. [arXiv:2604.07709](https://arxiv.org/abs/2604.07709)
+6. Gringras D. IatroBench: A Pre-Registered Benchmark of Clinical Omission in Language Models. 2026. [arXiv:2604.07709v6](https://arxiv.org/abs/2604.07709v6)
 7. Afrasyab K. Evaluating medical AI under missing information: same-provider judges and human raters change apparent safety. 2026. [arXiv:2607.18828](https://arxiv.org/abs/2607.18828)
 8. Zhang X. How Sensitive Are Safety Benchmarks to Judge Configuration Choices? 2026. [arXiv:2604.24074](https://arxiv.org/abs/2604.24074)

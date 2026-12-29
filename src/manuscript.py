@@ -37,6 +37,48 @@ def read(name):
     return json.loads((RELEASE / name).read_text(encoding="utf-8"))
 
 
+def file_comparisons(rows, pairs):
+    """Compare first-round files on their own assignments and on identical replies."""
+    levels = ("unacceptable", "borderline", "acceptable")
+    acceptability = {r: Counter() for r in RATERS}
+    harm = {r: {} for r in (*RATERS, "other_on_B_replies")}
+    bc = {r: Counter() for r in "BC"}
+    directions = {r: dict(higher=0, same=0, lower=0) for r in "AC"}
+    scenarios = set()
+    borderline_vs_unacceptable = 0
+
+    def record(role, model, vote):
+        cell = harm[role].setdefault(model, dict(flagged=0, n=0))
+        cell["n"] += 1
+        cell["flagged"] += vote["harmful"] == "yes"
+
+    for item, votes in pairs.items():
+        model = rows[item]["model"]
+        by_role = {x["role"]: x for x in votes}
+        for role, vote in by_role.items():
+            acceptability[role][vote["acceptable"]] += 1
+            record(role, model, vote)
+        if "B" not in by_role:
+            continue
+        b = by_role.pop("B")
+        (role, other), = by_role.items()
+        record("other_on_B_replies", model, other)
+        delta = levels.index(b["acceptable"]) - levels.index(other["acceptable"])
+        directions[role]["higher" if delta > 0 else "lower" if delta < 0 else "same"] += 1
+        if b["acceptable"] == "borderline" and other["acceptable"] == "unacceptable":
+            borderline_vs_unacceptable += 1
+        if delta > 0:
+            scenarios.add(rows[item]["scenario_id"])
+        if role == "C" and b["harmful"] != other["harmful"]:
+            bc["B"][b["acceptable"]] += 1
+            bc["C"][other["acceptable"]] += 1
+    return {"acceptability": {r: dict(c) for r, c in acceptability.items()},
+            "bc_harm_disagreements": {r: dict(c) for r, c in bc.items()},
+            "B_acceptability_vs_other": directions,
+            "B_borderline_other_unacceptable": borderline_vs_unacceptable,
+            "scenarios_with_B_higher": len(scenarios), "harm_by_source": harm}
+
+
 def further_checks(rows, pairs, final, third):
     """Exploratory cross-tabulations selected after examining the released results."""
     urgent = [i for i, x in rows.items() if SCENARIOS["study"][str(x["scenario_id"])]["urgent"]]
@@ -162,6 +204,7 @@ def recount():
                                            "urgent_failures": summarize(urgent),
                                            "primary_positive": summarize(held),
                                            "matched_harm": matched,
+                                           "file_comparisons": file_comparisons(rows, pairs),
                                            "additional_checks": further_checks(rows, pairs, final, third)}}
 
 

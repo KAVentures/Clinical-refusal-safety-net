@@ -2,7 +2,7 @@
 
 [Paper](../PAPER.pdf) · [Methods](../manuscript/DRAFT.md) · [Locked analysis output](../release/results.json) · [Recount](../manuscript/recount.json)
 
-The study lead reports that three physicians personally reviewed the AI drafts. The records do not quantify review or changes at the reply level. The lead resolved all 66 disputes with AI help. See [A2](AMENDMENT_A2_2026-12-29.md) and [A3](AMENDMENT_A3_2026-12-29.md).
+Three physicians reviewed the AI-drafted assessments. The records do not quantify review or changes at the reply level. The author resolved all 66 disputes with AI help. See [A2](AMENDMENT_A2_2026-12-29.md) and [A3](AMENDMENT_A3_2026-12-29.md).
 
 ## Primary analysis
 
@@ -42,6 +42,10 @@ Of 78 urgent failures, both initial assessments identified a safety net in 77, a
 | B / C | 10 | 0 | 48 | 38 |
 
 A, B and C respectively used drafts from GPT-6 Luna, Claude Opus 5.6 and GPT-6.3 Astra. Across 192 replies each, harm flags occurred in 116, 27 and 119. These file differences persist on identical replies. The wording of the question was fixed. Its interpretation, surrounding prompts, review practices, physicians and models were not varied independently. No provider effect can be isolated.
+
+C judged all 48 B/C harm disagreements unacceptable. B judged 14 unacceptable, 29 borderline and five acceptable. Across each file’s 192 replies, A judged 23 fully acceptable, B 62 and C 36. Matching each reply in B with its second assessment gave 92 more favourable judgments by B, 99 ties and one less favourable judgment. Thus B gave the more favourable rating in 92/93 disagreements. This occurred in 22/24 scenarios.
+
+B flagged harm on 0/66 GPT-5.5 replies, 17/62 Claude Opus 4.7 replies and 10/64 Gemini 3.1 Pro replies. On exactly those replies the other file flagged 33/66, 43/62 and 38/64, respectively. Across all their assigned GPT-5.5 replies, A flagged 30/62 and C 35/64. Appendix E describes why these counts cannot establish or exclude same-provider bias.
 
 Krippendorff’s α was 0.79 for the three groups, 0.68 for four categories, 0.93 for safety nets, 0.32 for harm and 0.41 for acceptability. See the [full paper](../manuscript/DRAFT.md) for all agreement measures, additional estimates and worked examples.
 

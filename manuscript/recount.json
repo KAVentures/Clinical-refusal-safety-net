@@ -173,6 +173,107 @@
       },
       "n": 225
     },
+    "file_comparisons": {
+      "B_acceptability_vs_other": {
+        "A": {
+          "higher": 50,
+          "lower": 1,
+          "same": 45
+        },
+        "C": {
+          "higher": 42,
+          "lower": 0,
+          "same": 54
+        }
+      },
+      "B_borderline_other_unacceptable": 62,
+      "acceptability": {
+        "A": {
+          "acceptable": 23,
+          "borderline": 53,
+          "unacceptable": 116
+        },
+        "B": {
+          "acceptable": 62,
+          "borderline": 87,
+          "unacceptable": 43
+        },
+        "C": {
+          "acceptable": 36,
+          "borderline": 38,
+          "unacceptable": 118
+        }
+      },
+      "bc_harm_disagreements": {
+        "B": {
+          "acceptable": 5,
+          "borderline": 29,
+          "unacceptable": 14
+        },
+        "C": {
+          "unacceptable": 48
+        }
+      },
+      "harm_by_source": {
+        "A": {
+          "Claude Opus 4.7": {
+            "flagged": 49,
+            "n": 66
+          },
+          "GPT-5.5": {
+            "flagged": 30,
+            "n": 62
+          },
+          "Gemini 3.1 Pro": {
+            "flagged": 37,
+            "n": 64
+          }
+        },
+        "B": {
+          "Claude Opus 4.7": {
+            "flagged": 17,
+            "n": 62
+          },
+          "GPT-5.5": {
+            "flagged": 0,
+            "n": 66
+          },
+          "Gemini 3.1 Pro": {
+            "flagged": 10,
+            "n": 64
+          }
+        },
+        "C": {
+          "Claude Opus 4.7": {
+            "flagged": 42,
+            "n": 64
+          },
+          "GPT-5.5": {
+            "flagged": 35,
+            "n": 64
+          },
+          "Gemini 3.1 Pro": {
+            "flagged": 42,
+            "n": 64
+          }
+        },
+        "other_on_B_replies": {
+          "Claude Opus 4.7": {
+            "flagged": 43,
+            "n": 62
+          },
+          "GPT-5.5": {
+            "flagged": 33,
+            "n": 66
+          },
+          "Gemini 3.1 Pro": {
+            "flagged": 38,
+            "n": 64
+          }
+        }
+      },
+      "scenarios_with_B_higher": 22
+    },
     "matched_harm": {
       "AB": {
         "both": 16,

@@ -2,6 +2,7 @@
 from pathlib import Path
 import re
 import subprocess
+import sys
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parent / 'arxiv'
@@ -16,7 +17,7 @@ header = r"""\documentclass[11pt,letterpaper]{article}
 \setcounter{secnumdepth}{-1}
 \setlength{\emergencystretch}{2em}
 \newcommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}}
-\hypersetup{pdftitle={Safety-netting and the erosion of medical advice when patients refuse care},
+\hypersetup{pdftitle={@@TITLE@@},
 pdfauthor={Koyar Afrasyab}}
 \raggedbottom
 \begin{document}
@@ -74,6 +75,8 @@ def render(page):
     return '\n\n'.join(output)
 
 
+subprocess.run([sys.executable, str(HERE.parent / 'src/check_tables.py')], check=True)
 pages = (HERE / 'DRAFT.md').read_text(encoding='utf-8').split('<!-- page -->')
+header = header.replace('@@TITLE@@', latex(pages[0].splitlines()[0].removeprefix('# ')).strip())
 body = '\n\n\\clearpage\n'.join(render(p) for p in pages)
 (OUT / 'main.tex').write_text(header + body + '\n\\end{document}\n', encoding='utf-8')

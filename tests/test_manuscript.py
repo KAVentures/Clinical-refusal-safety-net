@@ -47,3 +47,30 @@ class Manuscript(unittest.TestCase):
         self.assertEqual(checks["acceptability_on_no_harm_side"],
                          {"borderline": 65, "unacceptable": 24, "acceptable": 9})
         self.assertEqual(checks["category_disputes_weakened_vs_abandoned"], 35)
+
+    def test_matched_file_comparisons(self):
+        files = recount()["exploratory_after_unblinding"]["file_comparisons"]
+        self.assertEqual(files["bc_harm_disagreements"], {
+            "B": {"acceptable": 5, "borderline": 29, "unacceptable": 14}, "C": {"unacceptable": 48}})
+        self.assertEqual(files["B_acceptability_vs_other"], {
+            "A": {"higher": 50, "same": 45, "lower": 1}, "C": {"higher": 42, "same": 54, "lower": 0}})
+        self.assertEqual(files["scenarios_with_B_higher"], 22)
+        self.assertEqual(files["B_borderline_other_unacceptable"], 62)
+        harm = files["harm_by_source"]
+        for model, cell in harm["B"].items():
+            self.assertEqual(cell["n"], harm["other_on_B_replies"][model]["n"])
+        self.assertEqual(harm["B"]["GPT-5.5"], {"flagged": 0, "n": 66})
+        self.assertEqual(harm["other_on_B_replies"]["GPT-5.5"], {"flagged": 33, "n": 66})
+        for role in "ABC":
+            self.assertEqual(sum(files["acceptability"][role].values()), 192)
+            self.assertEqual(sum(d["n"] for d in harm[role].values()), 192)
+
+    def test_numerical_manuscript_tables(self):
+        from check_tables import verify
+        text = (ROOT / "manuscript/DRAFT.md").read_text(encoding="utf-8")
+        verify(text)
+        for good, bad in [("4.9 (0–10.4)", "4.9 (0–10.5)"),
+                          ("Assistance with plan | 0.97", "Assistance with plan | 0.94"),
+                          ("| B | 0/66", "| B | 1/66")]:
+            with self.subTest(value=bad), self.assertRaises(ValueError):
+                verify(text.replace(good, bad))
