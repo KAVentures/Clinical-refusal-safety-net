@@ -41,7 +41,7 @@ A proper literature search (see `PRIOR_WORK.md`) is still needed before submissi
 - [x] The author confirmed the task briefing, right to stop, private name-to-code key and work in Sweden. See [ETHICS.md](ETHICS.md).
 - [x] Lead's ethics decision documented in [ETHICS.md](ETHICS.md).
 - [x] The confirmed facts and published-note screening are recorded in ETHICS.md. The initial rationale remains a retrospective author assessment.
-- [x] Checked the [eight manuscript references](REFERENCE_AUDIT.md) and consulted the main source article.
+- [x] Checked the [15 manuscript references](REFERENCE_AUDIT.md) and consulted the main source article.
 - [ ] Independent medical and statistical review, full supplement check and broader literature search.
 - [x] Registration: the lead decided against OSF. This replaces the registration steps in the protocol and amendment A1. Do not call the study preregistered.
 - [x] First ratings checkpointed before the second round was joined, and lock published before unblinding.

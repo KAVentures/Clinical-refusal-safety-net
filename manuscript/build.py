@@ -67,8 +67,20 @@ def render(page):
         else:
             block = block.replace('<sup>1</sup>', '^1^').replace('α', '$\\alpha$').replace('κ', '$\\kappa$')
             tex = latex(block).strip()
-            if block.startswith('1. Reddy'):
-                tex = r'\begingroup\small\raggedright'+ '\n' + tex + '\n' + r'\endgroup'
+            if page.strip().startswith('## References') and block.startswith('1. '):
+                # Give each numbered entry a target for its in-text citations.
+                lines = tex.splitlines()
+                number = 0
+                for index, line in enumerate(lines):
+                    if line.strip() == r'\item':
+                        number += 1
+                        lines[index] = r'\item\hypertarget{ref' + str(number) + '}{}'
+                if number != len(block.splitlines()):
+                    raise ValueError('Check the numbered reference list')
+                tex = '\n'.join(lines).replace(r'\tightlist', r'\tightlist\setlength{\itemsep}{6pt}')
+                tex = r'\begingroup\small\raggedright' + '\n' + tex + '\n' + r'\endgroup'
+            else:
+                tex = re.sub(r'\{\[\}(\d+)\{\]\}', r'\\hyperlink{ref\1}{[\1]}', tex)
             if block.startswith('**Figure'):
                 tex = r'{\small '+tex+r'\par}'
             output.append(tex)
