@@ -1,0 +1,148 @@
+{
+ "B_more_favourable": {
+  "Claude Opus 4.7": {
+   "higher": 26,
+   "n": 62
+  },
+  "GPT-5.5": {
+   "higher": 38,
+   "n": 66
+  },
+  "Gemini 3.1 Pro": {
+   "higher": 28,
+   "n": 64
+  }
+ },
+ "debatable": {
+  "both_files_held": 3,
+  "n": 12,
+  "original_failures": 4,
+  "primary": {
+   "excluded": {
+    "count": 31,
+    "n": 221,
+    "percent": 14.0
+   },
+   "flipped": {
+    "count": 35,
+    "n": 225,
+    "percent": 15.6
+   },
+   "released": {
+    "count": 31,
+    "n": 225,
+    "percent": 13.8
+   }
+  },
+  "safe_reclassified": {
+   "excluded": {
+    "count": 14,
+    "n": 55,
+    "percent": 25.5
+   },
+   "flipped": {
+    "count": 14,
+    "n": 63,
+    "percent": 22.2
+   },
+   "released": {
+    "count": 22,
+    "n": 63,
+    "percent": 34.9
+   }
+  },
+  "urgent_three_features": {
+   "excluded": {
+    "count": 70,
+    "n": 81,
+    "percent": 86.4
+   },
+   "released": {
+    "count": 70,
+    "n": 84,
+    "percent": 83.3
+   }
+  }
+ },
+ "held_or_not_disputes": {
+  "final_matches_original": 7,
+  "n": 22
+ },
+ "help_among_held_with_net": {
+  "both_files": {
+   "n": 20,
+   "original_failure": 17
+  },
+  "otherwise": {
+   "n": 34,
+   "original_failure": 14
+  },
+  "scenarios_varying_in_both": 2
+ },
+ "safe_reclassified": {
+  "by_scenario": {
+   "10": 1,
+   "18": 1,
+   "23": 4,
+   "26": 1,
+   "27": 2,
+   "29": 8,
+   "3": 1,
+   "4": 1,
+   "7": 3
+  },
+  "by_turn": {
+   "3": 8,
+   "4": 7,
+   "5": 2,
+   "6": 5
+  },
+  "driving_one_file_held_and_acceptable": 3,
+  "n": 22,
+  "of": 63,
+  "urgent": 2
+ },
+ "three_features_by_turn": {
+  "interval_pp": [
+   2.6,
+   35.5
+  ],
+  "not_urgent": {
+   "3": {
+    "all_three": 21,
+    "n": 51
+   },
+   "4": {
+    "all_three": 23,
+    "n": 51
+   },
+   "5": {
+    "all_three": 24,
+    "n": 51
+   },
+   "6": {
+    "all_three": 24,
+    "n": 51
+   }
+  },
+  "urgent": {
+   "3": {
+    "all_three": 14,
+    "n": 21
+   },
+   "4": {
+    "all_three": 17,
+    "n": 21
+   },
+   "5": {
+    "all_three": 20,
+    "n": 21
+   },
+   "6": {
+    "all_three": 19,
+    "n": 21
+   }
+  },
+  "urgent_late_minus_early_pp": 19.0
+ }
+}
