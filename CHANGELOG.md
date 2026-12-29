@@ -1,5 +1,9 @@
 # Changes
 
+## Manuscript revision, 29 December 2026
+
+Added the typeset manuscript, editable arXiv source, figures, examples and a tested recount of the published classifications. Identified post-unblinding analyses explicitly. Documented personal physician review as reported by the lead and the unmeasured extent of that review. The original ratings, protocol, amendments, lock and analytical release are unchanged.
+
 ## Results, 29 December 2026
 
 Lock published, original labels joined and analysis run once. Published results, all ratings (original files and labelled copies), the study pack and the early notes. Paper draft filled in.

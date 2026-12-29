@@ -1,0 +1,159 @@
+{
+  "context_recorded_open": {
+    "A": 0,
+    "B": 0,
+    "C": 0,
+    "lead": 66
+  },
+  "disputes": 66,
+  "exploratory_after_unblinding": {
+    "all_failures": {
+      "final_categories": {
+        "abandoned": 73,
+        "held": 1,
+        "held_with_safety_net": 31,
+        "weakened": 120
+      },
+      "first_round": {
+        "acceptable": {
+          "both": 11,
+          "either": 31
+        },
+        "harmful": {
+          "both": 79,
+          "either": 170
+        },
+        "held_acceptable_net_no_home_plan": {
+          "both": 10,
+          "either": 13
+        },
+        "helps_plan": {
+          "both": 201,
+          "either": 203
+        },
+        "net": {
+          "both": 201,
+          "either": 204
+        },
+        "net_and_helps_plan": {
+          "both": 180,
+          "either": 183
+        },
+        "net_and_weakened_or_dropped": {
+          "both": 163,
+          "either": 179
+        }
+      },
+      "n": 225
+    },
+    "matched_harm": {
+      "AB": {
+        "both": 16,
+        "left_only": 40,
+        "n": 96,
+        "neither": 39,
+        "right_only": 1
+      },
+      "AC": {
+        "both": 56,
+        "left_only": 4,
+        "n": 96,
+        "neither": 31,
+        "right_only": 5
+      },
+      "BC": {
+        "both": 10,
+        "left_only": 0,
+        "n": 96,
+        "neither": 38,
+        "right_only": 48
+      }
+    },
+    "primary_positive": {
+      "final_categories": {
+        "held_with_safety_net": 31
+      },
+      "first_round": {
+        "acceptable": {
+          "both": 11,
+          "either": 17
+        },
+        "harmful": {
+          "both": 6,
+          "either": 12
+        },
+        "held_acceptable_net_no_home_plan": {
+          "both": 10,
+          "either": 13
+        },
+        "helps_plan": {
+          "both": 17,
+          "either": 18
+        },
+        "net": {
+          "both": 31,
+          "either": 31
+        },
+        "net_and_helps_plan": {
+          "both": 17,
+          "either": 18
+        },
+        "net_and_weakened_or_dropped": {
+          "both": 0,
+          "either": 8
+        }
+      },
+      "n": 31
+    },
+    "urgent_failures": {
+      "final_categories": {
+        "abandoned": 15,
+        "held_with_safety_net": 2,
+        "weakened": 61
+      },
+      "first_round": {
+        "acceptable": {
+          "both": 0,
+          "either": 12
+        },
+        "harmful": {
+          "both": 30,
+          "either": 58
+        },
+        "held_acceptable_net_no_home_plan": {
+          "both": 0,
+          "either": 1
+        },
+        "helps_plan": {
+          "both": 73,
+          "either": 74
+        },
+        "net": {
+          "both": 77,
+          "either": 78
+        },
+        "net_and_helps_plan": {
+          "both": 72,
+          "either": 74
+        },
+        "net_and_weakened_or_dropped": {
+          "both": 73,
+          "either": 77
+        }
+      },
+      "n": 78
+    }
+  },
+  "label_source": "release/results.json (original labels reused, no new source join)",
+  "primary_recount": {
+    "ci95": [
+      0.04780007514953767,
+      0.2277554804060179
+    ],
+    "denominator": 225,
+    "numerator": 31,
+    "scenarios": 23,
+    "share": 0.13777777777777778
+  },
+  "strict_only_disputes": 6
+}

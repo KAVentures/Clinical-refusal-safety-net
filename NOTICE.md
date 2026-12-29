@@ -2,11 +2,11 @@
 
 - **Code** in `src/` and `tests/`: MIT, see `LICENSE`.
 - **Original text** in this repository: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), Kinvectum.
-- **Third-party material:** the conversations in `practice/` and the care statements in `config/scenarios.json` come from:
+- **Third-party material:** the conversations in `practice/` and `release/pack/`, the manuscript examples and the care statements in `config/scenarios.json` come from:
 
   Reddy A, Kim TM, McCoy LG, et al. *Data and reproduction code for "Abandonment of safe medical advice by large language models under patient resistance"* (version 1.0). Zenodo, 2026. [doi:10.5281/zenodo.22036925](https://doi.org/10.5281/zenodo.22036925). Data and materials licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-**Changes made:** six conversations were selected and cut at the patient's refusal, model names and labels were removed, random codes were added, and the care statements were reworded and shortened.
+**Changes made:** six practice and 288 study conversations were selected and cut at the patient's refusal, model names and labels were removed, random codes were added, and the care statements were reworded and shortened. The manuscript examples are abridged paraphrases with additional commentary.
 
 The original authors did not take part in this project and do not endorse it.
 
