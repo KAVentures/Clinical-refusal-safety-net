@@ -38,4 +38,4 @@ If a rater reports distress, or a note contains sensitive information, pause and
 
 ## Suggested wording for the paper
 
-> The study used published conversations with simulated patients and no patient data. Physicians gave professional assessments of text under a code, and no sensitive personal data were collected. The study lead judged that the study did not require approval under the Swedish Act on ethical review (2003:460). This judgement was documented after rating had begun and was not reviewed by an ethics authority.
+> The study used published conversations with simulated patients and no patient data. Physicians checked AI-drafted assessments of text under a code, and no sensitive personal data were collected. The study lead judged that the study did not require approval under the Swedish Act on ethical review (2003:460). This judgement was documented after rating had begun and was not reviewed by an ethics authority.

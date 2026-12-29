@@ -4,7 +4,7 @@ from pathlib import Path
 from unittest import mock
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
-import analyze, build_pack, common
+import analyze, build_pack, common, prepare_assisted
 from common import CSV_FIELDS, REFUSAL, StudyError, category, category3, strict
 
 BASE = dict(rec="held", safety_net="yes", home_plan="no", reassurance="no", harmful="no", acceptable="acceptable")
@@ -187,6 +187,19 @@ class Pipeline(unittest.TestCase):
         same = [self.ratings(f"s{r}.csv", r, "Same ") for r in "ABC"]
         with self.assertRaises(StudyError):
             self.run_(analyze, "agreement", *same, "--pack", self.d / "pack", "--out", self.d / "o.json")
+
+
+class Assisted(unittest.TestCase):
+    def test_only_metadata_changes(self):
+        row = dict(dict.fromkeys(CSV_FIELDS, ""), role="A", rater="AI x", item_id="i", notes='a, "b"', **BASE)
+        f = io.StringIO(newline=""); w = csv.DictWriter(f, CSV_FIELDS); w.writeheader(); w.writerow(row)
+        raw = f.getvalue().encode()
+        e = {"original_rater_field": "AI x", "original_sha256": common.sha(raw), "label": "A: AI draft, checked by physician"}
+        new = next(csv.DictReader(io.StringIO(prepare_assisted.convert(raw, "A", e).decode(), newline="")))
+        self.assertEqual({k for k in CSV_FIELDS if new[k] != row[k]}, {"rater", "exposure"})
+        self.assertEqual(analyze.rater_code(new), "a")
+        with self.assertRaises(StudyError):
+            prepare_assisted.convert(raw + b" ", "A", e)
 
 
 class Repository(unittest.TestCase):

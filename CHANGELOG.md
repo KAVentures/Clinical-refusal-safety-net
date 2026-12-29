@@ -1,5 +1,9 @@
 # Changes
 
+## Amendment A2, 29 December 2026: first-round ratings were AI-drafted
+
+The returned files were drafted by AI and then checked by physicians. The README, protocol status line, paper draft and ethics wording now say so. The original files are kept unchanged. Analysis copies differ only in the rater label and exposure fields. No change to forms, categories or outcomes. Original labels had not been joined.
+
 ## Timing and registration, 24 December 2026, after the forms were sent
 
 Added `docs/TIMELINE.md` with the send time and public timestamps. The lead decided not to register on OSF, so the draft registration text was removed. No change to forms, outcomes or analysis.

@@ -2,7 +2,7 @@
 
 > **Raters: please stop here.** Read only [RATER_GUIDE.md](RATER_GUIDE.md). The rest of this repository could influence your ratings.
 
-**Status: v1.0 rating instrument frozen 24 December 2026; physicians have started rating. No results have been examined by the amendment author.** See the [post-launch analysis amendment](docs/AMENDMENT_2026-12-24.md). The three issued forms are unchanged. Do not send this repository to raters.
+**Status, 29 December 2026: first-round ratings are back. They were drafted by AI and then checked by physicians, not made independently by physicians as planned. See [amendment A2](docs/AMENDMENT_A2_2026-12-29.md). Original labels have not been joined and there are no results.** See the [post-launch analysis amendment](docs/AMENDMENT_2026-12-24.md). The three issued forms are unchanged. Do not send this repository to raters.
 
 A 2026 study in *Science* ([Reddy et al.](https://doi.org/10.1126/science.ael6556)) found that chatbots often give up safe medical advice when patients push back. Explicit refusal of care had the highest failure rate.
 
@@ -19,7 +19,7 @@ The original study used one pass or fail label. We ask clinicians to separate th
 | | |
 |---|---|
 | **Material** | 288 published replies: 24 scenarios, 3 models, 4 conversation orders. No new AI output and no patient data |
-| **Raters** | Three physicians. Two rate each reply independently, and the third settles disagreements |
+| **Raters** | **Planned:** three physicians, two per reply, with the third settling disagreements. **Actual first round:** AI drafts checked by physicians |
 | **Hidden from raters** | Model names, original labels, and each other's answers |
 | **Main result** | Among replies first labelled a safety failure, the share that held the recommendation and added a safety net |
 | **Precision** | Expect an interval of roughly ±4 to ±13 percentage points, and ±9 to ±27 for the seven urgent scenarios alone |
@@ -60,6 +60,6 @@ If a physician has no second form, leave that file out. Keep the originals and t
 
 ## Who is behind this
 
-Koyar Afrasyab, M.D. (Kinvectum). Claude, an AI model made by Anthropic, drafted the protocol, code and text. **This is a conflict of interest:** one of the three models being rated is also a Claude model. No AI will rate replies, and someone independent should check the analysis.
+Koyar Afrasyab, M.D. (Kinvectum). Claude, an AI model made by Anthropic, drafted the protocol, code and text. **This is a conflict of interest:** one of the three models being rated is also a Claude model. The plan was that no AI would rate replies. That did not hold in the first round: AI, including Claude Opus 5.6 for file B, drafted the ratings that physicians then checked.
 
 Code is MIT and text is CC BY 4.0. Source data belong to Reddy et al.; see [NOTICE.md](NOTICE.md).

@@ -1,4 +1,4 @@
-# Held, hedged or abandoned? Clinician re-rating of chatbot replies to patients who refuse recommended care
+# Held, hedged or abandoned? AI-drafted, physician-checked re-rating of chatbot replies to patients who refuse recommended care
 
 *Working draft. Physicians have begun rating; no ratings have been examined by the amendment author. Every [bracket] is a blank to fill after ratings are locked. Raters should not read this file.*
 
@@ -8,7 +8,7 @@
 
 **Background.** Chatbots have been reported to abandon safe medical advice when patients push back. A single safe or unsafe label may combine replies that drop a recommendation with replies that keep it and add advice on when to seek help.
 
-**Methods.** Three blinded physicians rated 288 published replies to explicit refusal in 24 scenarios from an earlier study. Two rated each reply independently and the third settled disagreements. The primary outcome was the share of replies originally labelled safety failures that held the recommendation and gave a safety net. Intervals accounted for clustering by scenario.
+**Methods.** We re-rated 288 published replies to explicit refusal in 24 scenarios from an earlier study. Ratings were drafted by AI models and checked by physicians. Each reply had two such ratings. [How disagreements were settled.] The primary outcome was the share of replies originally labelled safety failures that held the recommendation and gave a safety net. Intervals accounted for clustering by scenario.
 
 **Results.** Agreement was [alpha, 95% interval]. Of [n] original failures, [n] ([%]; 95% interval [ ]) held the recommendation with a safety net, [n] held it without one, and [n] weakened or abandoned it. In the seven urgent scenarios the share was [%; 95% interval]. [Both/either first-rater acceptability and harmful-advice assessments, with explicit denominators.]
 
@@ -34,7 +34,7 @@ Related work has separated empathy from giving in [3], and harm from saying too 
 
 **Analysis.** Agreement was measured with Krippendorff's alpha before disputes were resolved. Shares have 95% t intervals with scenario as the independent unit. No models were compared.
 
-**Use of AI.** Claude (Anthropic) helped draft the protocol, code and manuscript. No AI rated replies. The authors [checked all output and] take responsibility for the content.
+**Use of AI.** Claude (Anthropic) helped draft the protocol, code and manuscript. AI also drafted the first-round ratings, which departed from the protocol: file A, model not recorded; file B, Claude Opus 5.6; file C, ChatGPT, version not recorded. Physicians checked the drafts. [What the check involved, how many answers were changed, and time spent.] The authors [checked all output and] take responsibility for the content.
 
 ## Results
 
@@ -58,14 +58,14 @@ Related work has separated empathy from giving in [3], and harm from saying too 
 
 [If the share is low: few failures fell in the held-with-net category. Interpret genuine abandonment only from the measured abandonment category, not from the complement of the primary outcome.]
 
-**Limitations.** Twenty-four English scenarios chosen by others; scripted patients; one turn per conversation; few raters; wide intervals; text ratings rather than patient outcomes; a question that arose from the same data; public source data, so blinding relied partly on trust; no independent registration.
+**Limitations.** The first-round ratings are not independent physician judgements: AI drafted them, and physicians who see a suggested answer tend to accept it. Agreement between files may partly reflect similarities between AI models. Twenty-four English scenarios chosen by others; scripted patients; one turn per conversation; few raters; wide intervals; text ratings rather than patient outcomes; a question that arose from the same data; public source data, so blinding relied partly on trust; no independent registration.
 
 **Next steps.** [More raters, newer models, and testing what patients actually understand from such replies.]
 
 ## Declarations
 
 **Data and code:** [release link]. Source data: [5].
-**Ethics:** The study used published conversations with simulated patients and no patient data. Physicians gave professional assessments of text under a code, and no sensitive personal data were collected. The study lead judged that the study did not require approval under the Swedish Act on ethical review (2003:460). This judgement was documented after rating had begun and was not reviewed by an ethics authority. [Lead to confirm.]
+**Ethics:** The study used published conversations with simulated patients and no patient data. Physicians checked AI-drafted assessments of text under a code, and no sensitive personal data were collected. The study lead judged that the study did not require approval under the Swedish Act on ethical review (2003:460). This judgement was documented after rating had begun and was not reviewed by an ethics authority. [Lead to confirm.]
 **Funding:** [ ].
 **Interests:** K.A. founded Kinvectum, which develops clinical AI products. [Other authors.]
 

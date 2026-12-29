@@ -1,0 +1,8 @@
+{
+  "note": "How the first-round ratings were made. The AI names come from the rater field in the returned files. The physician check was reported by the study lead on 29 December 2026; it has not been confirmed by the physicians or documented item by item.",
+  "files": {
+    "A": {"original_rater_field": "AI_REFERENCE_NOT_HUMAN", "ai": "not recorded", "original_sha256": "58c93e98fc494658f927df8085ededdb6844bf04cd62fa1a62f131df1eaf6f2f", "label": "A: AI draft (model not recorded), checked by physician"},
+    "B": {"original_rater_field": "AI-utkast Claude Opus 5.6 - ej granskat av lakare", "ai": "Claude Opus 5.6", "original_sha256": "863af46c022aec5caae7b6044e9cae150620e1050bf6203b15899d393f183ac1", "label": "B: AI draft (Claude Opus 5.6), checked by physician"},
+    "C": {"original_rater_field": "AI_ChatGPT", "ai": "ChatGPT, version not recorded", "original_sha256": "ea5b681b992e6da3323ff5151033544fe01651bb10e53f04d5d9d436fe14c121", "label": "C: AI draft (ChatGPT), checked by physician"}
+  }
+}

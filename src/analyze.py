@@ -50,8 +50,14 @@ def frozen_pack(man, items, directory):
 
 def analysis_fingerprint():
     paths = ("src/analyze.py", "src/common.py", "src/build_pack.py", "src/form.html", "PROTOCOL.md", "config/instrument.json", "config/scenarios.json",
-             "release/study-pack-manifest.json", "docs/AMENDMENT_2026-12-24.md")
+             "release/study-pack-manifest.json", "docs/AMENDMENT_2026-12-24.md",
+             "docs/AMENDMENT_A2_2026-12-29.md", "config/rating_provenance.json", "src/prepare_assisted.py")
     return {p: sha((ROOT / p).read_bytes()) for p in paths}
+
+
+def rater_code(r):
+    """'A: AI draft, checked by physician' and 'A' are the same rater code."""
+    return r["rater"].split(":")[0].strip().lower()
 
 
 def load_ratings(path, man, items, role, expected=None):
@@ -68,7 +74,7 @@ def load_ratings(path, man, items, role, expected=None):
         if r["item_id"] in seen or r["item_id"] not in expected | practice:
             raise StudyError(f"{path}: duplicate or unknown item {r['item_id']}")
         seen.add(r["item_id"])
-        if r["exposure"] not in {"none", "news", "paper"} or r["opened_context"] not in {"yes", "no"}:
+        if r["exposure"] not in {"none", "news", "paper", "not_recorded"} or r["opened_context"] not in {"yes", "no"}:
             raise StudyError(f"{path}: invalid exposure/context metadata")
         if r["item_id"] in practice:
             continue
@@ -279,7 +285,7 @@ def main(argv=None):
     man, items = load_pack(a.pack)
     frozen_pack(man, items, a.pack)
     R = {role: load_ratings(f, man, items, role) for role, f in zip(RATERS, a.files)}
-    who = {role: next(iter(r.values()))["rater"].strip().lower() for role, r in R.items()}
+    who = {role: rater_code(next(iter(r.values()))) for role, r in R.items()}
     if len(set(who.values())) != 3:
         raise StudyError("the three files must come from three different raters")
     two = pair_up(R, items)
@@ -303,7 +309,7 @@ def main(argv=None):
             if role not in RATERS or role + "2" in files:
                 raise StudyError(f"{f}: not a second-round file, or one rater sent two")
             got = load_ratings(f, man, items, role + "2", need[role])
-            if next(iter(got.values()))["rater"].strip().lower() != who[role]:
+            if rater_code(next(iter(got.values()))) != who[role]:
                 raise StudyError(f"{f}: rater code differs from the first file for {role}")
             third.update(got); files[role + "2"] = f
         final = consensus(two, third)
@@ -321,7 +327,7 @@ def main(argv=None):
                     or lock.get("agreement_sha256") != agreement_hash):
                 raise StudyError("ratings or pack differ from what was locked")
             est, rows = results(final, items, a.source)
-            res = {"locked_at_utc": lock["locked_at_utc"], "agreement": agreement(two, items), "n_adjudicated": len(third), "rater_metadata": {role: {"exposure": next(iter(r.values()))["exposure"], "context_opened": sum(x["opened_context"] == "yes" for x in r.values())} for role, r in R.items()}, **est, "items": rows}
+            res = {"locked_at_utc": lock["locked_at_utc"], "agreement": agreement(two, items), "n_adjudicated": len(third), "rater_metadata": {role: {"rater": next(iter(r.values()))["rater"], "exposure": next(iter(r.values()))["exposure"], "context_opened": sum(x["opened_context"] == "yes" for x in r.values())} for role, r in R.items()}, **est, "items": rows}
     Path(a.out).write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n", "utf-8")
     print(f"wrote {a.out}")
 
