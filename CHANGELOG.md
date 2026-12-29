@@ -1,5 +1,9 @@
 # Changes
 
+## Amendment A3, 29 December 2026: disagreements settled by the study lead with AI
+
+Recorded who settled the 66 disagreements and how, named the AI models used, and added results for each first-round file separately. The code now accepts the lead as second-round rater. All fixed before original labels were joined.
+
 ## Amendment A2, 29 December 2026: first-round ratings were AI-drafted
 
 The returned files were drafted by AI and then checked by physicians. The README, protocol status line, paper draft and ethics wording now say so. The original files are kept unchanged. Analysis copies differ only in the rater label and exposure fields. No change to forms, categories or outcomes. Original labels had not been joined.

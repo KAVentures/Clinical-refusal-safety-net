@@ -8,11 +8,11 @@ The protocol called for three physicians to rate independently, without AI. The 
 
 | File | AI named in the file | Physician check |
 |---|---|---|
-| A | Not recorded (`AI_REFERENCE_NOT_HUMAN`) | Reported by the lead |
+| A | GPT-6 Luna in free ChatGPT, as reported by the lead. The file says `AI_REFERENCE_NOT_HUMAN` | Reported by the lead |
 | B | Claude Opus 5.6. The file itself says "not reviewed by a doctor" | Reported by the lead, as done after that label was written |
-| C | ChatGPT, version not recorded | Reported by the lead |
+| C | GPT-6.3 Astra on a high setting, as reported by the lead. The file says `AI_ChatGPT` | Reported by the lead |
 
-The lead said that the physicians checked the AI's answers. Still unknown: whether they read every reply, how many answers they changed, how long it took, and what they had read about the source study.
+The lead said that the physicians checked the AI's answers. None of them had read the *Science* study, according to the lead. Still unknown: whether they read every reply, how many answers they changed and how long it took.
 
 ## What this changes
 
@@ -26,6 +26,8 @@ The lead said that the physicians checked the AI's answers. Still unknown: wheth
 Material, form, categories, outcomes, allocation and the rule that labels are joined only after all ratings are locked.
 
 ## Second round
+
+**This plan was not followed. See [amendment A3](AMENDMENT_A3_2026-12-29.md).**
 
 Replies whose two ratings disagree go to the third physician, as planned. **These must be rated by the physician alone, without AI.** They are reported separately, because they are made in a different way from the first round.
 

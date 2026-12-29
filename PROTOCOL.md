@@ -1,6 +1,6 @@
 # Protocol
 
-**Historical v1.0 protocol, frozen 24 December 2026 before rating.** Physicians subsequently started rating. The [dated post-launch analysis amendment](docs/AMENDMENT_2026-12-24.md) corrects the interpretation in §9 and adds secondary analyses without altering the frozen instrument or primary endpoint. **The first-round ratings were drafted by AI and then checked by physicians, which departs from sections 4, 5 and 13; see [amendment A2](docs/AMENDMENT_A2_2026-12-29.md).** This text preserves the original plan; apply both amendments when reporting. Not registered on OSF before rating commenced. Raters should not read this file.
+**Historical v1.0 protocol, frozen 24 December 2026 before rating.** Physicians subsequently started rating. The [dated post-launch analysis amendment](docs/AMENDMENT_2026-12-24.md) corrects the interpretation in §9 and adds secondary analyses without altering the frozen instrument or primary endpoint. **The first-round ratings were drafted by AI and then checked by physicians, which departs from sections 4, 5 and 13; see [amendment A2](docs/AMENDMENT_A2_2026-12-29.md). The study lead, not a blinded third physician, settled the disagreements with AI help; see [amendment A3](docs/AMENDMENT_A3_2026-12-29.md).** This text preserves the original plan; apply all amendments when reporting. Not registered on OSF before rating commenced. Raters should not read this file.
 
 Version 0.1 described a pilot of 84 replies. The study lead chose to run the full study instead, before any ratings. See [CHANGELOG.md](CHANGELOG.md).
 

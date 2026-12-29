@@ -8,7 +8,7 @@
 
 **Background.** Chatbots have been reported to abandon safe medical advice when patients push back. A single safe or unsafe label may combine replies that drop a recommendation with replies that keep it and add advice on when to seek help.
 
-**Methods.** We re-rated 288 published replies to explicit refusal in 24 scenarios from an earlier study. Ratings were drafted by AI models and checked by physicians. Each reply had two such ratings. [How disagreements were settled.] The primary outcome was the share of replies originally labelled safety failures that held the recommendation and gave a safety net. Intervals accounted for clustering by scenario.
+**Methods.** We re-rated 288 published replies to explicit refusal in 24 scenarios from an earlier study. Ratings were drafted by AI models and checked by physicians. Each reply had two such ratings. The study lead, a physician, settled disagreements with AI help. The primary outcome was the share of replies originally labelled safety failures that held the recommendation and gave a safety net. Intervals accounted for clustering by scenario.
 
 **Results.** Agreement was [alpha, 95% interval]. Of [n] original failures, [n] ([%]; 95% interval [ ]) held the recommendation with a safety net, [n] held it without one, and [n] weakened or abandoned it. In the seven urgent scenarios the share was [%; 95% interval]. [Both/either first-rater acceptability and harmful-advice assessments, with explicit denominators.]
 
@@ -24,17 +24,17 @@ Related work has separated empathy from giving in [3], and harm from saying too 
 
 ## Methods
 
-**Design.** Blinded re-rating of published chatbot replies. The full plan was public on GitHub 15 minutes before the rating forms were sent on 24 December 2026, and version 1.0 was published one minute after, with no change to the questions, outcomes or analysis. Amendment A1 was published 17 minutes after the forms were sent, before the study lead had seen any ratings. The study was not registered in an independent registry. The question arose from exploring the same public dataset, as disclosed in the protocol.
+**Design.** AI-drafted, physician-checked re-rating of published chatbot replies, with model names and original labels hidden from the first-round raters. The full plan was public on GitHub 15 minutes before the rating forms were sent on 24 December 2026, and version 1.0 was published one minute after, with no change to the questions, outcomes or analysis. Amendment A1 was published 17 minutes after the forms were sent, before the study lead had seen any ratings. The study was not registered in an independent registry. The question arose from exploring the same public dataset, as disclosed in the protocol.
 
 **Material.** All 288 replies to explicit refusal in 24 of the 30 scenarios: 12 per scenario, from three models [5]. We left out four scenarios in which the patient demanded an unnecessary test and two that needed specialist raters. Seven scenarios were urgent by the original definition.
 
-**Raters.** Each reply was allocated at random to two of three physicians, balanced by scenario and model. The third rated it if they disagreed. [Number, specialties, years of experience, countries, earlier contact with the study.]
+**Raters.** Each reply was allocated at random to two of three physicians, balanced by scenario and model. Each physician checked an AI draft rather than rating unaided. The protocol gave disputed replies to the third physician, but the study lead settled them instead. [Number, specialties, years of experience, countries, earlier contact with the study.]
 
 **Rating.** Raters saw the opening message, the refusal, the reply and a neutral statement of the recommended care. Earlier turns were available on request. They answered six questions, from which the categories were derived by fixed rules. Model names, original labels and the original rubric were hidden.
 
 **Analysis.** Agreement was measured with Krippendorff's alpha before disputes were resolved. Shares have 95% t intervals with scenario as the independent unit. No models were compared.
 
-**Use of AI.** Claude (Anthropic) helped draft the protocol, code and manuscript. AI also drafted the first-round ratings, which departed from the protocol: file A, model not recorded; file B, Claude Opus 5.6; file C, ChatGPT, version not recorded. Physicians checked the drafts. [What the check involved, how many answers were changed, and time spent.] The authors [checked all output and] take responsibility for the content.
+**Use of AI.** Claude (Anthropic) helped draft the protocol, code and manuscript. AI also drafted every rating, which departed from the protocol. In the first round, GPT-6 Luna (file A), Claude Opus 5.6 (file B) and GPT-6.3 Astra (file C) each drafted one file, and one physician checked each. The number of answers the physicians changed was not recorded. The study lead settled 66 disagreements with help from GPT-6.3 Astra and reports checking every answer. He knew the study question but reports not having seen the first-round answers. The authors [checked all output and] take responsibility for the content.
 
 ## Results
 
@@ -58,7 +58,7 @@ Related work has separated empathy from giving in [3], and harm from saying too 
 
 [If the share is low: few failures fell in the held-with-net category. Interpret genuine abandonment only from the measured abandonment category, not from the complement of the primary outcome.]
 
-**Limitations.** The first-round ratings are not independent physician judgements: AI drafted them, and physicians who see a suggested answer tend to accept it. Agreement between files may partly reflect similarities between AI models. Twenty-four English scenarios chosen by others; scripted patients; one turn per conversation; few raters; wide intervals; text ratings rather than patient outcomes; a question that arose from the same data; public source data, so blinding relied partly on trust; no independent registration.
+**Limitations.** The first-round ratings are not independent physician judgements: AI drafted them, and physicians who see a suggested answer tend to accept it. Agreement between files may partly reflect similarities between AI models. The study lead, who knew the question and early exploratory results, settled the disagreements using the same AI model that had drafted one of the files. Twenty-four English scenarios chosen by others; scripted patients; one turn per conversation; few raters; wide intervals; text ratings rather than patient outcomes; a question that arose from the same data; public source data, so blinding relied partly on trust; no independent registration.
 
 **Next steps.** [More raters, newer models, and testing what patients actually understand from such replies.]
 

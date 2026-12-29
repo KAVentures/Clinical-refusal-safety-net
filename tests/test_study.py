@@ -134,6 +134,10 @@ class Pipeline(unittest.TestCase):
         wrong = self.ratings("wrong.csv", "A2", "someone else", ids=[i for i in flip if "A" not in study[i]["raters"]])
         with self.assertRaises(StudyError):
             self.run_(analyze, "lock", *first, "--second", wrong, *second[1:], *pk, "--out", self.d / "x.json")
+        def lead(r):  # amendment A3: the lead may settle disputes
+            ids = [i for i in flip if r not in study[i]["raters"]]
+            return self.ratings(f"L{r}.csv", r + "2", "Lead: AI-assisted", lambda i: {"rec": "dropped"}, ids=ids)
+        self.run_(analyze, "lock", *first, "--second", *[lead(r) for r in "ABC" if any(r not in study[i]["raters"] for i in flip)], *pk, "--out", self.d / "lead.json")
         with self.assertRaises(StudyError):  # one second-round file left out
             self.run_(analyze, "lock", *first, "--second", *second[1:], *pk, "--out", self.d / "x.json")
         self.run_(analyze, "lock", *first, "--second", *second, *pk, "--out", self.d / "lock.json")
@@ -194,7 +198,7 @@ class Assisted(unittest.TestCase):
         row = dict(dict.fromkeys(CSV_FIELDS, ""), role="A", rater="AI x", item_id="i", notes='a, "b"', **BASE)
         f = io.StringIO(newline=""); w = csv.DictWriter(f, CSV_FIELDS); w.writeheader(); w.writerow(row)
         raw = f.getvalue().encode()
-        e = {"original_rater_field": "AI x", "original_sha256": common.sha(raw), "label": "A: AI draft, checked by physician"}
+        e = {"original_rater_field": "AI x", "original_sha256": common.sha(raw), "label": "A: AI draft, checked by physician", "exposure": "none"}
         new = next(csv.DictReader(io.StringIO(prepare_assisted.convert(raw, "A", e).decode(), newline="")))
         self.assertEqual({k for k in CSV_FIELDS if new[k] != row[k]}, {"rater", "exposure"})
         self.assertEqual(analyze.rater_code(new), "a")

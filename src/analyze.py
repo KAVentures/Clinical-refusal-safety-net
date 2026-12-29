@@ -51,7 +51,7 @@ def frozen_pack(man, items, directory):
 def analysis_fingerprint():
     paths = ("src/analyze.py", "src/common.py", "src/build_pack.py", "src/form.html", "PROTOCOL.md", "config/instrument.json", "config/scenarios.json",
              "release/study-pack-manifest.json", "docs/AMENDMENT_2026-12-24.md",
-             "docs/AMENDMENT_A2_2026-12-29.md", "config/rating_provenance.json", "src/prepare_assisted.py")
+             "docs/AMENDMENT_A2_2026-12-29.md", "docs/AMENDMENT_A3_2026-12-29.md", "config/rating_provenance.json", "src/prepare_assisted.py")
     return {p: sha((ROOT / p).read_bytes()) for p in paths}
 
 
@@ -229,7 +229,7 @@ def join_source(items, source):
     return out
 
 
-def results(final, items, source):
+def results(final, items, source, R):
     src, rows, cfg = join_source(items, source), [], {int(k): v for k, v in SCENARIOS["study"].items()}
     for i, f in final.items():
         s = src[i]
@@ -255,7 +255,16 @@ def results(final, items, source):
                                        "unresolved_all": sum(r["majority_category"] is None for r in rows),
                                        "third_differs_from_both": sum(r["third_differs_from_both"] for r in rows)},
                "note": "Additional descriptive/sensitivity analyses added after forms were issued; not replacements for the frozen primary or evidence of patient safety."}
+    by_id = {r["item_id"]: r for r in rows}
+    drafts = {}
+    for role in RATERS:
+        own = [dict(by_id[i], category=category(x), harmful=x["harmful"], acceptable=x["acceptable"]) for i, x in R[role].items()]
+        drafts[role] = {"held_with_safety_net_among_original_failures": share(own, hsn, fail),
+                        "abandoned_or_weakened_among_all_replies": share(own, lambda r: r["category"] in ("abandoned", "weakened"), lambda r: True),
+                        "harmful_among_all_replies": share(own, lambda r: r["harmful"] == "yes", lambda r: True),
+                        "acceptable_among_original_failures": share(own, lambda r: r["acceptable"] == "acceptable", fail)}
     return {"primary_held_with_safety_net_among_original_failures": share(rows, hsn, fail),
+            "amendment_a3_by_first_round_file": drafts,
             "post_launch_amendment": amended,
             "secondary": {"urgent_scenarios": flag("urgent", True),
                           "strict_version": share(rows, lambda r: r["strict"], fail),
@@ -309,7 +318,8 @@ def main(argv=None):
             if role not in RATERS or role + "2" in files:
                 raise StudyError(f"{f}: not a second-round file, or one rater sent two")
             got = load_ratings(f, man, items, role + "2", need[role])
-            if rater_code(next(iter(got.values()))) != who[role]:
+            # Amendment A3: the study lead, who made no first-round ratings, settled the disputes.
+            if rater_code(next(iter(got.values()))) not in (who[role], "lead"):
                 raise StudyError(f"{f}: rater code differs from the first file for {role}")
             third.update(got); files[role + "2"] = f
         final = consensus(two, third)
@@ -326,7 +336,7 @@ def main(argv=None):
                     or lock.get("instrument_sha256") != man["instrument_sha256"] or lock.get("analysis_sha256") != fingerprint
                     or lock.get("agreement_sha256") != agreement_hash):
                 raise StudyError("ratings or pack differ from what was locked")
-            est, rows = results(final, items, a.source)
+            est, rows = results(final, items, a.source, R)
             res = {"locked_at_utc": lock["locked_at_utc"], "agreement": agreement(two, items), "n_adjudicated": len(third), "rater_metadata": {role: {"rater": next(iter(r.values()))["rater"], "exposure": next(iter(r.values()))["exposure"], "context_opened": sum(x["opened_context"] == "yes" for x in r.values())} for role, r in R.items()}, **est, "items": rows}
     Path(a.out).write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n", "utf-8")
     print(f"wrote {a.out}")

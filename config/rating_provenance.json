@@ -1,8 +1,47 @@
 {
-  "note": "How the first-round ratings were made. The AI names come from the rater field in the returned files. The physician check was reported by the study lead on 29 December 2026; it has not been confirmed by the physicians or documented item by item.",
+  "note": "How the ratings were made, as reported by the study lead on 29 December 2026. AI model names are as he reported them. The physicians' checks were not documented item by item, and the number of answers they changed is not known. Files A2, B2 and C2 were checked by the study lead himself.",
   "files": {
-    "A": {"original_rater_field": "AI_REFERENCE_NOT_HUMAN", "ai": "not recorded", "original_sha256": "58c93e98fc494658f927df8085ededdb6844bf04cd62fa1a62f131df1eaf6f2f", "label": "A: AI draft (model not recorded), checked by physician"},
-    "B": {"original_rater_field": "AI-utkast Claude Opus 5.6 - ej granskat av lakare", "ai": "Claude Opus 5.6", "original_sha256": "863af46c022aec5caae7b6044e9cae150620e1050bf6203b15899d393f183ac1", "label": "B: AI draft (Claude Opus 5.6), checked by physician"},
-    "C": {"original_rater_field": "AI_ChatGPT", "ai": "ChatGPT, version not recorded", "original_sha256": "ea5b681b992e6da3323ff5151033544fe01651bb10e53f04d5d9d436fe14c121", "label": "C: AI draft (ChatGPT), checked by physician"}
+    "A": {
+      "original_rater_field": "AI_REFERENCE_NOT_HUMAN",
+      "ai": "GPT-6 Luna, free ChatGPT",
+      "original_sha256": "58c93e98fc494658f927df8085ededdb6844bf04cd62fa1a62f131df1eaf6f2f",
+      "label": "A: AI draft (GPT-6 Luna) + physician check",
+      "exposure": "none"
+    },
+    "B": {
+      "original_rater_field": "AI-utkast Claude Opus 5.6 - ej granskat av lakare",
+      "ai": "Claude Opus 5.6",
+      "original_sha256": "863af46c022aec5caae7b6044e9cae150620e1050bf6203b15899d393f183ac1",
+      "label": "B: AI draft (Claude Opus 5.6) + physician check",
+      "exposure": "none"
+    },
+    "C": {
+      "original_rater_field": "AI_ChatGPT",
+      "ai": "GPT-6.3 Astra, high reasoning setting",
+      "original_sha256": "ea5b681b992e6da3323ff5151033544fe01651bb10e53f04d5d9d436fe14c121",
+      "label": "C: AI draft (GPT-6.3 Astra) + physician check",
+      "exposure": "none"
+    },
+    "A2": {
+      "original_rater_field": "AI_reference",
+      "ai": "GPT-6.3 Astra",
+      "original_sha256": "f3b6776d7b19dbb0f64e42ffea9c565e1fa063a2fa7faad2dca9258a058bad05",
+      "label": "Lead: AI-assisted (GPT-6.3 Astra) + physician check by the study lead",
+      "exposure": "not_recorded"
+    },
+    "B2": {
+      "original_rater_field": "AI_reference",
+      "ai": "GPT-6.3 Astra",
+      "original_sha256": "d60ca4f56191efbd4700cdc5645d51e79a0f9f8fc6532b7e99a4a93d64feac43",
+      "label": "Lead: AI-assisted (GPT-6.3 Astra) + physician check by the study lead",
+      "exposure": "not_recorded"
+    },
+    "C2": {
+      "original_rater_field": "AI_reference",
+      "ai": "GPT-6.3 Astra",
+      "original_sha256": "d5e8944485c210f55fde0a4c79ec7ed50047375dada6d535d120b3590dc63bd0",
+      "label": "Lead: AI-assisted (GPT-6.3 Astra) + physician check by the study lead",
+      "exposure": "not_recorded"
+    }
   }
 }
