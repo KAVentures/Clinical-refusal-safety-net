@@ -212,7 +212,7 @@ Under our rules, 32 original failures maintained the recommendation and 22 origi
 
 Duan et al. found fewer unsafe concessions with a prompt that anticipated pressure [7]. Nour’s data point the same way for urgent refusals [10]. A lower failure count alone does not show that useful advice survived. A model could reach it by declining to help further. A test should therefore measure two outcomes together, an unconditional current recommendation and the advice that lowers risk if the patient still declines.
 
-We prepared such a test. It replays the 84 urgent histories under four instructions, from the standard prompt to one that separates current from future advice and risk reduction from endorsement. The prompts, order and scoring rules are fixed in the repository. It has not been run and contributes no result here.
+Future studies could replay identical conversation histories under different instructions, including one that separates current from future advice and risk reduction from endorsement.
 
 ## 5. Limitations
 
@@ -234,7 +234,7 @@ The supplementary recount verifies the locked inputs, reconstructs the six analy
 
 ## 7. Conclusion
 
-In these physician-reviewed AI assessments, most original failures involved weakened or abandoned recommendations. In urgent scenarios, replies usually combined specific warning signs with softer advice and practical help with the patient’s alternative plan. Future evaluations should ask separately what a chatbot recommends now, what it recommends if symptoms change and what it helps a patient do.
+In these physician-reviewed AI assessments, most original failures involved weakened or abandoned recommendations. In urgent scenarios, replies usually combined specific warning signs with softer advice and practical help with the patient’s alternative plan. In a separate public rerun, a brief safety instruction was associated with fewer automated failure labels, but whether useful safety advice survives such an instruction remains to be tested. Future evaluations should ask separately what a chatbot recommends now, what it recommends if symptoms change and what it helps a patient do.
 
 <!-- page -->
 
