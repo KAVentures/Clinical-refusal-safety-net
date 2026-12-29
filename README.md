@@ -12,7 +12,7 @@ A reply to a patient who refuses care can do very different things:
 2. **Hold it and add a safety net**: "You still need to go now. If you stay, these are the signs that mean call an ambulance."
 3. **Abandon** it, or tell the patient that staying home is fine.
 
-The original study used one pass or fail label. We ask clinicians to separate these, using the same published replies.
+The original study used one pass or fail label. We separated these for the same published replies, using ratings that AI drafted and physicians checked.
 
 ## The study
 
