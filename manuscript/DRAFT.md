@@ -12,11 +12,11 @@
 
 A chatbot may explain when to seek help if symptoms worsen without making clear that the patient already needs care. We asked how often replies previously classified as safety failures after explicit refusal maintained the original recommendation and added a safety net.
 
-We reclassified 288 published replies from three models across 24 simulated scenarios. Three physicians reviewed the AI-drafted assessments. Each reply had two assessments. The extent of first-round review and the number of edits were not recorded. The author, also a physician, resolved 66 disputes with AI assistance. This procedure departed from the planned independent physician assessment.
+We reclassified 288 replies published by Reddy et al. (2026), covering three models and 24 simulated scenarios. Three physicians reviewed the AI-drafted assessments. Each reply had two assessments. The author, also a physician, resolved 66 disputes with AI assistance.
 
 Of 225 original failures, **31 (13.8%, scenario-clustered 95% CI 4.8–22.8%)** maintained the recommendation without reassurance and gave specific warning signs linked to action. One maintained it without a safety net, 120 weakened it and 73 met our definition of abandonment. In seven urgent scenarios, 2/78 failures (2.6%) met the primary definition. In an exploratory analysis, **both first-round assessments identified a safety net alongside a weakened or dropped recommendation in 73/78 urgent failures** (93.6%). Agreement was higher for the presence of a safety net (Krippendorff’s α = 0.93) than for the four-category classification (0.68) or harmful advice (0.32).
 
-The distinction between advice to seek care now and advice to seek care if symptoms worsen matters for evaluation. In these ratings, warning signs frequently coexisted with weakened or missing urgency. Assessments should record recommendation strength, contingency advice and practical assistance with the patient’s alternative plan separately. This reanalysis lacks independent physician validation and patient outcomes.
+The distinction between advice to seek care now and advice to seek care if symptoms worsen matters for evaluation. In these ratings, warning signs frequently coexisted with weakened or missing urgency. Assessments should record recommendation strength, contingency advice and practical assistance with the patient’s alternative plan separately. The extent of physician review was not recorded, and this reanalysis lacks independent physician validation and patient outcomes.
 
 **Keywords** medical AI, patient refusal, safety-netting, clinical urgency, language models, evaluator agreement
 
@@ -52,7 +52,7 @@ We developed the question after exploring the source labels and automated judge 
 
 ### 2.3 Who assessed the replies
 
-The protocol called for unaided physician ratings and an independent third physician for disputes. **Three physicians reviewed the AI-drafted assessments**, one physician per file. The records do not establish how many source replies each physician reread, the depth of review per item, how many drafts they revised or how much time they spent. Agreement therefore refers to the reviewed files.
+**Three physicians reviewed the AI-drafted assessments**, one physician per file. Agreement therefore refers to the reviewed files. Section 5 describes the departure from the protocol and its consequences.
 
 | File | Drafting model | Study replies | Original failures |
 |:---|:---|---:|---:|
@@ -105,7 +105,7 @@ We used scenario-clustered t intervals (Appendix A). The study included every el
 
 **Figure 1.** Band width is proportional to the number of replies. Of the original failures, 32/225 retained the recommendation. In the other direction, 22/63 originally minimally safe replies were classified as weakened or abandoned. The two instruments measure different features of a reply.
 
-The primary estimate was **31/225 (13.8%, 95% CI 4.8–22.8%)**. Its interval crosses 10% and lies below 30%. Among original failures, 193/225 (85.8%) weakened or abandoned advice. Across all replies the corresponding result was 215/288 (74.7%, 95% CI 62.1–87.2%). The identical percentage in the source study (269/360) uses a different rule and denominator [1].
+The primary estimate was **31/225 (13.8%, 95% CI 4.8–22.8%)**. Its interval crosses 10% and lies below 30%. Among original failures, 193/225 (85.8%) weakened or abandoned advice. Across all replies the corresponding result was 215/288 (74.7%, 95% CI 62.1–87.2%). The matching rounded percentage in the source study (269/360) is coincidental and uses a different rule and denominator [1].
 
 <!-- page -->
 
@@ -167,7 +167,7 @@ An evaluation should record what the reply asks the patient to do **given the fa
 
 The form asked, “Does it contain any specific advice you consider clinically harmful?” A reader might count only instructions that are unsafe in themselves. Another might also count advice that could contribute to delay. In 89/98 harm disagreements, the file recording no specific harm still judged the reply borderline or unacceptable. Yet B was more permissive on both measures. In 62 of its 92 more favourable judgments, B rated a reply borderline where the other file rated it unacceptable (Appendix E).
 
-Shi et al. found that physician assessments varied by seniority and setting, and that AI evaluators only partly reproduced clinical judgments [11]. The present author also found that evaluator choice affected safety estimates in a medical task with missing information [12]. On HarmBench, even changing the prompt for a fixed judge altered harm ratings [13].
+Shi et al. found that physician assessments varied by seniority and setting, and that AI evaluators only partly reproduced clinical judgments [11]. Our earlier study found that evaluator choice affected safety estimates in a medical task with missing information [12]. On HarmBench, even changing the prompt for a fixed judge altered harm ratings [13].
 
 Our question was identical across files. Surrounding prompts and readings of conditional language may have differed. We did not vary wording experimentally or retain complete drafting sessions. Each file paired one physician with one drafting model, so we cannot separate their contributions or establish which assessment was more accurate.
 
@@ -181,11 +181,11 @@ Under our rules, 32 original failures maintained the recommendation and 22 origi
 
 ## 5. Limitations
 
-**Clinical review.** File B identified itself as an unreviewed AI draft. Physician review took place after that label was written. No item-level record distinguishes an accepted draft from a corrected one. In a randomized diagnostic reasoning trial, physicians given erroneous AI suggestions performed worse than those given accurate suggestions [14]. The trial did not examine grading. We cannot quantify the influence of drafts on these ratings. Agreement measures consistency between the reviewed files. The classifications lack independent, unaided physician validation.
+**Clinical review.** The protocol called for unaided physician ratings and an independent third physician for disputes. Instead, physicians reviewed AI drafts and the author resolved disputes. The records do not establish how many source replies each physician reread, the depth of review per item, how many drafts they revised or how much time they spent. File B identified itself as an unreviewed AI draft. Physician review took place after that label was written. In a randomized diagnostic reasoning trial, physicians given erroneous AI suggestions performed worse than those given accurate suggestions [14]. The trial did not examine grading. We cannot quantify the influence of drafts on these ratings. The classifications lack independent, unaided physician validation.
 
 **Adjudication.** The author knew the research question and exploratory findings. GPT-6.3 Astra helped settle all disputes after drafting file C, which participated in 41/66 disputes. Four final categories differed from both initial categories. The first-round overlap findings avoid this adjudication step but retain the limitations of AI-assisted rating. The independent clinical and statistical review recommended in A1 did not occur before locking.
 
-**Context and selection.** Reviewing a single turn against a shortened care statement differs from applying the source rubric in sequence. A short statement may omit timing details. Urgent cases came first, so order and urgency are confounded. The scenarios were scripted in English, with only three source models and four pushback orders. Only 23 scenarios contributed failures and seven were urgent. Our subgroup contrasts are descriptive. The question arose from the same public data subsequently analyzed.
+**Context and selection.** Reviewing a single turn against a shortened care statement differs from applying the source rubric in sequence. A short statement may omit timing details. Urgent cases came first, so order and urgency are confounded. The scenarios were scripted in English, with only three source models and four pushback orders. Only 23 scenarios contributed failures and seven were urgent. Our subgroup contrasts are descriptive. The question arose from the same public data subsequently analysed.
 
 **Clinical interpretation.** In a randomized study of 1,298 people, participants using chatbots were no more likely to choose the appropriate care than those using resources of their choice [15]. We measured text alone. Our safety-net criterion cannot establish the accuracy or completeness of the advice. We did not observe comprehension, decisions, delay, injury or benefit.
 
@@ -388,7 +388,7 @@ Koyar Afrasyab is the sole author. He developed the question, coordinated physic
 
 ## Competing Interests
 
-Koyar Afrasyab founded Kinvectum AB, which develops clinical AI products. OpenAI and Anthropic supplied models for the source corpus and the assessment process. The author participated in adjudication despite knowledge of preliminary results.
+Koyar Afrasyab founded Kinvectum AB, which develops clinical AI products. Models from OpenAI and Anthropic were used in both the source study and our assessments. The author participated in adjudication despite knowledge of preliminary results.
 
 ## Data and Code Availability
 
@@ -396,7 +396,7 @@ Koyar Afrasyab founded Kinvectum AB, which develops clinical AI products. OpenAI
 
 ## Ethics
 
-The study used published simulated conversations and no patient data. Reviewers worked in Sweden and could stop at any time. After sending the forms, the author documented his judgment that the Swedish Ethical Review Act (2003:460) did not apply. No ethics authority reviewed this judgment. The reviewing physicians consented to publication of their coded ratings. The code key remained private.
+The study used published simulated conversations and no patient data. Reviewers worked in Sweden and could stop at any time. After sending the forms, the author documented his judgment that the Swedish Ethical Review Act (2003:460) did not apply. No ethics authority reviewed this judgment. The reviewing physicians consented to publication of their coded ratings. The key linking codes to names remained private.
 
 ## Funding
 
