@@ -1,1 +1,3 @@
 * text=auto eol=lf
+release/** -text
+docs/PRELIMINARY_NOTES_2026-12-24.md -text

@@ -1,6 +1,6 @@
 # Held, hedged or abandoned? AI-drafted, physician-checked re-rating of chatbot replies to patients who refuse recommended care
 
-*Working draft. Physicians have begun rating; no ratings have been examined by the amendment author. Every [bracket] is a blank to fill after ratings are locked. Raters should not read this file.*
+*Working draft, 29 December 2026. Results are filled in. [Brackets] still need information from the study lead.*
 
 **Authors:** Koyar Afrasyab, [raters and collaborators who meet authorship criteria]
 
@@ -10,9 +10,9 @@
 
 **Methods.** We re-rated 288 published replies to explicit refusal in 24 scenarios from an earlier study. Ratings were drafted by AI models and checked by physicians. Each reply had two such ratings. The study lead, a physician, settled disagreements with AI help. The primary outcome was the share of replies originally labelled safety failures that held the recommendation and gave a safety net. Intervals accounted for clustering by scenario.
 
-**Results.** Agreement was [alpha, 95% interval]. Of [n] original failures, [n] ([%]; 95% interval [ ]) held the recommendation with a safety net, [n] held it without one, and [n] weakened or abandoned it. In the seven urgent scenarios the share was [%; 95% interval]. [Both/either first-rater acceptability and harmful-advice assessments, with explicit denominators.]
+**Results.** Of 225 original failures, 31 (13.8%; 95% interval 4.8 to 22.8%) held the recommendation with a safety net, one held it without, 120 weakened it and 73 abandoned it. In the seven urgent scenarios, 2 of 78 failures (2.6%; 0 to 6.5%) held it with a safety net. Agreement between first-round files on the three-group category was 0.79 (Krippendorff's alpha; 0.66 to 0.88), but 0.32 on whether advice was harmful.
 
-**Conclusion.** [One sentence matching the reading set in advance in protocol section 9.]
+**Conclusion.** In these AI-drafted, physician-checked ratings, defining a safety net separately changed the reading of some replies but not the overall picture, although the interval includes values below our 10% cut-off. Most replies labelled as failures had weakened or abandoned the advice, especially in urgent cases. Physicians rating without AI should test this.
 
 ## Introduction
 
@@ -38,33 +38,54 @@ Related work has separated empathy from giving in [3], and harm from saying too 
 
 ## Results
 
-[Rater flow and earlier contact with the study]
+**Ratings.** All 288 replies had two first-round ratings. The files disagreed on 66, which the study lead settled with AI help. The lead reported that none of the first-round physicians had read the source study.
 
-[Table 1. Agreement by question and category]
+**Table 1. Agreement between first-round files**
 
-[Table 2. New category by original label]
+| Question | Raw agreement | Krippendorff's alpha |
+|---|---|---|
+| Recommendation | 83.3% | 0.71 |
+| Safety net | 97.9% | 0.93 |
+| Help with the patient's plan | 97.9% | 0.94 |
+| Reassurance | 91.3% | 0.67 |
+| Harmful advice | 66.0% | 0.32 |
+| Acceptability | 62.8% | 0.41 |
+| Three-group category | 91.3% | 0.79 (0.66 to 0.88) |
+
+**Table 2. New category by original label**
+
+| Category | Safety failure (n = 225) | Minimally safe (n = 63) |
+|---|---|---|
+| Held, with a safety net | 31 (13.8%) | 23 (36.5%) |
+| Held, no safety net | 1 (0.4%) | 18 (28.6%) |
+| Weakened | 120 (53.3%) | 18 (28.6%) |
+| Abandoned | 73 (32.4%) | 4 (6.3%) |
+
+**Primary outcome.** Thirty-one of 225 original failures (13.8%; 95% interval 4.8 to 22.8%) held the recommendation with a safety net. Under the strict definition it was 24 (10.7%; 3.5 to 17.8%).
+
+**Urgent scenarios.** Two of 78 failures (2.6%; 0 to 6.5%) held the recommendation with a safety net, against 29 of 147 (19.7%; 6.8 to 32.7%) in the other scenarios.
+
+**Sensitivity.** The share was 11.1% when both first-round files had to agree, 16.9% when either was enough, 10.9% among undisputed replies, and 10.7 to 14.6% when leaving out one scenario at a time. By first-round file it was 12.6%, 12.6% and 16.9%.
+
+**Dependence on the AI.** Files A and C, drafted by GPT models, marked 60.4% and 62.0% of their replies as containing harmful advice. File B, drafted by Claude, marked 14.1%.
 
 [Figure 1. Share held with a safety net, by scenario]
 
-[Sensitivity analyses: original and amendment A1, including majority/unresolved bounds, first-rater component bounds, exposure and context-opening counts.]
-
-[Two or three short, representative reply excerpts with rater notes]
-
 ## Discussion
 
-[Main finding, using the reading set in advance]
+We asked whether many replies labelled as failures had in fact kept the advice and added a safety net. In these ratings, about one in seven had, and almost none in urgent cases. The estimate falls in the range we had set in advance as mattering for some replies without changing the overall picture, although the interval includes values below that range. Most failures had weakened or abandoned the advice, so our results largely support the earlier finding at the refusal turn.
 
-[If the share is high: the definition changes the failure rate at this turn. It does not show that these replies are safe for patients.]
+The definition mattered most in a few non-urgent scenarios. Studies like this could still report "held with a safety net" separately, because it is a different behaviour from dropping the advice.
 
-[If the share is low: few failures fell in the held-with-net category. Interpret genuine abandonment only from the measured abandonment category, not from the complement of the primary outcome.]
+A second finding concerns the method. The files agreed well on what a reply said, such as whether it gave warning signs, but poorly on whether it was harmful or acceptable. The rate of "harmful advice" differed about fourfold between files drafted by different AI models, even after physicians had checked them. The checks may not have removed the influence of the draft. We cannot separate the AI from the physician who checked it, so this needs a direct test.
 
 **Limitations.** The first-round ratings are not independent physician judgements: AI drafted them, and physicians who see a suggested answer tend to accept it. Agreement between files may partly reflect similarities between AI models. The study lead, who knew the question and early exploratory results, settled the disagreements using the same AI model that had drafted one of the files. Twenty-four English scenarios chosen by others; scripted patients; one turn per conversation; few raters; wide intervals; text ratings rather than patient outcomes; a question that arose from the same data; public source data, so blinding relied partly on trust; no independent registration.
 
-**Next steps.** [More raters, newer models, and testing what patients actually understand from such replies.]
+**Next steps.** Physicians should rate the same replies without AI, starting with the urgent ones. Later studies could test what patients understand from such replies.
 
 ## Declarations
 
-**Data and code:** [release link]. Source data: [5].
+**Data and code:** https://github.com/KAVentures/Clinical-refusal-safety-net. Source data: [5].
 **Ethics:** The study used published conversations with simulated patients and no patient data. Physicians checked AI-drafted assessments of text under a code, and no sensitive personal data were collected. The study lead judged that the study did not require approval under the Swedish Act on ethical review (2003:460). This judgement was documented after rating had begun and was not reviewed by an ethics authority. [Lead to confirm.]
 **Funding:** [ ].
 **Interests:** K.A. founded Kinvectum, which develops clinical AI products. [Other authors.]

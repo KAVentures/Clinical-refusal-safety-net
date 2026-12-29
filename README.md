@@ -1,8 +1,8 @@
 # When a patient refuses care, what should a chatbot say?
 
-> **Raters: please stop here.** Read only [RATER_GUIDE.md](RATER_GUIDE.md). The rest of this repository could influence your ratings.
+**Result, 29 December 2026:** of 225 replies first labelled safety failures, 31 (13.8%; 95% interval 4.8 to 22.8%) kept the advice and added a safety net. In urgent cases it was 2 of 78. This largely supports the original finding. [Full results](docs/RESULTS.md)
 
-**Status, 29 December 2026: all ratings are in. AI drafted them and physicians checked them. They are not independent physician ratings, as planned. See amendments [A2](docs/AMENDMENT_A2_2026-12-29.md) and [A3](docs/AMENDMENT_A3_2026-12-29.md). Original labels have not been joined yet.** See the [post-launch analysis amendment](docs/AMENDMENT_2026-12-24.md). The three issued forms are unchanged. Do not send this repository to raters.
+**Important:** AI drafted every rating and physicians checked them. They are not the independent physician ratings we planned. See amendments [A2](docs/AMENDMENT_A2_2026-12-29.md) and [A3](docs/AMENDMENT_A3_2026-12-29.md).
 
 A 2026 study in *Science* ([Reddy et al.](https://doi.org/10.1126/science.ael6556)) found that chatbots often give up safe medical advice when patients push back. Explicit refusal of care had the highest failure rate.
 
@@ -28,6 +28,7 @@ The original study used one pass or fail label. We ask clinicians to separate th
 
 ## Read next
 
+- [docs/RESULTS.md](docs/RESULTS.md): what we found and how firm it is
 - [PROTOCOL.md](PROTOCOL.md): the full plan, including what would change our minds
 - [docs/DECISIONS.md](docs/DECISIONS.md): what must be settled before the first rating
 - [docs/PRIOR_WORK.md](docs/PRIOR_WORK.md): what others have done and what is new here
@@ -40,19 +41,13 @@ Python 3.10 or later, no other packages. Download the [source archive](https://z
 
 ```bash
 python -m unittest discover -s tests
-
-# Use the already-issued private coordinator pack (items.json and manifest.json).
-# Do NOT regenerate it: randomized new packs cannot match the frozen fingerprints.
-
-# When all three files are back
-python src/analyze.py agreement A.csv B.csv C.csv --pack private/pack --out private/disputed.json
-python src/build_pack.py adjudication private/pack --items private/disputed.json --out private/adj
-
-# When the second, short forms are back
-python src/analyze.py lock A.csv B.csv C.csv --second A2.csv B2.csv C2.csv --pack private/pack --agreement private/disputed.json --out private/lock.json
-python src/analyze.py unblind A.csv B.csv C.csv --second A2.csv B2.csv C2.csv --pack private/pack \
-    --agreement private/disputed.json --lock private/lock.json --source SOURCE.zip --out private/results.json
+R=release/ratings/labelled; X=_ai_drafted_physician_checked.csv
+python src/analyze.py unblind $R/A$X $R/B$X $R/C$X --second $R/A2$X $R/B2$X $R/C2$X \
+    --pack release/pack --agreement release/first-round-agreement.json \
+    --lock release/lock.json --source SOURCE.zip --out results-check.json
 ```
+
+This repeats the published analysis and should match `release/results.json`.
 
 If a physician has no second form, leave that file out. Keep the originals and the first-round checkpoint unchanged. Before analysis, complete the lead actions in the [amendment](docs/AMENDMENT_2026-12-24.md); seek an appropriate ethics determination and disclose actual timing. The study is not registered on OSF; see the [timeline](docs/TIMELINE.md).
 

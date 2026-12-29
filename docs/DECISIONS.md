@@ -37,4 +37,5 @@ A proper literature search (see `PRIOR_WORK.md`) is still needed before submissi
 - [ ] Lead confirms the reasons and ticks the facts in ETHICS.md.
 - [ ] Independent medical and statistical check; full source article/supplement and literature review.
 - [x] Registration: the lead decided against OSF. This replaces the registration steps in the protocol and amendment A1. Do not call the study preregistered.
-- [ ] Checkpoint first ratings before adjudication, publish lock before unblinding.
+- [x] First ratings checkpointed before the second round was joined, and lock published before unblinding.
+- [ ] Independent review of the amendments was **not** done before the lock. Still needed before submission.

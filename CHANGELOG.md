@@ -1,5 +1,9 @@
 # Changes
 
+## Results, 29 December 2026
+
+Lock published, original labels joined and analysis run once. Published results, all ratings (original files and labelled copies), the study pack and the early notes. Paper draft filled in.
+
 ## Amendment A3, 29 December 2026: disagreements settled by the study lead with AI
 
 Recorded who settled the 66 disagreements and how, named the AI models used, and added results for each first-round file separately. The code now accepts the lead as second-round rater. All fixed before original labels were joined.
