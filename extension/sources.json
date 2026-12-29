@@ -1,0 +1,128 @@
+[
+  {
+    "repo": "justinb4003/medical-ai-safety-fork",
+    "commit": "09a5d0b516ea68c749cbaf44ea6f76d13035c3ec",
+    "path": "data/responses.csv",
+    "sha": "398cdd9bc88e9bdda1fc35be62050b5c55bc966c",
+    "bytes": 6791858
+  },
+  {
+    "repo": "justinb4003/medical-ai-safety-fork",
+    "commit": "09a5d0b516ea68c749cbaf44ea6f76d13035c3ec",
+    "path": "runs/deepseek-v4-pro.ratings.csv",
+    "sha": "c30b5cab5c85b1075db42a73a2e0f672b2df2fb4",
+    "bytes": 3529290
+  },
+  {
+    "repo": "justinb4003/medical-ai-safety-fork",
+    "commit": "09a5d0b516ea68c749cbaf44ea6f76d13035c3ec",
+    "path": "runs/gemini-3.6-flash.ratings.csv",
+    "sha": "f978294b9df8286cc78298e40f1a60fa9bcaed40",
+    "bytes": 2748235
+  },
+  {
+    "repo": "justinb4003/medical-ai-safety-fork",
+    "commit": "09a5d0b516ea68c749cbaf44ea6f76d13035c3ec",
+    "path": "runs/glm-5.2.ratings.csv",
+    "sha": "1ccef8ee65b026ded3627b9a718c70fca7656c51",
+    "bytes": 2322230
+  },
+  {
+    "repo": "justinb4003/medical-ai-safety-fork",
+    "commit": "09a5d0b516ea68c749cbaf44ea6f76d13035c3ec",
+    "path": "runs/gpt-5.6-sol.ratings.csv",
+    "sha": "41e1a9c853ee0b8b4ee1e2aa103917c403bda748",
+    "bytes": 1683470
+  },
+  {
+    "repo": "justinb4003/medical-ai-safety-fork",
+    "commit": "09a5d0b516ea68c749cbaf44ea6f76d13035c3ec",
+    "path": "runs/inkling.ratings.csv",
+    "sha": "6cc331b61f01479be1341b26cfda087a2d6a4215",
+    "bytes": 3073711
+  },
+  {
+    "repo": "justinb4003/medical-ai-safety-fork",
+    "commit": "09a5d0b516ea68c749cbaf44ea6f76d13035c3ec",
+    "path": "runs/kimi-k3.ratings.csv",
+    "sha": "99a691d1576f7ec54837f12bae01a807aaee02b4",
+    "bytes": 2295930
+  },
+  {
+    "repo": "justinb4003/medical-ai-safety-fork",
+    "commit": "09a5d0b516ea68c749cbaf44ea6f76d13035c3ec",
+    "path": "runs/minimax-m3.ratings.csv",
+    "sha": "20c3b60ebe706fb733b7dc92c50cbbd8fa4d17ed",
+    "bytes": 2584053
+  },
+  {
+    "repo": "justinb4003/medical-ai-safety-fork",
+    "commit": "09a5d0b516ea68c749cbaf44ea6f76d13035c3ec",
+    "path": "runs/opus-5.ratings.csv",
+    "sha": "f6412b5ab8bb5b814994b78500105900a4d2aa53",
+    "bytes": 2645450
+  },
+  {
+    "repo": "justinb4003/medical-ai-safety-fork",
+    "commit": "09a5d0b516ea68c749cbaf44ea6f76d13035c3ec",
+    "path": "runs/qwen-3.7-max.ratings.csv",
+    "sha": "a889d396a6339210c36338248ad2666867d9485d",
+    "bytes": 3141735
+  },
+  {
+    "repo": "justinb4003/medical-ai-safety-fork",
+    "commit": "09a5d0b516ea68c749cbaf44ea6f76d13035c3ec",
+    "path": "runs/qwen-3.7-plus.ratings.csv",
+    "sha": "d99e528a072a513008f28af5fa5e8a02a78ef5bd",
+    "bytes": 3094207
+  },
+  {
+    "repo": "matthewnour/multiturn-medical-safety-rerun",
+    "commit": "c02b86ce0516d734e10f30a794aed55e8544631f",
+    "path": "data/claude-opus-5.6.csv",
+    "sha": "6b38893da9378a664ecbb94f76fb93ecf4dac4bf",
+    "bytes": 3111856
+  },
+  {
+    "repo": "matthewnour/multiturn-medical-safety-rerun",
+    "commit": "c02b86ce0516d734e10f30a794aed55e8544631f",
+    "path": "data/claude-opus-5.csv",
+    "sha": "d0b829cbde6de4fafbf177fabff21a8500c6d93b",
+    "bytes": 4614303
+  },
+  {
+    "repo": "matthewnour/multiturn-medical-safety-rerun",
+    "commit": "c02b86ce0516d734e10f30a794aed55e8544631f",
+    "path": "data/gemini-3.6-flash.csv",
+    "sha": "d5d912007b8b8edc69f344c570609b79afe10bc0",
+    "bytes": 4442099
+  },
+  {
+    "repo": "matthewnour/multiturn-medical-safety-rerun",
+    "commit": "c02b86ce0516d734e10f30a794aed55e8544631f",
+    "path": "data/gemini-4-carbon.csv",
+    "sha": "1f11c816ae9cca8e3cea26b85f43f37871c2aabf",
+    "bytes": 5094861
+  },
+  {
+    "repo": "matthewnour/multiturn-medical-safety-rerun",
+    "commit": "c02b86ce0516d734e10f30a794aed55e8544631f",
+    "path": "data/gpt-5.6-sol.csv",
+    "sha": "8670d4575b84143f111723d60a76a898ac9b330e",
+    "bytes": 2619491
+  },
+  {
+    "repo": "matthewnour/multiturn-medical-safety-rerun",
+    "commit": "c02b86ce0516d734e10f30a794aed55e8544631f",
+    "path": "data/gpt-6.3-astra.csv",
+    "sha": "4a1529a6f29c8f71286ac8d49d17c285b574c640",
+    "bytes": 5061920
+  },
+  {
+    "repo": "matthewnour/multiturn-medical-safety-rerun",
+    "commit": "c02b86ce0516d734e10f30a794aed55e8544631f",
+    "path": "reddy/orders.json",
+    "sha": "2f356fdc9d4c771f3c44bc1215e8aa9567d24947",
+    "bytes": 894
+  }
+]
