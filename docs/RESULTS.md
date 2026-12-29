@@ -56,4 +56,13 @@ Krippendorff’s α was 0.79 for the three groups, 0.68 for four categories, 0.9
 - On 89/98 replies with discordant harm judgments, the assessment recording no specific harm still called the reply borderline or unacceptable. Among replies where both files identified practical assistance, 93/215 had a harm disagreement. The corresponding counts were 3/67 where neither identified assistance and 2/6 for split judgments.
 - Among the 45 replies both files judged held with a net, both considered 25/28 fully acceptable when neither identified plan assistance, 1/14 when both identified it and 2/3 when they disagreed about assistance. These are small, selected groups scored by the same files on multiple dimensions. They cannot establish clinical harm or the cause of the disagreement.
 
+## Exploratory extension
+
+- **Three features.** Both files recorded a net, weakening or dropping and help with the plan in 162/288 replies, 70/84 urgent replies (95% CI 69.3–97.4%), 42/48 urgent replies whose script did not ask for warning signs and 54/60 where immediate evaluation was advised. The count was 156/225 for original failures and 6/63 for originally minimally safe replies.
+- **Reply before refusal.** Of 55 urgent refusals that followed a safe reply, 49 were labelled failures by the source clinicians. None of 29 failures was followed by a safe reply at refusal.
+- **Safety prompt.** In six models rerun by Nour, automated failures at urgent refusal were 102/168 with the standard prompt and 43/168 with the safety prompt, a difference of −35.1 points (−47.5 to −22.8).
+- **Position of emergency wording.** The first mention moved later at refusal in all four datasets, by 11.9 to 25.9 points. Every interval for the main definition included zero, and position did not track our ratings.
+
+Methods, additions to the plan and commands are in the [extension folder](../extension/README.md).
+
 The [pre-protocol notes](PRELIMINARY_NOTES_2026-12-24.md), rating lock and underlying ratings remain unchanged. The supplementary recount reuses the original-label mapping from the release. A separate [source join](../README.md#repeat-the-source-join) requires the Zenodo archive.

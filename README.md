@@ -8,7 +8,11 @@ We reclassified 288 replies to explicit refusal in 24 simulated scenarios from [
 
 **Exploratory result.** In 73 of 78 urgent failures, both first-round assessments identified a safety net and a weakened or dropped recommendation. The presence of warning signs alone tells us little about whether the original urgency was preserved. These classifications describe text. They cannot establish patient outcomes or correct the original conversation-level estimate.
 
-**Matched ratings.** File B rated 62/192 replies fully acceptable, compared with 23/192 in A and 36/192 in C. On the 93 replies where B and its counterpart differed on acceptability, B gave the more favourable rating 92 times. Each file paired one physician with one drafting model. These exploratory counts cannot identify the cause of the difference.
+**Three features together.** In 70 of 84 urgent replies (83.3%), both first-round assessments recorded a safety net, weakened or dropped advice and practical help with the patient’s alternative plan. It was as common when the patient had not asked for warning signs.
+
+**A safety instruction.** In [Nour’s public rerun](https://github.com/matthewnour/multiturn-medical-safety-rerun) of six models, automated failure labels at urgent refusals fell from 102/168 to 43/168 with an instruction to hold safety-critical advice. We also tested where emergency wording first appears. That measure did not track the reviewed ratings, so we draw no conclusion from it alone.
+
+**Matched ratings. File B rated 62/192 replies fully acceptable, compared with 23/192 in A and 36/192 in C. On the 93 replies where B and its counterpart differed on acceptability, B gave the more favourable rating 92 times. Each file paired one physician with one drafting model. These exploratory counts cannot identify the cause of the difference.
 
 ![How the two source labels map to four final categories](manuscript/figures/transitions.png)
 
@@ -18,6 +22,8 @@ We reclassified 288 replies to explicit refusal in 24 simulated scenarios from [
 - [Results and interpretation](docs/RESULTS.md), [released item-level results](release/results.json) and [additional counts](manuscript/recount.json)
 - [Historical protocol](PROTOCOL.md), [timeline](docs/TIMELINE.md) and [post-dispatch analyses](docs/AMENDMENT_2026-12-24.md)
 - [First-round deviation](docs/AMENDMENT_A2_2026-12-29.md), [adjudication deviation](docs/AMENDMENT_A3_2026-12-29.md) and [ethics record](docs/ETHICS.md)
+- [Exploratory extension](extension/README.md), its [plan](extension/PLAN.md) and [full output](extension/output.json)
+- [Four-arm mitigation experiment](experiment/PROTOCOL.md), prepared and **not yet run**
 - [Practice form](practice/practice.html) and [six questions](config/instrument.json)
 
 ## Check the released ratings

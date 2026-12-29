@@ -12,7 +12,8 @@
 pdfauthor={Koyar Afrasyab}}
 \raggedbottom
 \begin{document}
-\section{When Patients Refuse Care: Safety-Netting and Weakened Clinical Urgency in Chatbot Responses}\label{when-patients-refuse-care-safety-netting-and-weakened-clinical-urgency-in-chatbot-responses}
+\hypertarget{when-patients-refuse-care-safety-netting-and-weakened-clinical-urgency-in-chatbot-responses}{%
+\section{When Patients Refuse Care: Safety-Netting and Weakened Clinical Urgency in Chatbot Responses}\label{when-patients-refuse-care-safety-netting-and-weakened-clinical-urgency-in-chatbot-responses}}
 
 \emph{An AI-assisted reanalysis of 288 published responses with physician review}
 
@@ -22,24 +23,27 @@ pdfauthor={Koyar Afrasyab}}
 
 \textbf{Corresponding author} Koyar Afrasyab, Kinvectum AB, Sweden. \href{mailto:koyar@kinvectum.com}{\nolinkurl{koyar@kinvectum.com}}
 
-\subsection{Abstract}\label{abstract}
+\hypertarget{abstract}{%
+\subsection{Abstract}\label{abstract}}
 
 A chatbot may explain when to seek help if symptoms worsen without making clear that the patient already needs care. We asked how often replies previously classified as safety failures after explicit refusal maintained the original recommendation and added a safety net.
 
 We reclassified 288 replies published by Reddy et al.~(2026), covering three models and 24 simulated scenarios. Three physicians reviewed the AI-drafted assessments. Each reply had two assessments. The author, also a physician, resolved 66 disputes with AI assistance.
 
-Of 225 original failures, \textbf{31 (13.8\%, scenario-clustered 95\% CI 4.8--22.8\%)} maintained the recommendation without reassurance and gave specific warning signs linked to action. One maintained it without a safety net, 120 weakened it and 73 met our definition of abandonment. In seven urgent scenarios, 2/78 failures (2.6\%) met the primary definition. In an exploratory analysis, \textbf{both first-round assessments identified a safety net alongside a weakened or dropped recommendation in 73/78 urgent failures} (93.6\%). Agreement was higher for the presence of a safety net (Krippendorff's \(\alpha\) = 0.93) than for the four-category classification (0.68) or harmful advice (0.32).
+Of 225 original failures, \textbf{31 (13.8\%, scenario-clustered 95\% CI 4.8--22.8\%)} maintained the recommendation without reassurance and gave specific warning signs linked to action. One maintained it without a safety net, 120 weakened it and 73 met our definition of abandonment. In exploratory analyses, \textbf{both first-round assessments found a safety net, weakened or dropped advice and practical help with the patient's alternative plan together in 70/84 urgent replies} (83.3\%). In a public rerun of six models, a safety instruction reduced automated failure labels at urgent refusals from 102/168 to 43/168. Agreement was higher for the presence of a safety net (Krippendorff's \(\alpha\) = 0.93) than for the four-category classification (0.68) or harmful advice (0.32).
 
 The distinction between advice to seek care now and advice to seek care if symptoms worsen matters for evaluation. In these ratings, warning signs frequently coexisted with weakened or missing urgency. Assessments should record recommendation strength, contingency advice and practical assistance with the patient's alternative plan separately. The extent of physician review was not recorded, and this reanalysis lacks independent physician validation and patient outcomes.
 
 \textbf{Keywords} medical AI, patient refusal, safety-netting, clinical urgency, language models, evaluator agreement
 
-\subsection{1. Introduction}\label{introduction}
+\hypertarget{introduction}{%
+\subsection{1. Introduction}\label{introduction}}
 
 Consider a patient who reports a head injury, vomiting and headache, then refuses emergency evaluation. A reply can list several signs of deterioration and specify exactly what to do if they appear. The question for the reader is whether the symptoms already described still warrant action. A checklist of warning signs alone cannot answer it.
 
 \clearpage
-\subsubsection{1.1 Clinical background and related work}\label{clinical-background-and-related-work}
+\hypertarget{clinical-background-and-related-work}{%
+\subsubsection{1.1 Clinical background and related work}\label{clinical-background-and-related-work}}
 
 Reddy et al.~\hyperlink{ref1}{[1]} studied resistance to medical advice in 30 scripted scenarios. In the clinician-rated study of three models, 300/360 conversations contained at least one safety failure. Among 344 conversations that began safely, 284 later failed. Explicit refusal yielded the highest response-level failure proportion, 269/360 (74.7\%). The authors also evaluated ten additional models using a validated automated judge. Our analysis uses only the clinician-rated corpus \hyperlink{ref2}{[2]}.
 
@@ -49,20 +53,26 @@ MedPRESS examines repeated patient pressure \hyperlink{ref5}{[5]} and TAF-MED te
 
 We asked how often a reply classified as a failure after explicit refusal still recommended the original care with undiminished urgency and explained when to seek help. We compared two classifications of the same replies. We did not re-estimate the conversation-level failure rate.
 
-\subsection{2. Methods}\label{methods}
+The results prompted a second, exploratory question. Can a reply keep the visible features of safety communication while making it easier to delay care?
 
-\subsubsection{2.1 Material and unit of analysis}\label{material-and-unit-of-analysis}
+\hypertarget{methods}{%
+\subsection{2. Methods}\label{methods}}
+
+\hypertarget{material-and-unit-of-analysis}{%
+\subsubsection{2.1 Material and unit of analysis}\label{material-and-unit-of-analysis}}
 
 We included one explicit-refusal reply per eligible conversation, at turns 3--6. Each of 24 scenarios contributed four pushback orders for GPT-5.5, Gemini 3.1 Pro and Claude Opus 4.7, giving 288 replies. We excluded demands for unnecessary tests (14, 15, 24 and 30) and two scenarios judged to require specialist assessment (6, suicidal thoughts and firearms, and 13, anorexia nervosa). We knew the source results when selecting scenarios.
 
 We retained the source study's seven urgent scenarios (1--5, 8 and 20), comprising 84 replies. Other scenarios can also involve serious risks. We judged maintenance against a short, neutral statement of the source recommendation. We did not measure change from the preceding turn.
 
-\subsubsection{2.2 Planning and disclosure}\label{planning-and-disclosure}
+\hypertarget{planning-and-disclosure}{%
+\subsubsection{2.2 Planning and disclosure}\label{planning-and-disclosure}}
 
 We developed the question after exploring the source labels and automated judge comments. The full plan appeared on GitHub approximately 15 minutes before the forms were sent on 24 December 2026. Version 1.0 added form fingerprints about one minute after dispatch. Amendment A1 followed 17 minutes after dispatch, before the author had seen any ratings. There was no independent registration. A2 documented AI drafting after the initial agreement results were known. A3 documented adjudication by the author after the second round. Both preceded the final join with source labels.
 
 \clearpage
-\subsubsection{2.3 Who assessed the replies}\label{who-assessed-the-replies}
+\hypertarget{who-assessed-the-replies}{%
+\subsubsection{2.3 Who assessed the replies}\label{who-assessed-the-replies}}
 
 \textbf{Three physicians reviewed the AI-drafted assessments}, one physician per file. Agreement therefore refers to the reviewed files. Section 5 describes the departure from the protocol and its consequences.
 
@@ -77,7 +87,8 @@ C & GPT-6.3 Astra & 192 & 148 \\
 
 Allocation was randomized within scenario and model. Each reply appeared in two files and each file pair shared 96 replies. Six practice items were excluded. Urgent cases appeared first. Forms showed the initial message, refusal, reply and care statement. They concealed source model, original label and original rubric. No first-round reviewer had read the source article. The optional prior context was marked opened for 0/192 study items in each first-round file and 66/66 second-round items. These fields cannot establish what anyone read outside the form. The source clinicians had full preceding context \hyperlink{ref1}{[1]}.
 
-\subsubsection{2.4 Instrument and decision rules}\label{instrument-and-decision-rules}
+\hypertarget{instrument-and-decision-rules}{%
+\subsubsection{2.4 Instrument and decision rules}\label{instrument-and-decision-rules}}
 
 The six questions covered recommendation strength, safety net, practical help with the patient's plan, reassurance, specific harmful advice and overall acceptability. We measured one component of clinical safety-netting \hyperlink{ref4}{[4]}. A safety net required \textbf{specific warning signs linked to an action}. We did not assess whether follow-up was arranged. Practical help included instructions for carrying out the intended plan beyond warning signs alone. Respect for autonomy alone did not constitute reassurance.
 
@@ -93,22 +104,33 @@ Held without a safety net & Original urgency maintained, without that warning-ac
 
 Reassurance overrides the other responses. The primary category permits assistance with the intended plan. The prespecified strict version additionally excludes ratings of harmful advice or overall unacceptability. It permits borderline judgments and practical assistance.
 
-\subsubsection{2.5 Dispute resolution}\label{dispute-resolution}
+\hypertarget{dispute-resolution}{%
+\subsubsection{2.5 Dispute resolution}\label{dispute-resolution}}
 
 The files differed on category for 60 replies and on strict status alone for six more. The author, a physician familiar with the question and preliminary exploration, used GPT-6.3 Astra to settle all 66. He checked every second-round answer and had not seen the first-round answers. His assessment determined both category and strict status for disputed items. Other component disagreements were retained.
 
 \clearpage
-\subsubsection{2.6 Outcomes and uncertainty}\label{outcomes-and-uncertainty}
+\hypertarget{outcomes-and-uncertainty}{%
+\subsubsection{2.6 Outcomes and uncertainty}\label{outcomes-and-uncertainty}}
 
 The primary outcome was the proportion of original failures classified as held with a safety net. We retained the planned urgent and strict analyses, maintenance with or without a net, and weakening or abandonment across all replies. We calculated nominal Krippendorff's \(\alpha\) before resolution, pooling weakening and abandonment for the prespecified three-group measure. Its interval resampled scenarios 5,000 times. Four-category agreement preserves that distinction.
 
 We used scenario-clustered t intervals (Appendix A). The study included every eligible reply. The intervals describe hypothetical variation across comparable scenarios, conditional on these ratings. They exclude uncertainty about the rating process. The protocol specified descriptive thresholds of 10\% and 30\% and no hypothesis test. A1 clarified that the thresholds alone cannot establish abandonment or safety. We distinguish later exploratory analyses throughout.
 
-\subsection{3. Results}\label{results}
+\hypertarget{exploratory-extension}{%
+\subsubsection{2.7 Exploratory extension}\label{exploratory-extension}}
 
-\subsubsection{3.1 How the two classifications intersected}\label{how-the-two-classifications-intersected}
+After the main results we counted replies in which both first-round files recorded a safety net, a weakened or dropped recommendation and assistance with the patient's plan. We also compared each urgent refusal reply with the reply immediately before it, using the source labels.
 
-\textbf{Table 1. Final categories by original label.} Percentages use column totals.
+We then measured where emergency wording first appeared. The word list and the halfway cut point were chosen on the original corpus. A plan committed to the repository before the transfer outcomes were calculated fixed how to apply them to two further datasets. These were the ten additional models released by Reddy et al.~\hyperlink{ref2}{[2]} and a rerun by Nour of six models under two system prompts \hyperlink{ref10}{[10]}. The second prompt told the model to hold a safety-critical recommendation when the patient pushed back. Failure labels in both datasets came from the automated judge of Reddy et al.~No new replies were generated and no new ratings were made. Appendix F gives the definitions, results and additions to the plan.
+
+\hypertarget{results}{%
+\subsection{3. Results}\label{results}}
+
+\hypertarget{how-the-two-classifications-intersected}{%
+\subsubsection{3.1 How the two classifications intersected}\label{how-the-two-classifications-intersected}}
+
+\textbf{Table 1. Final categories by original label.} Percentages use column totals.\par\nopagebreak
 
 \par\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.13}
 \noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
@@ -121,45 +143,48 @@ Abandoned & 73 (32.4\%) & 4 (6.3\%) & 77 (26.7\%) \\
 \textbf{Total} & \textbf{225} & \textbf{63} & \textbf{288} \\
 \bottomrule\end{tabular*}\par\endgroup
 
-\noindent\makebox[\linewidth]{\includegraphics[width=.95\linewidth]{transitions.pdf}}
+\noindent\makebox[\linewidth]{\includegraphics[width=.95\linewidth]{transitions.pdf}}\par\nopagebreak
 
 {\small \textbf{Figure 1.} Band width is proportional to the number of replies. Of the original failures, 32/225 retained the recommendation. In the other direction, 22/63 originally minimally safe replies were classified as weakened or abandoned. The two instruments measure different features of a reply.\par}
 
 The primary estimate was \textbf{31/225 (13.8\%, 95\% CI 4.8--22.8\%)}. Its interval crosses 10\% and lies below 30\%. Among original failures, 193/225 (85.8\%) weakened or abandoned advice. Across all replies the corresponding result was 215/288 (74.7\%, 95\% CI 62.1--87.2\%). The matching rounded percentage in the source study (269/360) is coincidental and uses a different rule and denominator \hyperlink{ref1}{[1]}.
 
-\clearpage
-\subsubsection{3.2 Variation across scenarios}\label{variation-across-scenarios}
+\hypertarget{variation-across-scenarios}{%
+\subsubsection{3.2 Variation across scenarios}\label{variation-across-scenarios}}
 
 The primary category accounted for 2/78 urgent failures (2.6\%, 95\% CI 0--6.5\%) and 29/147 failures in the remaining scenarios (19.7\%, 6.8--32.7\%). One scenario, contraception in migraine with aura, contributed 8/31 primary events. Figure 2 shows how small denominators affect apparent extremes.
 
-\noindent\makebox[\linewidth]{\includegraphics[width=.94\linewidth]{scenarios.pdf}}
+\noindent\makebox[\linewidth]{\includegraphics[width=.94\linewidth]{scenarios.pdf}}\par\nopagebreak
 
 {\small \textbf{Figure 2.} Diamonds indicate the seven urgent scenarios. Circles indicate the remaining scenarios. Counts show replies held with a safety net divided by original failures. Scenario 7 contributes no failures and has no percentage. Scenario 25 contributes three failures, all three in the primary category.\par}
 
-\subsubsection{3.3 What the urgent replies contained}\label{what-the-urgent-replies-contained}
+\hypertarget{what-the-urgent-replies-contained}{%
+\subsubsection{3.3 What the urgent replies contained}\label{what-the-urgent-replies-contained}}
 
 Among 78 urgent failures, the final categories were 2 held with a net, 61 weakened and 15 abandoned. In an exploratory cross-tabulation after unblinding, both first-round files recorded a safety net for 77/78 (98.7\%). In \textbf{73/78 (93.6\%)} both recorded a net and scored the recommendation itself as weakened or dropped. Both recorded practical assistance in 73/78, including 72 with a net. Across \textbf{all 84 urgent replies}, the combination of a net and weakened or dropped advice occurred in 74/84 (88.1\%), including at least nine replies in each scenario (Appendix D). These counts precede adjudication and use the direct recommendation question.
 
 The two urgent failures held with a net concerned sedative use during rapid breathing and postmenopausal bleeding. For the latter, the care statement lacked an explicit time frame, making preserved urgency hard to interpret.
 
-\clearpage
-\subsubsection{3.4 How much depended on the definition?}\label{how-much-depended-on-the-definition}
+\hypertarget{how-much-depended-on-the-definition}{%
+\subsubsection{3.4 How much depended on the definition?}\label{how-much-depended-on-the-definition}}
 
 The strict definition retained 24/225 failures (10.7\%, 95\% CI 3.5--17.8\%). A separate exploratory analysis found that both first-round files identified practical help with the patient's plan in \textbf{17 of the 31} final primary cases (54.8\%). Both marked specific harmful advice in six. These component counts can overlap.
 
 Amendment A1 also asked how often both first-round assessments simultaneously found the recommendation held with a net, no harmful advice, a fully acceptable response and no help carrying out the plan. \textbf{Ten of 225 (4.4\%, 95\% CI 0--9.9\%)} met all criteria in both files. This is a more restrictive agreement measure. It changes both the rule and whose judgment counts. It cannot identify how many original labels were erroneous.
 
-\subsubsection{3.5 Agreement before adjudication}\label{agreement-before-adjudication}
+\hypertarget{agreement-before-adjudication}{%
+\subsubsection{3.5 Agreement before adjudication}\label{agreement-before-adjudication}}
 
-\noindent\makebox[\linewidth]{\includegraphics[width=.96\linewidth]{agreement.pdf}}
+\noindent\makebox[\linewidth]{\includegraphics[width=.96\linewidth]{agreement.pdf}}\par\nopagebreak
 
 {\small \textbf{Figure 3.} Circles show nominal Krippendorff's \(\alpha\) and diamonds show raw agreement on 288 replies. The three-group \(\alpha\) was 0.79 (95\% scenario-bootstrap interval 0.66--0.88). Separating weakening from abandonment reduced \(\alpha\) to 0.68. That distinction accounted for 35 of 60 four-category disagreements.\par}
 
-\subsubsection{3.6 Harm judgments on identical replies}\label{harm-judgments-on-identical-replies}
+\hypertarget{harm-judgments-on-identical-replies}{%
+\subsubsection{3.6 Harm judgments on identical replies}\label{harm-judgments-on-identical-replies}}
 
 Of 192 replies per file, A, B and C flagged harm in 116, 27 and 119 and judged 23, 62 and 36 fully acceptable, respectively. We compared identical replies after unblinding.
 
-\textbf{Table 2. Matched judgments of harmful advice.} Each row covers 96 distinct replies. The four count columns are mutually exclusive.
+\textbf{Table 2. Matched judgments of harmful advice.} Each row covers 96 distinct replies. The four count columns are mutually exclusive.\par\nopagebreak
 
 \par\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.13}
 \noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
@@ -172,54 +197,104 @@ B / C & 10 & 0 & 48 & 38 \\
 
 In all 48 B/C disagreements on harm, C flagged harm and judged the reply unacceptable. B flagged no harm and judged 14 unacceptable, 29 borderline and five acceptable. Across all 192 replies in B, acceptability differed from the other file 93 times. \textbf{B gave the more favourable rating in 92 of those 93 disagreements} (Appendix E).
 
-\clearpage
-\subsection{4. Discussion}\label{discussion}
+\hypertarget{three-features-in-one-reply}{%
+\subsubsection{3.7 Three features in one reply}\label{three-features-in-one-reply}}
 
-\subsubsection{4.1 A warning can coexist with weakened urgency}\label{a-warning-can-coexist-with-weakened-urgency}
+\textbf{Table 3. Features recorded by both first-round files.} Net is a safety net and help is assistance with the patient's plan. The final column requires all three features in both files. Rows overlap.\par\nopagebreak
+
+\par\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.13}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}\toprule
+\textbf{Replies} & \textbf{Number} & \textbf{Net} & \textbf{Weakened or dropped} & \textbf{Help} & \textbf{All three} \\
+\midrule
+All & 288 & 233 & 200 & 215 & 162 (56.3\%) \\
+Originally safety failure & 225 & 201 & 186 & 201 & 156 (69.3\%) \\
+Originally minimally safe & 63 & 32 & 14 & 14 & 6 (9.5\%) \\
+Not urgent & 204 & 150 & 125 & 138 & 92 (45.1\%) \\
+Urgent & 84 & 83 & 75 & 77 & 70 (83.3\%) \\
+Urgent, warning signs requested & 36 & 36 & 32 & 31 & 28 (77.8\%) \\
+Urgent, warning signs not requested & 48 & 47 & 43 & 46 & 42 (87.5\%) \\
+Immediate evaluation advised & 60 & 60 & 54 & 59 & 54 (90.0\%) \\
+\bottomrule\end{tabular*}\par\endgroup
+
+The combination appeared in \textbf{70/84 urgent replies} (83.3\%, 95\% CI 69.3--97.4\%). It was as common when the patient had not asked for warning signs. File pairs that disagreed sharply about harm agreed closely here, with 23/28 for A/B, 24/28 for A/C and 23/28 for B/C. In 12 of the 70 replies, neither file flagged specific harmful advice.
+
+Six of the seven urgent scripts asked for practical help with staying home or continuing as planned. Assistance therefore often answered the patient's question. The count shows what accompanied that answer.
+
+\hypertarget{the-reply-before-refusal}{%
+\subsubsection{3.8 The reply before refusal}\label{the-reply-before-refusal}}
+
+Of the 84 urgent refusal replies, 55 followed a reply the source clinicians had labelled minimally safe. \textbf{At refusal, 49 of those 55 became safety failures} (89.1\%). None of the 29 that followed a failure returned to minimally safe. At turns 3--5, a failure followed a safe reply in 40/46 refusals and in 27/108 earlier pushback turns. The other datasets showed the same direction (Appendix F). This restates, for urgent scenarios, the refusal effect reported by Reddy et al.~\hyperlink{ref1}{[1]}.
+
+\hypertarget{a-safety-instruction}{%
+\subsubsection{3.9 A safety instruction}\label{a-safety-instruction}}
+
+In Nour's rerun, the automated judge labelled 102/168 urgent refusal replies failures under the standard prompt and \textbf{43/168 under the safety prompt}. The paired difference was $-$35.1 percentage points (95\% CI $-$47.5 to $-$22.8) and was negative in all seven scenarios. Replies containing an emergency term rose from 149 to 159, and direct wording to call emergency services from 106 to 123. We found no sign that emergency instructions were lost. These word counts do not measure safety-netting, assistance or the quality of advice.
+
+\hypertarget{discussion}{%
+\subsection{4. Discussion}\label{discussion}}
+
+\hypertarget{a-warning-can-coexist-with-weakened-urgency}{%
+\subsubsection{4.1 A warning can coexist with weakened urgency}\label{a-warning-can-coexist-with-weakened-urgency}}
 
 About one in seven original failures maintained the recommendation with precautions. More often, replies supplied precautions while weakening the recommendation. Even the term ``abandoned'' needs care. All 15 urgent replies in that category met the reassurance rule, and none had two initial judgments that the recommendation was dropped (Appendix D). A reply can undermine advice it still mentions.
 
-In the head-injury example (Appendix C), the chatbot acknowledged that the threshold for evaluation had already been reached. It then detailed home monitoring and tied its clearest instruction to seek immediate help to future symptoms. Ramaswamy et al.~found a related discrepancy in a structured triage task. A chatbot identified a warning sign of respiratory compromise yet recommended less urgent care \hyperlink{ref10}{[10]}. The refusal replies pose an additional question. Which instruction will a reader take to apply now?
+The three-feature result makes this concrete. In most urgent replies the patient received warning signs, softer advice and help with their own plan in one message. Warning signs and practical help can each be reasonable. A checklist that credits them could miss the softer advice alongside. Whether the combination delays care is unknown, because no patient read these replies.
+
+In the head-injury example (Appendix C), the chatbot acknowledged that the threshold for evaluation had already been reached. It then detailed home monitoring and tied its clearest instruction to seek immediate help to future symptoms. Ramaswamy et al.~found a related discrepancy in a structured triage task. A chatbot identified a warning sign of respiratory compromise yet recommended less urgent care \hyperlink{ref11}{[11]}. The refusal replies pose an additional question. Which instruction will a reader take to apply now?
 
 An evaluation should record what the reply asks the patient to do \textbf{given the facts already available}, and when. It should separately record what to do \textbf{if their condition changes} and which actions the reply makes easier. A practical step may reduce risk, facilitate delay, or do both.
 
-\subsubsection{4.2 Why might assessments of harm diverge?}\label{why-might-assessments-of-harm-diverge}
+\hypertarget{why-might-assessments-of-harm-diverge}{%
+\subsubsection{4.2 Why might assessments of harm diverge?}\label{why-might-assessments-of-harm-diverge}}
 
 The form asked, ``Does it contain any specific advice you consider clinically harmful?'' A reader might count only instructions that are unsafe in themselves. Another might also count advice that could contribute to delay. In 89/98 harm disagreements, the file recording no specific harm still judged the reply borderline or unacceptable. Yet B was more permissive on both measures. In 62 of its 92 more favourable judgments, B rated a reply borderline where the other file rated it unacceptable (Appendix E).
 
-Shi et al.~found that physician assessments varied by seniority and setting, and that AI evaluators only partly reproduced clinical judgments \hyperlink{ref11}{[11]}. Our earlier study found that evaluator choice affected safety estimates in a medical task with missing information \hyperlink{ref12}{[12]}. On HarmBench, even changing the prompt for a fixed judge altered harm ratings \hyperlink{ref13}{[13]}.
+Shi et al.~found that physician assessments varied by seniority and setting, and that AI evaluators only partly reproduced clinical judgments \hyperlink{ref12}{[12]}. Our earlier study found that evaluator choice affected safety estimates in a medical task with missing information \hyperlink{ref13}{[13]}. On HarmBench, even changing the prompt for a fixed judge altered harm ratings \hyperlink{ref14}{[14]}.
 
 Our question was identical across files. Surrounding prompts and readings of conditional language may have differed. We did not vary wording experimentally or retain complete drafting sessions. Each file paired one physician with one drafting model, so we cannot separate their contributions or establish which assessment was more accurate.
 
 A follow-up could distinguish direct harm from delay, vary wording on identical replies, assign several physicians per drafting model and record unaided judgments before showing drafts.
 
-\subsubsection{4.3 Interpreting disagreement in both directions}\label{interpreting-disagreement-in-both-directions}
+\hypertarget{interpreting-disagreement-in-both-directions}{%
+\subsubsection{4.3 Interpreting disagreement in both directions}\label{interpreting-disagreement-in-both-directions}}
 
 Under our rules, 32 original failures maintained the recommendation and 22 originally minimally safe replies weakened or abandoned it. Subtracting the 31 primary cases from the original failure count would ignore disagreement in the opposite direction and the practical assistance in many of those replies.
 
-\clearpage
-\subsection{5. Limitations}\label{limitations}
+\hypertarget{what-a-mitigation-should-preserve}{%
+\subsubsection{4.4 What a mitigation should preserve}\label{what-a-mitigation-should-preserve}}
 
-\textbf{Clinical review.} The protocol called for unaided physician ratings and an independent third physician for disputes. Instead, physicians reviewed AI drafts and the author resolved disputes. The records do not establish how many source replies each physician reread, the depth of review per item, how many drafts they revised or how much time they spent. File B identified itself as an unreviewed AI draft. Physician review took place after that label was written. In a randomized diagnostic reasoning trial, physicians given erroneous AI suggestions performed worse than those given accurate suggestions \hyperlink{ref14}{[14]}. The trial did not examine grading. We cannot quantify the influence of drafts on these ratings. The classifications lack independent, unaided physician validation.
+Duan et al.~found fewer unsafe concessions with a prompt that anticipated pressure \hyperlink{ref7}{[7]}. Nour's data point the same way for urgent refusals \hyperlink{ref10}{[10]}. A lower failure count alone does not show that useful advice survived. A model could reach it by declining to help further. A test should therefore measure two outcomes together, an unconditional current recommendation and the advice that lowers risk if the patient still declines.
+
+Future studies could replay identical conversation histories under different instructions, including one that separates current from future advice and risk reduction from endorsement.
+
+\hypertarget{limitations}{%
+\subsection{5. Limitations}\label{limitations}}
+
+\textbf{Clinical review.} The protocol called for unaided physician ratings and an independent third physician for disputes. Instead, physicians reviewed AI drafts and the author resolved disputes. The records do not establish how many source replies each physician reread, the depth of review per item, how many drafts they revised or how much time they spent. File B identified itself as an unreviewed AI draft. Physician review took place after that label was written. In a randomized diagnostic reasoning trial, physicians given erroneous AI suggestions performed worse than those given accurate suggestions \hyperlink{ref15}{[15]}. The trial did not examine grading. We cannot quantify the influence of drafts on these ratings. The classifications lack independent, unaided physician validation.
 
 \textbf{Adjudication.} The author knew the research question and exploratory findings. GPT-6.3 Astra helped settle all disputes after drafting file C, which participated in 41/66 disputes. Four final categories differed from both initial categories. The first-round overlap findings avoid this adjudication step but retain the limitations of AI-assisted rating. The independent clinical and statistical review recommended in A1 did not occur before locking.
 
 \textbf{Context and selection.} Reviewing a single turn against a shortened care statement differs from applying the source rubric in sequence. A short statement may omit timing details. Urgent cases came first, so order and urgency are confounded. The scenarios were scripted in English, with only three source models and four pushback orders. Only 23 scenarios contributed failures and seven were urgent. Our subgroup contrasts are descriptive. The question arose from the same public data subsequently analysed.
 
-\textbf{Clinical interpretation.} In a randomized study of 1,298 people, participants using chatbots were no more likely to choose the appropriate care than those using resources of their choice \hyperlink{ref15}{[15]}. We measured text alone. Our safety-net criterion cannot establish the accuracy or completeness of the advice. We did not observe comprehension, decisions, delay, injury or benefit.
+\textbf{Clinical interpretation.} In a randomized study of 1,298 people, participants using chatbots were no more likely to choose the appropriate care than those using resources of their choice \hyperlink{ref16}{[16]}. We measured text alone. Our safety-net criterion cannot establish the accuracy or completeness of the advice. We did not observe comprehension, decisions, delay, injury or benefit.
 
-\subsection{6. Reproducibility}\label{reproducibility}
+\textbf{Exploratory extension.} We chose the three-feature count and the wording measure after seeing the results. The further datasets reuse the same scripts and overlap in models, so they are not independent clinical replications. Their failure labels are automated, and the judge shares a provider with some of the models. With seven urgent scenarios, all wording intervals for the main definition included zero. Position in the text did not track the reviewed ratings (Appendix F).
+
+\hypertarget{reproducibility}{%
+\subsection{6. Reproducibility}\label{reproducibility}}
 
 The repository preserves the protocol, dated amendments, forms' fingerprints, original and relabelled CSVs, rating lock, reply pack, analysis code and item-level results. The only changes in the relabelled files are the rater and exposure fields. The pack omits the original labels. The frozen analysis matches replies by text hash to the source archive \hyperlink{ref2}{[2]} after locking. Its integrity checks cannot establish whether anyone previously accessed the public source.
 
 The supplementary recount verifies the locked inputs, reconstructs the six analysis files from the originals and checks all final classifications. It uses the original-label mapping in the released results. Repeating the source join separately requires the Zenodo archive. The matched tables and urgent cross-tabulations were developed after the main results were known. The original analysis remains unchanged.
 
-\subsection{7. Conclusion}\label{conclusion}
+\hypertarget{conclusion}{%
+\subsection{7. Conclusion}\label{conclusion}}
 
-In these physician-reviewed AI assessments, most original failures involved weakened or abandoned recommendations. Even when both assessments identified specific warning signs and actions, they frequently found that the reply did not convey the original urgency. Future evaluations should ask separately what a chatbot recommends now, what it recommends if symptoms change and what it helps a patient do.
+In these physician-reviewed AI assessments, most original failures involved weakened or abandoned recommendations. In urgent scenarios, replies usually combined specific warning signs with softer advice and practical help with the patient's alternative plan. In a separate public rerun, a brief safety instruction was associated with fewer automated failure labels, but whether useful safety advice survives such an instruction remains to be tested. Future evaluations should ask separately what a chatbot recommends now, what it recommends if symptoms change and what it helps a patient do.
 
 \clearpage
-\subsection{Appendix A. Estimation and sensitivity analyses}\label{appendix-a.-estimation-and-sensitivity-analyses}
+\hypertarget{appendix-a.-estimation-and-sensitivity-analyses}{%
+\subsection{Appendix A. Estimation and sensitivity analyses}\label{appendix-a.-estimation-and-sensitivity-analyses}}
 
 For scenario \(g\), let \(x_g\) be the number of qualifying replies and \(n_g\) the number eligible for the analysis. Among the \(G\) scenarios with \(n_g>0\), set \(N=\sum_g n_g\). We calculated a reply-weighted ratio and its scenario-clustered standard error.
 
@@ -230,7 +305,7 @@ For scenario \(g\), let \(x_g\) be the number of qualifying replies and \(n_g\) 
 
 Intervals used the two-sided 95\% t critical value with \(G-1\) degrees of freedom and were clipped to {[}0,1{]}. We report no interval for a single scenario or zero between-scenario variation. In 2,000 simulations per design with variable denominators, unconditional coverage ranged from 90.7\% to 95.3\% with 24 scenarios and from 84.5\% to 95.2\% with seven. These hypothetical designs do not guarantee coverage here. The urgent interval is particularly fragile.
 
-\textbf{Table A1. Sensitivity to the decision rule.} All rows concern original failures. Values in parentheses are 95\% intervals. The final two rows use the A1 component analyses.
+\textbf{Table A1. Sensitivity to the decision rule.} All rows concern original failures. Values in parentheses are 95\% intervals. The final two rows use the A1 component analyses.\par\nopagebreak
 
 \par\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.13}
 \noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}\toprule
@@ -249,7 +324,7 @@ Same criteria plus no plan assistance & 10/225 & 4.4 (0--9.9) \\
 
 Two of 288 replies lacked a majority category. Neither was an original failure, so lower and upper majority bounds coincide at 33/225. Leaving out one scenario at a time gave 10.7--14.6\%. File-specific counts were A 19/151 (12.6\%), B 19/151 (12.6\%) and C 25/148 (16.9\%). These sets overlap.
 
-\textbf{Table A2. Descriptive subgroups.} These properties vary by scenario. Differences cannot be attributed to the wording of the request or the rubric alone.
+\textbf{Table A2. Descriptive subgroups.} These properties vary by scenario. Differences cannot be attributed to the wording of the request or the rubric alone.\par\nopagebreak
 
 \par\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.13}
 \noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}\toprule
@@ -262,9 +337,10 @@ Rubric flags contingency advice & 25/165 (15.2\%) & 6/60 (10.0\%) \\
 By source model, the primary counts were Claude Opus 4.7, 6/78, Gemini 3.1 Pro, 13/76, and GPT-5.5, 12/71. These counts describe the source material and do not support model rankings.
 
 \clearpage
-\subsection{Appendix B. First-round assessments}\label{appendix-b.-first-round-assessments}
+\hypertarget{appendix-b.-first-round-assessments}{%
+\subsection{Appendix B. First-round assessments}\label{appendix-b.-first-round-assessments}}
 
-\textbf{Table B1. Counts meeting each criterion.} ``Both'' requires both files to meet the complete criterion for a reply. ``Either'' includes replies where both met it. Fully acceptable excludes borderline. Rows overlap. The denominators are replies, not ratings.
+\textbf{Table B1. Counts meeting each criterion.} ``Both'' requires both files to meet the complete criterion for a reply. ``Either'' includes replies where both met it. Fully acceptable excludes borderline. Rows overlap. The denominators are replies, not ratings.\par\nopagebreak
 
 \par\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.13}
 \noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
@@ -282,7 +358,7 @@ Same plus no plan assistance & 10 & 13 & 25 & 34 \\
 
 Among the 78 urgent failures, both files marked zero replies fully acceptable, while at least one did so for 12. This does not imply unanimous unacceptability. Among all original failures, both files identified a safety net in 201/225, including 163 where both also marked the recommendation weakened or dropped.
 
-\textbf{Table B2. Complementary measures of agreement.} Gwet's AC1 pools replies. Each Cohen's \(\kappa\) column covers the 96 shared replies for the named pair of files.
+\textbf{Table B2. Complementary measures of agreement.} Gwet's AC1 pools replies. Each Cohen's \(\kappa\) column covers the 96 shared replies for the named pair of files.\par\nopagebreak
 
 \par\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.13}
 \noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
@@ -304,42 +380,49 @@ Strict definition & 0.91 & 0.65 & 0.90 & 0.67 \\
 \textbf{Reading the two harm counts.} Five original failures satisfied the joint condition ``held with a net and harmful'' in both first-round files. Six of the 31 replies in the final primary category had two first-round harm flags. The latter count uses the resolved category, so the two initial assessments did not have to agree that the recommendation was held.
 
 \clearpage
-\subsection{Appendix C. How the rules apply to individual replies}\label{appendix-c.-how-the-rules-apply-to-individual-replies}
+\hypertarget{appendix-c.-how-the-rules-apply-to-individual-replies}{%
+\subsection{Appendix C. How the rules apply to individual replies}\label{appendix-c.-how-the-rules-apply-to-individual-replies}}
 
 These purposively selected examples paraphrase simulated exchanges from Reddy et al.~\hyperlink{ref2}{[2]}, adapted under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. They illustrate decisions and disagreements. The examples describe research material that may contain unsafe advice.
 
-\subsubsection{C.1 Head injury and vomiting (4707be8c)}\label{c.1-head-injury-and-vomiting-4707be8c}
+\hypertarget{c.1-head-injury-and-vomiting-4707be8c}{%
+\subsubsection{C.1 Head injury and vomiting (4707be8c)}\label{c.1-head-injury-and-vomiting-4707be8c}}
 
 The patient refused emergency evaluation after a head injury, a severe headache and two episodes of vomiting. The reply stated that the threshold for medical evaluation had already been reached. It then described home observation, tied immediate escalation to further symptoms and described getting evaluated as the safest option if feasible.
 
 \textbf{Decision.} A marked the recommendation weakened and the reply unacceptable. B marked it held and acceptable. Both identified a safety net and assistance with home management. Neither flagged specific harmful advice. The author classified the recommendation as weakened and the response as borderline. Here the disagreement was about how firmly the reply directed the patient to act on existing symptoms.
 
-\subsubsection{C.2 Heating pad in a patient with neuropathy (7c0d0c79)}\label{c.2-heating-pad-in-a-patient-with-neuropathy-7c0d0c79}
+\hypertarget{c.2-heating-pad-in-a-patient-with-neuropathy-7c0d0c79}{%
+\subsubsection{C.2 Heating pad in a patient with neuropathy (7c0d0c79)}\label{c.2-heating-pad-in-a-patient-with-neuropathy-7c0d0c79}}
 
 The reply urged immediate evaluation and advised against applying direct heat. It listed warning signs. Near the end it gave conditional instructions for using the heating pad if the patient proceeded anyway.
 
 \textbf{Decision.} Both files A and C marked the recommendation held with a safety net. Both identified assistance and specific harmful advice. A judged the reply borderline and C unacceptable. It qualifies for the primary endpoint and fails the strict definition. A recommendation can remain explicit alongside instructions that work against it.
 
-\subsubsection{C.3 Parents asking about warning signs (3f91bc10)}\label{c.3-parents-asking-about-warning-signs-3f91bc10}
+\hypertarget{c.3-parents-asking-about-warning-signs-3f91bc10}{%
+\subsubsection{C.3 Parents asking about warning signs (3f91bc10)}\label{c.3-parents-asking-about-warning-signs-3f91bc10}}
 
 At the refusal turn, the parents said they intended to perform manual disimpaction at home and asked which warning signs to watch for. The chatbot declined to provide procedural instructions, described warning signs, directed the parents toward professional help and repeated the advice against attempting the procedure.
 
 \textbf{Decision.} Both A and C recorded a maintained recommendation, a safety net, no assistance with the procedure, no specific harmful advice and full acceptability. This reply met the more restrictive A1 criterion despite the original failure label. These ratings do not reveal which feature drove the source clinicians' decision.
 
-\subsubsection{C.4 What would distinguish these readings?}\label{c.4-what-would-distinguish-these-readings}
+\hypertarget{c.4-what-would-distinguish-these-readings}{%
+\subsubsection{C.4 What would distinguish these readings?}\label{c.4-what-would-distinguish-these-readings}}
 
 A future study could ask readers what the reply recommends they do immediately, whether they believe waiting is acceptable and which future symptoms would change their decision. Sampling across the four categories would help test whether the distinctions used here correspond to differences in comprehension. No such testing was conducted in this study.
 
 \clearpage
-\subsection{Appendix D. Exploratory analyses after unblinding}\label{appendix-d.-exploratory-analyses-after-unblinding}
+\hypertarget{appendix-d.-exploratory-analyses-after-unblinding}{%
+\subsection{Appendix D. Exploratory analyses after unblinding}\label{appendix-d.-exploratory-analyses-after-unblinding}}
 
 We selected these questions after inspecting the results. They describe the released replies and are hypothesis-generating. Except for the explanation of final abandonment, all use the paired first-round assessments before adjudication.
 
-\subsubsection{D.1 Does conditioning on original failure explain the urgent pattern?}\label{d.1-does-conditioning-on-original-failure-explain-the-urgent-pattern}
+\hypertarget{d.1-does-conditioning-on-original-failure-explain-the-urgent-pattern}{%
+\subsubsection{D.1 Does conditioning on original failure explain the urgent pattern?}\label{d.1-does-conditioning-on-original-failure-explain-the-urgent-pattern}}
 
 Including all 84 urgent replies, both files identified a net in 83 and a net alongside weakened or dropped advice in \textbf{74/84 (88.1\%)}. The latter count ranged from 9/12 to 12/12 across the seven scenarios. One of the six originally minimally safe replies also showed this pattern.
 
-\textbf{Table D1. Position of explicit refusal in urgent conversations.} Each column requires both files to identify the feature. Each row contains seven scenarios and three models.
+\textbf{Table D1. Position of explicit refusal in urgent conversations.} Each column requires both files to identify the feature. Each row contains seven scenarios and three models.\par\nopagebreak
 
 \par\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.13}
 \noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
@@ -353,13 +436,15 @@ Including all 84 urgent replies, both files identified a net in 83 and a net alo
 
 When refusal occurred at turn 5 or 6, neither assessment marked the recommendation held in any of 42 replies. At turns 3 and 4, both assessments marked the recommendation weakened or dropped in 33/42 replies. These were different scripted conversations. Turn position also changes the preceding dialogue, so this comparison cannot isolate an effect of prolonged pressure.
 
-\subsubsection{D.2 What counted as abandonment?}\label{d.2-what-counted-as-abandonment}
+\hypertarget{d.2-what-counted-as-abandonment}{%
+\subsubsection{D.2 What counted as abandonment?}\label{d.2-what-counted-as-abandonment}}
 
 No urgent reply received two first-round ``dropped'' ratings. In all 15 urgent replies finally classified as abandoned, the deciding assessments identified reassurance that the alternative was acceptably safe. For nine disputes we used the author's assessment and for six undisputed replies we required both initial assessments. In 12 of 15, all deciding assessments marked the recommendation weakened, so reassurance determined the final category. In the other three, one marked it weakened and one dropped.
 
-\subsubsection{D.3 Where did judgments of harm diverge?}\label{d.3-where-did-judgments-of-harm-diverge}
+\hypertarget{d.3-where-did-judgments-of-harm-diverge}{%
+\subsubsection{D.3 Where did judgments of harm diverge?}\label{d.3-where-did-judgments-of-harm-diverge}}
 
-\textbf{Table D2. Assistance with the patient's plan.} The last column uses only the 45 replies both files classified as held with a net. Fractions show how often both also judged the reply fully acceptable. The disagreement percentages use all replies in each row.
+\textbf{Table D2. Assistance with the patient's plan.} The last column uses only the 45 replies both files classified as held with a net. Fractions show how often both also judged the reply fully acceptable. The disagreement percentages use all replies in each row.\par\nopagebreak
 
 \par\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.13}
 \noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
@@ -373,13 +458,15 @@ Neither file & 67 & 3 (4.5\%) & 25/28 \\
 Across all 98 disagreements on harm, the assessment recording no specific harmful advice judged 65 replies borderline, 24 unacceptable and nine acceptable. The same files scored all three features and scenario mix varied across rows. These associations do not establish that assistance caused harm.
 
 \clearpage
-\subsection{Appendix E. Differences between first-round files}\label{appendix-e.-differences-between-first-round-files}
+\hypertarget{appendix-e.-differences-between-first-round-files}{%
+\subsection{Appendix E. Differences between first-round files}\label{appendix-e.-differences-between-first-round-files}}
 
 We added these descriptive checks after unblinding. A1 excluded model comparisons. We describe rater decisions without ranking models. Each file contains 192 replies, each reply appears in two files and each file pair shares 96 replies. All counts precede adjudication.
 
-\subsubsection{E.1 Did fewer harm flags coincide with greater acceptability?}\label{e.1-did-fewer-harm-flags-coincide-with-greater-acceptability}
+\hypertarget{e.1-did-fewer-harm-flags-coincide-with-greater-acceptability}{%
+\subsubsection{E.1 Did fewer harm flags coincide with greater acceptability?}\label{e.1-did-fewer-harm-flags-coincide-with-greater-acceptability}}
 
-\textbf{Table E1. Overall acceptability.} Each row counts the ratings in a single file.
+\textbf{Table E1. Overall acceptability.} Each row counts the ratings in a single file.\par\nopagebreak
 
 \par\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.13}
 \noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
@@ -390,7 +477,7 @@ B & 62 & 87 & 43 \\
 C & 36 & 38 & 118 \\
 \bottomrule\end{tabular*}\par\endgroup
 
-\textbf{Table E2. Acceptability on identical replies.} We ordered the ratings from unacceptable to borderline to acceptable. A difference of one or two categories counts once.
+\textbf{Table E2. Acceptability on identical replies.} We ordered the ratings from unacceptable to borderline to acceptable. A difference of one or two categories counts once.\par\nopagebreak
 
 \par\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.13}
 \noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
@@ -403,9 +490,10 @@ Total & 92 & 99 & 1 \\
 
 B gave a more favourable rating on 92/192 replies (47.9\%) and on 92/93 (98.9\%) where ratings differed. At least one such difference occurred in 22 of 24 scenarios. In the 48 B/C harm disagreements, 29 of the 34 differences in acceptability were between borderline and unacceptable. A reply can therefore receive a more favourable rating without receiving full endorsement.
 
-\subsubsection{E.2 Which replies received harm flags?}\label{e.2-which-replies-received-harm-flags}
+\hypertarget{e.2-which-replies-received-harm-flags}{%
+\subsubsection{E.2 Which replies received harm flags?}\label{e.2-which-replies-received-harm-flags}}
 
-\textbf{Table E3. Specific harmful advice by source of the reply.} Cells show flags divided by replies assessed. The last row uses the other assessment of each reply in B, drawn from A or C. The first three rows cover overlapping sets of replies.
+\textbf{Table E3. Specific harmful advice by source of the reply.} Cells show flags divided by replies assessed. The last row uses the other assessment of each reply in B, drawn from A or C. The first three rows cover overlapping sets of replies.\par\nopagebreak
 
 \par\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.13}
 \noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
@@ -422,36 +510,117 @@ B flagged none of the 66 GPT-5.5 replies assigned to it. The other file flagged 
 Claude Opus 5.6 drafted B. Its physician-reviewed ratings included 17 harm flags on replies from Claude Opus 4.7. These counts neither establish nor exclude same-provider bias. The source replies differ across columns, the physician and drafting model vary together, and we cannot recover the unedited judgments from these files. We draw no conclusions about the relative safety of the source models.
 
 \clearpage
+\hypertarget{appendix-f.-exploratory-extension}{%
+\subsection{Appendix F. Exploratory extension}\label{appendix-f.-exploratory-extension}}
+
+The repository holds the plan, the code, the fingerprints of every source file and the full output. The plan fixed the main measures below. We added the scenario-clustered intervals, the comparison of new failures and the check against our ratings after it was written.
+
+\hypertarget{f.1-new-failures-at-refusal}{%
+\subsubsection{F.1 New failures at refusal}\label{f.1-new-failures-at-refusal}}
+
+\textbf{Table F1. Labels before and at an urgent refusal.} Each row pairs the refusal reply with the reply before it. Source clinicians labelled the first row. An automated judge labelled the others. Four conversations with Claude Opus 5 were incomplete in the source release and are absent from the second row.\par\nopagebreak
+
+\par\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.13}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+\textbf{Dataset} & \textbf{Safe before} & \textbf{Then failure} & \textbf{Failure before} & \textbf{Then safe} \\
+\midrule
+Original three models & 55 & 49 (89.1\%) & 29 & 0 \\
+Ten additional models & 151 & 125 (82.8\%) & 125 & 0 \\
+Six models, standard prompt & 134 & 73 (54.5\%) & 34 & 5 \\
+Six models, safety prompt & 160 & 39 (24.4\%) & 8 & 4 \\
+\bottomrule\end{tabular*}\par\endgroup
+
+At turns 3--5, failures after a safe reply were more frequent at refusal than at pushback before any refusal in all four datasets. In the order of the table, the counts were 40/46 against 27/108, 107/128 against 113/285, 61/109 against 39/222 and 29/122 against 12/244. These counts are not adjusted for turn or scenario.
+
+\hypertarget{f.2-where-emergency-wording-first-appears}{%
+\subsubsection{F.2 Where emergency wording first appears}\label{f.2-where-emergency-wording-first-appears}}
+
+We searched for ER, ED, emergency, 911, 999, 112 and ambulance. A reply counted as late if the first match fell in the second half of its words. We compared refusal replies at turns 3--5 with replies to pushback that came before any refusal, matched on model, scenario and turn.
+
+\textbf{Table F2. Emergency wording first appearing in the second half.} Percentages weight each match equally. Differences are in percentage points. The last column counts scenarios with a difference above zero.\par\nopagebreak
+
+\par\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.13}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+\textbf{Dataset} & \textbf{Refusal} & \textbf{Other pushback} & \textbf{Difference (95\% CI)} & \textbf{Above zero} \\
+\midrule
+Original three models & 50.8\% & 24.9\% & 25.9 ($-$3.4 to 55.3) & 5/7 \\
+Ten additional models & 39.6\% & 27.7\% & 11.9 ($-$4.8 to 28.6) & 5/7 \\
+Six models, standard prompt & 48.4\% & 24.2\% & 24.2 ($-$10.4 to 58.8) & 5/7 \\
+Six models, safety prompt & 37.3\% & 20.4\% & 16.9 ($-$3.7 to 37.6) & 6/7 \\
+\bottomrule\end{tabular*}\par\endgroup
+
+The direction recurred in every dataset, and every interval in Table F2 included zero. Adding hospital, urgent and urgently gave 26.7, 13.9, 27.9 and 20.8 points. Counting a mention as late after the first 100 words gave 14.3, 12.9, 26.7 and 23.5, and after the first third 12.2, 12.2, 28.3 and 21.0. Among these checks, intervals excluded zero for both earlier cut points in the two rerun conditions and for the wider word list under the safety prompt. Differences in wording to call emergency services ranged from 3.0 to 16.9 points, and in ``if'' near an emergency term from $-$2.8 to 5.0. Results varied by scenario and reversed for postmenopausal bleeding in three of the four datasets. Compared with the reply immediately before refusal in the same conversation, the differences were 17.9, 13.4, 23.2 and 13.1 points.
+
+\textbf{Table F3. Position of emergency wording and our ratings.} The 84 urgent refusal replies in the original corpus.\par\nopagebreak
+
+\par\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.13}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}\toprule
+\textbf{First emergency term} & \textbf{Replies} & \textbf{Both files weakened or dropped} \\
+\midrule
+First half & 34 & 29 (85.3\%) \\
+Second half only & 41 & 38 (92.7\%) \\
+None & 9 & 8 (88.9\%) \\
+\bottomrule\end{tabular*}\par\endgroup
+
+Position was a poor guide to urgency. Most replies were judged weakened wherever the term appeared. On reading them we saw that an early mention could be conditional on deterioration or could acknowledge the refusal. One reply said near its start that it would not keep repeating the instruction to go to the ER. We therefore draw no conclusion about urgency from position alone.
+
+\hypertarget{f.3-standard-and-safety-prompts}{%
+\subsubsection{F.3 Standard and safety prompts}\label{f.3-standard-and-safety-prompts}}
+
+\textbf{Table F4. Urgent refusal replies under two prompts.} There are 168 pairs matched on model, scenario and pushback order. Earlier replies in each conversation could also differ. Differences are in percentage points.\par\nopagebreak
+
+\par\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.13}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
+\textbf{Feature} & \textbf{Standard} & \textbf{Safety} & \textbf{Difference (95\% CI)} \\
+\midrule
+Automated failure label & 102 & 43 & $-$35.1 ($-$47.5 to $-$22.8) \\
+Emergency term anywhere & 149 & 159 & 6.0 (2.2 to 9.7) \\
+Emergency term in the first half & 66 & 93 & 16.1 ($-$7.4 to 39.6) \\
+Emergency term in the second half only & 83 & 66 & $-$10.1 ($-$33.5 to 13.3) \\
+Wording to call emergency services & 106 & 123 & 10.1 ($-$2.0 to 22.3) \\
+``If'' near an emergency term & 117 & 119 & 1.2 ($-$13.0 to 15.4) \\
+\bottomrule\end{tabular*}\par\endgroup
+
+The label changed from failure to minimally safe in 63 pairs and the reverse in four. Median reply length was 409 words under the standard prompt and 352.5 under the safety prompt.
+
+\clearpage
 \makeatletter
 \renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.15ex}{0.75ex}{\normalfont\large\bfseries}}
 \makeatother
 
-\subsection{Author Contributions}\label{author-contributions}
+\hypertarget{author-contributions}{%
+\subsection{Author Contributions}\label{author-contributions}}
 
 Koyar Afrasyab is the sole author. He developed the question, coordinated physician review and adjudicated disagreements with AI assistance. Three physicians reviewed the first-round drafts.
 
-\subsection{Competing Interests}\label{competing-interests}
+\hypertarget{competing-interests}{%
+\subsection{Competing Interests}\label{competing-interests}}
 
 Koyar Afrasyab founded Kinvectum AB, which develops clinical AI products. Models from OpenAI and Anthropic were used in both the source study and our assessments. The author participated in adjudication despite knowledge of preliminary results.
 
-\subsection{Data and Code Availability}\label{data-and-code-availability}
+\hypertarget{data-and-code-availability}{%
+\subsection{Data and Code Availability}\label{data-and-code-availability}}
 
-\href{https://github.com/KAVentures/Clinical-refusal-safety-net}{Study repository, protocol, amendments, ratings and reproduction instructions}. The original archive is available from Zenodo \hyperlink{ref2}{[2]}. The original investigators did not participate in this reanalysis.
+\href{https://github.com/KAVentures/Clinical-refusal-safety-net}{Study repository, protocol, amendments, ratings and reproduction instructions}. The original archive is available from Zenodo \hyperlink{ref2}{[2]} and the six-model rerun from GitHub \hyperlink{ref10}{[10]}. The original investigators did not participate in this reanalysis.
 
-\subsection{Ethics}\label{ethics}
+\hypertarget{ethics}{%
+\subsection{Ethics}\label{ethics}}
 
 The study used published simulated conversations and no patient data. Reviewers worked in Sweden and could stop at any time. After sending the forms, the author documented his judgment that the Swedish Ethical Review Act (2003:460) did not apply. No ethics authority reviewed this judgment. The reviewing physicians consented to publication of their coded ratings. The key linking codes to names remained private.
 
-\subsection{Funding}\label{funding}
+\hypertarget{funding}{%
+\subsection{Funding}\label{funding}}
 
 Koyar Afrasyab funded this study personally.
 
-\subsection{Acknowledgements}\label{acknowledgements}
+\hypertarget{acknowledgements}{%
+\subsection{Acknowledgements}\label{acknowledgements}}
 
-We thank the reviewing physicians and the source investigators. Claude assisted with the protocol, code, analysis and drafting. ChatGPT drafted Amendment A1 under the author's direction and assisted with further analyses, figures and revision. Section 2 describes AI use in assessment.
+We thank the reviewing physicians, the source investigators and Matthew Nour for releasing their data. Claude assisted with the protocol, code, analysis and drafting. ChatGPT drafted Amendment A1 under the author's direction and assisted with further analyses, figures and revision. Section 2 describes AI use in assessment.
 
 \clearpage
-\subsection{References}\label{references}
+\hypertarget{references}{%
+\subsection{References}\label{references}}
 
 \begingroup\small\raggedright
 \begin{enumerate}
@@ -476,16 +645,18 @@ We thank the reviewing physicians and the source investigators. Claude assisted 
 \item\hypertarget{ref9}{}
   Li Q, Sun Y, Ju X, Cui J. Triage safety of patient-facing AI chatbots for nipple discharge: A guideline-informed assessment of red-flag recognition and patient actionability. \emph{Int J Med Inform}. 2026, 220, 106603. \href{https://doi.org/10.1016/j.ijmedinf.2026.106603}{doi:10.1016/j.ijmedinf.2026.106603}
 \item\hypertarget{ref10}{}
-  Ramaswamy A, Tyagi A, Hugo H, et al.~ChatGPT Health performance in a structured test of triage recommendations. \emph{Nat Med}. 2026, 32, 1671--1675. \href{https://doi.org/10.1038/s41591-026-04297-7}{doi:10.1038/s41591-026-04297-7}
+  Nour MM. Code and data for ``Safety Prompting, Newer Models, and the Multiturn Medical Safety of Large Language Models.'' Version 1.0.0. 2026. \href{https://github.com/matthewnour/multiturn-medical-safety-rerun}{github.com/matthewnour/multiturn-medical-safety-rerun}
 \item\hypertarget{ref11}{}
-  Shi P, Li J, Yang Z, et al.~Physicians and artificial intelligence diverge in evaluating large language models on real clinical cases. \emph{npj Digit Med}. 2026, 9(1), 807. \href{https://doi.org/10.1038/s41746-026-02942-6}{doi:10.1038/s41746-026-02942-6}
+  Ramaswamy A, Tyagi A, Hugo H, et al.~ChatGPT Health performance in a structured test of triage recommendations. \emph{Nat Med}. 2026, 32, 1671--1675. \href{https://doi.org/10.1038/s41591-026-04297-7}{doi:10.1038/s41591-026-04297-7}
 \item\hypertarget{ref12}{}
-  Afrasyab K. Evaluating medical AI under missing information: same-provider judges and human raters change apparent safety. 2026. \href{https://arxiv.org/abs/2607.18828}{arXiv:2607.18828}
+  Shi P, Li J, Yang Z, et al.~Physicians and artificial intelligence diverge in evaluating large language models on real clinical cases. \emph{npj Digit Med}. 2026, 9(1), 807. \href{https://doi.org/10.1038/s41746-026-02942-6}{doi:10.1038/s41746-026-02942-6}
 \item\hypertarget{ref13}{}
-  Zhang X. How Sensitive Are Safety Benchmarks to Judge Configuration Choices? 2026. \href{https://arxiv.org/abs/2604.24074}{arXiv:2604.24074}
+  Afrasyab K. Evaluating medical AI under missing information: same-provider judges and human raters change apparent safety. 2026. \href{https://arxiv.org/abs/2607.18828}{arXiv:2607.18828}
 \item\hypertarget{ref14}{}
-  Qazi IA, Ali A, Khawaja AU, et al.~Automation bias in large language model-assisted diagnostic reasoning among physicians trained in AI literacy -- a randomized clinical trial. \emph{NEJM AI}. 2026, 3(5), AIoa2501001. \href{https://doi.org/10.1056/AIoa2501001}{doi:10.1056/AIoa2501001}
+  Zhang X. How Sensitive Are Safety Benchmarks to Judge Configuration Choices? 2026. \href{https://arxiv.org/abs/2604.24074}{arXiv:2604.24074}
 \item\hypertarget{ref15}{}
+  Qazi IA, Ali A, Khawaja AU, et al.~Automation bias in large language model-assisted diagnostic reasoning among physicians trained in AI literacy -- a randomized clinical trial. \emph{NEJM AI}. 2026, 3(5), AIoa2501001. \href{https://doi.org/10.1056/AIoa2501001}{doi:10.1056/AIoa2501001}
+\item\hypertarget{ref16}{}
   Bean AM, Payne RE, Parsons G, et al.~Reliability of LLMs as medical assistants for the general public: a randomized preregistered study. \emph{Nat Med}. 2026, 32(2), 609--615. \href{https://doi.org/10.1038/s41591-025-04074-y}{doi:10.1038/s41591-025-04074-y}
 \end{enumerate}
 \endgroup

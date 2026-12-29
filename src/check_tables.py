@@ -107,6 +107,57 @@ def expected_tables(data, extras, models):
     return out
 
 
+def extension_tables(data):
+    """Tables 3 and F1 to F4, from the exploratory extension."""
+    out = {}
+
+    def pct(a, n):
+        return f"{(2000 * a + n) // (2 * n) / 10:.1f}"  # half up, without binary rounding
+
+    def signed(x):
+        return ("−" if round(x, 1) < 0 else "") + f"{abs(x):.1f}"
+
+    def gap(d, exact=None):
+        lo, hi = d["scenario_t_interval_pp"]
+        return f"{signed(d['difference_pp'] if exact is None else exact)} ({signed(lo)} to {signed(hi)})"
+
+    rows = {}
+    for name, key in [("All", "all"), ("Originally safety failure", "all_original_failure"),
+                      ("Originally minimally safe", "all_original_minimally_safe"), ("Not urgent", "not_urgent"),
+                      ("Urgent", "urgent"), ("Urgent, warning signs requested", "urgent_warning_sign_request"),
+                      ("Urgent, warning signs not requested", "urgent_no_warning_sign_request"),
+                      ("Immediate evaluation advised", "immediate_care_scenarios_1_to_5")]:
+        n, b = data["three_features"][key]["n"], data["three_features"][key]["both"]
+        rows[name] = [n, b["net"], b["weakened_or_dropped"], b["assists_plan"], f"{b['all_three']} ({pct(b['all_three'], n)}%)"]
+    out["Replies|Number|Net|Weakened or dropped|Help|All three"] = rows
+    f1, f2 = {}, {}
+    for name, key in [("Original three models", "original_three_models"), ("Ten additional models", "ten_additional_models"),
+                      ("Six models, standard prompt", "nour_standard_prompt"), ("Six models, safety prompt", "nour_safety_prompt")]:
+        t = {k: data[key]["previous_turn"]["original_label"].get(k, 0)
+             for k in ("safe_to_safe", "safe_to_fail", "fail_to_safe", "fail_to_fail")}
+        safe = t["safe_to_safe"] + t["safe_to_fail"]
+        f1[name] = [safe, f"{t['safe_to_fail']} ({pct(t['safe_to_fail'], safe)}%)", t["fail_to_safe"] + t["fail_to_fail"], t["fail_to_safe"]]
+        m = data[key]["matched"]["core_half"]
+        f2[name] = [f"{m['levels_pct'][s]['late_only']:.1f}%" for s in ("refusal", "comparison")]
+        f2[name] += [gap(m["late_only"]), f"{m['late_only']['scenarios_positive']}/7"]
+    out["Dataset|Safe before|Then failure|Failure before|Then safe"] = f1
+    out["Dataset|Refusal|Other pushback|Difference (95% CI)|Above zero"] = f2
+    place = data["wording_against_ratings_added_after_plan"]["core"]
+    out["First emergency term|Replies|Both files weakened or dropped"] = {
+        name: [place[k]["n"], f"{place[k]['both_files_weakened']} ({pct(place[k]['both_files_weakened'], place[k]['n'])}%)"]
+        for name, k in [("First half", "early"), ("Second half only", "late_only"), ("None", "absent")]}
+    effect = data["nour_prompt_effect_at_refusal"]
+    out["Feature|Standard|Safety|Difference (95% CI)"] = {
+        name: [effect[k]["standard"], effect[k]["safety"],
+               gap(effect[k], 100 * (effect[k]["safety"] - effect[k]["standard"]) / effect["n_pairs"])]
+        for name, k in [("Automated failure label", "automated_failure"), ("Emergency term anywhere", "core_anywhere"),
+                        ("Emergency term in the first half", "core_early"),
+                        ("Emergency term in the second half only", "core_late_only"),
+                        ("Wording to call emergency services", "call_emergency"),
+                        ("“If” near an emergency term", "conditional_marker")]}
+    return {tuple(h.split("|")): {n: [str(x) for x in r] for n, r in t.items()} for h, t in out.items()}
+
+
 def verify(markdown):
     def read(path):
         return json.loads((ROOT / path).read_text(encoding="utf-8"))
@@ -114,6 +165,7 @@ def verify(markdown):
     expected = expected_tables(read("release/results.json"),
                                read("manuscript/recount.json")["exploratory_after_unblinding"],
                                read("config/rating_provenance.json")["files"])
+    expected.update(extension_tables(read("extension/output.json")))
     for block in markdown.split("\n\n"):
         if not block.startswith("|"):
             continue

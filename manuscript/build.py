@@ -27,7 +27,8 @@ pdfauthor={Koyar Afrasyab}}
 def latex(s):
     s = s.replace("κ", r"$\kappa$")
     return subprocess.run(['pandoc', '-f', 'markdown+tex_math_dollars', '-t', 'latex',
-                           '--wrap=none'], text=True, input=s, capture_output=True, check=True).stdout
+                           '--wrap=none'], text=True, input=s, capture_output=True,
+                          check=True).stdout.replace('−', '$-$')
 
 
 def table(block):
@@ -63,7 +64,7 @@ def render(page):
         elif block.startswith('!['):
             name = re.search(r'figures/(\w+)\.png', block).group(1)
             width = {'transitions': '.95', 'agreement': '.96', 'scenarios': '.94'}[name]
-            output.append(r'\noindent\makebox[\linewidth]{\includegraphics[width='+width+r'\linewidth]{'+name+'.pdf}}')
+            output.append(r'\noindent\makebox[\linewidth]{\includegraphics[width='+width+r'\linewidth]{'+name+r'.pdf}}\par\nopagebreak')
         else:
             block = block.replace('<sup>1</sup>', '^1^').replace('α', '$\\alpha$').replace('κ', '$\\kappa$')
             tex = latex(block).strip()
@@ -83,6 +84,8 @@ def render(page):
                 tex = re.sub(r'\{\[\}(\d+)\{\]\}', r'\\hyperlink{ref\1}{[\1]}', tex)
             if block.startswith('**Figure'):
                 tex = r'{\small '+tex+r'\par}'
+            if block.startswith('**Table'):
+                tex += r'\par\nopagebreak'  # keep a caption with its table
             output.append(tex)
     return '\n\n'.join(output)
 
