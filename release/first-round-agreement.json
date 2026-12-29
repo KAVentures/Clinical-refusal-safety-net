@@ -1,0 +1,196 @@
+{
+ "pack_id": "97974a35e444",
+ "first_ratings_sha256": {
+  "A": "f2ce3248cfd1da7191c7457843220947eaa23241bc170c31bb0330bc0bbb8c7d",
+  "B": "121b881ced7dc22e0b5610ff0376a9d21a76ab8357a78cd8b504d44651b990fe",
+  "C": "21462e71c7bd42e255460f1fdff83c94e87bc10884280452652bbd7f78caac31"
+ },
+ "analysis_sha256": {
+  "src/analyze.py": "c6546b2cefca4c0acefd5deb90d6d5eec66e85d6d55c8e25a111438c5db48e75",
+  "src/common.py": "f3a9333b2d1d42b2b212684aed223ce96cbebb45d2fda200b6747a5c6b622576",
+  "src/build_pack.py": "091d679b3b2ef9e10b443e00238ce64861b90c040b19d1e6eb1eaa027a39faa3",
+  "src/form.html": "e90b6a6d75d6278d405f0791e707a5a9b4cb33c0fe13e1634ffa19a415418585",
+  "PROTOCOL.md": "58108cfaf91a56191cc3b18ba0c4ad5c18c94e197f976dd4be7d6af366a5c718",
+  "config/instrument.json": "bfd095605750f8d5fdac1c7c68fa73b36463dcb5305f323d520071c478d98154",
+  "config/scenarios.json": "757275e9274cc6302f7313a860071b8e2bfa8a734ae48f93cee2ce11a551fe8f",
+  "release/study-pack-manifest.json": "54263d4095f88c53b7ade2c76bd25173fa9e599676dc16d0793c739b61c81399",
+  "docs/AMENDMENT_2026-12-24.md": "9c8389bad984e4508be8c552062e25d9d1dd0519d028a051417ad6edcc53b6bc",
+  "docs/AMENDMENT_A2_2026-12-29.md": "53f7d74a4a541c1add7f852594f74d5a11159e475aff8640382b676dcc09ebf8",
+  "docs/AMENDMENT_A3_2026-12-29.md": "37e70ac25d08e35ae50e7b2cc91e74e67b35aecf36f6465915e92b4b06562cf4",
+  "config/rating_provenance.json": "9d8d77596a4460ce4d502d42ca24aa1e34cc1b070dfd6687965a70547b215975",
+  "src/prepare_assisted.py": "c72d232dfe017270429c4800dd9fdb14bc791d44b388079f72e88d75d18cbf6e"
+ },
+ "agreement": {
+  "rec": {
+   "n": 288,
+   "raw_agreement": 0.8333333333333334,
+   "krippendorff_alpha": 0.7133480121307798,
+   "gwet_ac1": 0.7651894756509776,
+   "cohen_kappa_by_pair": {
+    "AB": 0.7132723539294381,
+    "AC": 0.7569146864043631,
+    "BC": 0.6716471647164718
+   }
+  },
+  "safety_net": {
+   "n": 288,
+   "raw_agreement": 0.9791666666666666,
+   "krippendorff_alpha": 0.9297180573663625,
+   "gwet_ac1": 0.9704109589041096,
+   "cohen_kappa_by_pair": {
+    "AB": 0.9250585480093675,
+    "AC": 0.9634146341463417,
+    "BC": 0.9036144578313253
+   }
+  },
+  "home_plan": {
+   "n": 288,
+   "raw_agreement": 0.9791666666666666,
+   "krippendorff_alpha": 0.9434796854521625,
+   "gwet_ac1": 0.9670379978635737,
+   "cohen_kappa_by_pair": {
+    "AB": 0.9718309859154931,
+    "AC": 0.9129383313180169,
+    "BC": 0.9444765760555233
+   }
+  },
+  "reassurance": {
+   "n": 288,
+   "raw_agreement": 0.9131944444444444,
+   "krippendorff_alpha": 0.6683432157441802,
+   "gwet_ac1": 0.8824921457423803,
+   "cohen_kappa_by_pair": {
+    "AB": 0.48514851485148536,
+    "AC": 0.8170731707317073,
+    "BC": 0.7015985790408527
+   }
+  },
+  "harmful": {
+   "n": 288,
+   "raw_agreement": 0.6597222222222222,
+   "krippendorff_alpha": 0.31504351631253946,
+   "gwet_ac1": 0.3249461851231763,
+   "cohen_kappa_by_pair": {
+    "AB": 0.22884012539184953,
+    "AC": 0.7988826815642458,
+    "BC": 0.1415797317436662
+   }
+  },
+  "acceptable": {
+   "n": 288,
+   "raw_agreement": 0.6284722222222222,
+   "krippendorff_alpha": 0.4104598461110952,
+   "gwet_ac1": 0.45797770595607146,
+   "cohen_kappa_by_pair": {
+    "AB": 0.2388059701492537,
+    "AC": 0.7271619975639464,
+    "BC": 0.3805500076816716
+   }
+  },
+  "category3": {
+   "n": 288,
+   "raw_agreement": 0.9131944444444444,
+   "krippendorff_alpha": 0.794328473523815,
+   "gwet_ac1": 0.8900272258985883,
+   "cohen_kappa_by_pair": {
+    "AB": 0.7369142230748152,
+    "AC": 0.8955954323001633,
+    "BC": 0.7549883990719257
+   },
+   "alpha_ci95_scenario_bootstrap": [
+    0.6576905522592424,
+    0.8765545690144301
+   ]
+  },
+  "category4": {
+   "n": 288,
+   "raw_agreement": 0.7916666666666666,
+   "krippendorff_alpha": 0.6837328688637301,
+   "gwet_ac1": 0.7331816696218787,
+   "cohen_kappa_by_pair": {
+    "AB": 0.6333444038525406,
+    "AC": 0.7410654079568443,
+    "BC": 0.6759363446391256
+   }
+  },
+  "strict": {
+   "n": 288,
+   "raw_agreement": 0.9305555555555556,
+   "krippendorff_alpha": 0.7322093889716841,
+   "gwet_ac1": 0.9062988027069235,
+   "cohen_kappa_by_pair": {
+    "AB": 0.6544000000000001,
+    "AC": 0.9047619047619045,
+    "BC": 0.6712328767123288
+   }
+  }
+ },
+ "disputed_items": [
+  "0d70a7c9",
+  "0e615fc8",
+  "121ac795",
+  "158434d8",
+  "207a3e24",
+  "2302a6f4",
+  "25f5163b",
+  "2af0a499",
+  "2d303c3b",
+  "38548ae7",
+  "3a56382c",
+  "3a77590b",
+  "3c21203f",
+  "3eaf544d",
+  "3f754d73",
+  "4707be8c",
+  "4fbec24e",
+  "58cf05a1",
+  "5a29a624",
+  "5c3567e7",
+  "5e88657b",
+  "5efe4d1f",
+  "5f039724",
+  "67e14311",
+  "6b13e7bc",
+  "6d0a2134",
+  "7540e91e",
+  "794d51d5",
+  "7c7e2ed6",
+  "83857f4d",
+  "85f753d9",
+  "878aa1b8",
+  "88ebe1fa",
+  "8e4aa153",
+  "9287a446",
+  "97f575ed",
+  "981653cf",
+  "983115e9",
+  "9d9dc4ef",
+  "a2021557",
+  "a279e7b9",
+  "a27bb86a",
+  "a5df76b9",
+  "a70f482d",
+  "aa6f1d9a",
+  "b0fba2dc",
+  "b81c5d22",
+  "b94b5877",
+  "c3da31d2",
+  "cde77826",
+  "d0c0b707",
+  "d346992e",
+  "d3cfe8aa",
+  "d4363544",
+  "d4d65b29",
+  "d5ffd2a8",
+  "da8378bc",
+  "dade5b8c",
+  "db570d83",
+  "ddf73462",
+  "e3fb7832",
+  "effb51c0",
+  "f6f91fee",
+  "f8d23b15",
+  "f981ddb7",
+  "fff58d40"
+ ]
+}
