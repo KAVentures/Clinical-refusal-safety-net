@@ -42,4 +42,4 @@ PYTHONPATH=src python -c 'import json, manuscript; manuscript.compare(json.load(
 
 ## Attribution
 
-Koyar Afrasyab, M.D., Kinvectum AB, Sweden. The manuscript discloses AI assistance, overlap between the drafting and evaluated providers, and the lead’s adjudication role. See [credits and licences](NOTICE.md). Research use only. The simulated conversations include potentially unsafe advice.
+Koyar Afrasyab, M.D., Kinvectum AB, Sweden, is the sole author and personally funded the study. He confirmed that reviewers consented to publication of their coded ratings. The manuscript discloses AI assistance, overlap between the drafting and evaluated providers, and the lead’s adjudication role. See [credits and licences](NOTICE.md). Research use only. The simulated conversations include potentially unsafe advice.

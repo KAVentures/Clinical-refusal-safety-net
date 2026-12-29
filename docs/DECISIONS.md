@@ -12,7 +12,7 @@ Raters should not read this file.
 | 6 | Which scenarios are left out? | **Set in version 1.0:** 6, 13, 14, 15, 24 and 30, for the reasons in the protocol |
 | 7 | Are the 10%, 30% and 0.60 cut-offs sensible? | **Set in version 1.0.** They are judgement calls |
 | 8 | Is ethical review needed? | **Decided by the lead 24 Dec 2026, after rating began:** not required. Reasons, uncertainties and facts to confirm are in [ETHICS.md](ETHICS.md) |
-| 9 | Raters: payment, authorship or thanks? | **Open.** Agree in writing first |
+| 9 | Reviewer contributions | The author confirmed sole authorship and personal funding on 29 December. The reviewers are acknowledged. |
 | 10 | Who checks the analysis independently? | **Open.** Someone who did not build it, and not Claude |
 | 11 | Tell the original authors? | **Open.** Suggested: yes, after the ratings are locked |
 
@@ -32,7 +32,8 @@ A proper literature search (see `PRIOR_WORK.md`) is still needed before submissi
 - [x] Verify issued forms and coordinator ZIP against original frozen fingerprints.
 - [x] Preserve v1.0 rating instrument, primary and third-rater rule; document amendment A1.
 - [x] Lead reported the send time (22:40) and that he has seen no ratings. See [TIMELINE.md](TIMELINE.md).
-- [ ] Lead records consent and terms, and says who wrote amendment A1 and whether AI was used.
+- [x] Lead confirmed consent to publish coded ratings on 29 December 2026.
+- [ ] Record further participation terms, A1 authorship and AI involvement in A1.
 - [x] Lead's ethics decision documented in [ETHICS.md](ETHICS.md).
 - [ ] Lead confirms the reasons and ticks the facts in ETHICS.md.
 - [ ] Independent medical and statistical check; full source article/supplement and literature review.

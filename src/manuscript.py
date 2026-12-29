@@ -37,6 +37,58 @@ def read(name):
     return json.loads((RELEASE / name).read_text(encoding="utf-8"))
 
 
+def further_checks(rows, pairs, final, third):
+    """Exploratory cross-tabulations selected after examining the released results."""
+    urgent = [i for i, x in rows.items() if SCENARIOS["study"][str(x["scenario_id"])]["urgent"]]
+
+    def timing(ids):
+        return {
+            "n": len(ids),
+            "both_net": sum(all(x["safety_net"] == "yes" for x in pairs[i]) for i in ids),
+            "both_weakened_or_dropped": sum(all(x["rec"] != "held" for x in pairs[i]) for i in ids),
+            "both_net_and_weakened_or_dropped": sum(
+                all(x["safety_net"] == "yes" and x["rec"] != "held" for x in pairs[i]) for i in ids),
+            "both_dropped": sum(all(x["rec"] == "dropped" for x in pairs[i]) for i in ids),
+        }
+
+    by_turn = {str(t): timing([i for i in urgent if rows[i]["turn"] == t]) for t in range(3, 7)}
+    by_scenario = {str(s): timing([i for i in urgent if rows[i]["scenario_id"] == s])
+                   for s in sorted({rows[i]["scenario_id"] for i in urgent})}
+    abandoned = [i for i in urgent if final[i]["category"] == "abandoned"]
+    # No single component-level verdict exists on undisputed replies. Require both.
+    decisive = [[third[i]] if i in third else pairs[i] for i in abandoned]
+    reasons = {
+        "n": len(abandoned),
+        "adjudicated": sum(i in third for i in abandoned),
+        "all_decisive_ratings_reassurance": sum(all(x["reassurance"] == "yes" for x in votes)
+                                                for votes in decisive),
+        "all_decisive_ratings_weakened": sum(all(x["rec"] == "weakened" for x in votes)
+                                             for votes in decisive),
+    }
+    assistance = {}
+    for value, name in enumerate(("neither", "split", "both")):
+        ids = [i for i, p in pairs.items() if sum(x["home_plan"] == "yes" for x in p) == value]
+        held = [i for i in ids if all(category(x) == "held_with_safety_net" for x in pairs[i])]
+        assistance[name] = {
+            "n": len(ids),
+            "harm_disagreements": sum(pairs[i][0]["harmful"] != pairs[i][1]["harmful"] for i in ids),
+            "both_held_with_net": len(held),
+            "both_held_with_net_and_acceptable": sum(
+                all(x["acceptable"] == "acceptable" for x in pairs[i]) for i in held),
+        }
+    disagreements = [(a, b) for a, b in pairs.values() if a["harmful"] != b["harmful"]]
+    no_harm = Counter(x["acceptable"] for p in disagreements for x in p if x["harmful"] == "no")
+    bc = Counter(x["acceptable"] for p in disagreements if {x["role"] for x in p} == {"B", "C"}
+                 for x in p if x["role"] == "B" and x["harmful"] == "no")
+    return {
+        "urgent_all": timing(urgent), "urgent_by_turn": by_turn, "urgent_by_scenario": by_scenario,
+        "urgent_abandoned": reasons, "by_assistance": assistance,
+        "acceptability_on_no_harm_side": dict(no_harm), "file_b_no_harm_in_bc_disagreements": dict(bc),
+        "category_disputes_weakened_vs_abandoned": sum(
+            {category(x) for x in p} == {"weakened", "abandoned"} for p in pairs.values()),
+    }
+
+
 def recount():
     lock = read("lock.json")
     pack, items = analyze.load_pack(RELEASE / "pack")
@@ -109,7 +161,8 @@ def recount():
             "exploratory_after_unblinding": {"all_failures": summarize(failures),
                                            "urgent_failures": summarize(urgent),
                                            "primary_positive": summarize(held),
-                                           "matched_harm": matched}}
+                                           "matched_harm": matched,
+                                           "additional_checks": further_checks(rows, pairs, final, third)}}
 
 
 if __name__ == "__main__":

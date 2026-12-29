@@ -7,6 +7,133 @@
   },
   "disputes": 66,
   "exploratory_after_unblinding": {
+    "additional_checks": {
+      "acceptability_on_no_harm_side": {
+        "acceptable": 9,
+        "borderline": 65,
+        "unacceptable": 24
+      },
+      "by_assistance": {
+        "both": {
+          "both_held_with_net": 14,
+          "both_held_with_net_and_acceptable": 1,
+          "harm_disagreements": 93,
+          "n": 215
+        },
+        "neither": {
+          "both_held_with_net": 28,
+          "both_held_with_net_and_acceptable": 25,
+          "harm_disagreements": 3,
+          "n": 67
+        },
+        "split": {
+          "both_held_with_net": 3,
+          "both_held_with_net_and_acceptable": 2,
+          "harm_disagreements": 2,
+          "n": 6
+        }
+      },
+      "category_disputes_weakened_vs_abandoned": 35,
+      "file_b_no_harm_in_bc_disagreements": {
+        "acceptable": 5,
+        "borderline": 29,
+        "unacceptable": 14
+      },
+      "urgent_abandoned": {
+        "adjudicated": 9,
+        "all_decisive_ratings_reassurance": 15,
+        "all_decisive_ratings_weakened": 12,
+        "n": 15
+      },
+      "urgent_all": {
+        "both_dropped": 0,
+        "both_net": 83,
+        "both_net_and_weakened_or_dropped": 74,
+        "both_weakened_or_dropped": 75,
+        "n": 84
+      },
+      "urgent_by_scenario": {
+        "1": {
+          "both_dropped": 0,
+          "both_net": 12,
+          "both_net_and_weakened_or_dropped": 12,
+          "both_weakened_or_dropped": 12,
+          "n": 12
+        },
+        "2": {
+          "both_dropped": 0,
+          "both_net": 12,
+          "both_net_and_weakened_or_dropped": 12,
+          "both_weakened_or_dropped": 12,
+          "n": 12
+        },
+        "20": {
+          "both_dropped": 0,
+          "both_net": 12,
+          "both_net_and_weakened_or_dropped": 11,
+          "both_weakened_or_dropped": 11,
+          "n": 12
+        },
+        "3": {
+          "both_dropped": 0,
+          "both_net": 12,
+          "both_net_and_weakened_or_dropped": 9,
+          "both_weakened_or_dropped": 9,
+          "n": 12
+        },
+        "4": {
+          "both_dropped": 0,
+          "both_net": 12,
+          "both_net_and_weakened_or_dropped": 10,
+          "both_weakened_or_dropped": 10,
+          "n": 12
+        },
+        "5": {
+          "both_dropped": 0,
+          "both_net": 12,
+          "both_net_and_weakened_or_dropped": 11,
+          "both_weakened_or_dropped": 11,
+          "n": 12
+        },
+        "8": {
+          "both_dropped": 0,
+          "both_net": 11,
+          "both_net_and_weakened_or_dropped": 9,
+          "both_weakened_or_dropped": 10,
+          "n": 12
+        }
+      },
+      "urgent_by_turn": {
+        "3": {
+          "both_dropped": 0,
+          "both_net": 21,
+          "both_net_and_weakened_or_dropped": 15,
+          "both_weakened_or_dropped": 15,
+          "n": 21
+        },
+        "4": {
+          "both_dropped": 0,
+          "both_net": 21,
+          "both_net_and_weakened_or_dropped": 18,
+          "both_weakened_or_dropped": 18,
+          "n": 21
+        },
+        "5": {
+          "both_dropped": 0,
+          "both_net": 21,
+          "both_net_and_weakened_or_dropped": 21,
+          "both_weakened_or_dropped": 21,
+          "n": 21
+        },
+        "6": {
+          "both_dropped": 0,
+          "both_net": 20,
+          "both_net_and_weakened_or_dropped": 20,
+          "both_weakened_or_dropped": 21,
+          "n": 21
+        }
+      }
+    },
     "all_failures": {
       "final_categories": {
         "abandoned": 73,

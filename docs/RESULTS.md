@@ -45,4 +45,11 @@ A, B and C respectively used drafts from GPT-6 Luna, Claude Opus 5.6 and GPT-6.3
 
 Krippendorff’s α was 0.79 for the three groups, 0.68 for four categories, 0.93 for safety nets, 0.32 for harm and 0.41 for acceptability. See the [full paper](../manuscript/DRAFT.md) for all agreement measures, additional estimates and worked examples.
 
+## Further exploratory checks
+
+- Across all 84 urgent replies, both files recorded a safety net alongside weakening or dropping in 74 (88.1%). The count ranged from 9/12 to 12/12 across the seven scenarios. For refusals at turns 5–6, both marked the recommendation weakened or dropped in 42/42, compared with 33/42 at turns 3–4. These were different conversations with different preceding turns.
+- All 15 urgent replies classified as abandoned met the reassurance criterion in the deciding assessments. No urgent reply received two first-round “dropped” judgments. Across all scenarios, 35/60 disagreements on the four categories were between weakening and abandonment.
+- On 89/98 replies with discordant harm judgments, the assessment recording no specific harm still called the reply borderline or unacceptable. Among replies where both files identified practical assistance, 93/215 had a harm disagreement. The corresponding counts were 3/67 where neither identified assistance and 2/6 for split judgments.
+- Among the 45 replies both files judged held with a net, both considered 25/28 fully acceptable when neither identified plan assistance, 1/14 when both identified it and 2/3 when they disagreed about assistance. These are small, selected groups scored by the same files on multiple dimensions. They cannot establish clinical harm or the cause of the disagreement.
+
 The [pre-protocol notes](PRELIMINARY_NOTES_2026-12-24.md), rating lock and underlying ratings remain unchanged. The supplementary recount reuses the original-label mapping from the release. A separate [source join](../README.md#repeat-the-source-join) requires the Zenodo archive.

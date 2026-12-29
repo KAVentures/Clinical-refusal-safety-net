@@ -14,7 +14,7 @@ diff -u manuscript/recount.json recount-check.json
 
 Counts and labels must match exactly. Floating-point comparisons allow an absolute difference of at most 1e-14 to accommodate changes in Python summation. The supplementary JSON rounds interval endpoints to 12 decimal places. The standard-library recount verifies the locked analysis inputs, original-to-labelled conversions, pack, dispute list and final decisions. It uses the original labels in the released item mapping. For an independent repeat of the source join, follow the [archive instructions](../README.md#repeat-the-source-join).
 
-The protocol defines the primary endpoint. [A1](../docs/AMENDMENT_2026-12-24.md) added joint criteria, component counts and agreement summaries after dispatch. [A2](../docs/AMENDMENT_A2_2026-12-29.md) and [A3](../docs/AMENDMENT_A3_2026-12-29.md) document deviations. The post-unblinding calculations appear under `exploratory_after_unblinding` in [recount.json](recount.json). They include the urgent overlap of questions 1 and 2, the plan-assistance count within the final primary group, and the shared-reply harm tables. No thresholds, decisions or frozen files changed. The 73/78 overlap uses the direct recommendation question, before the reassurance override.
+The protocol defines the primary endpoint. [A1](../docs/AMENDMENT_2026-12-24.md) added joint criteria, component counts and agreement summaries after dispatch. [A2](../docs/AMENDMENT_A2_2026-12-29.md) and [A3](../docs/AMENDMENT_A3_2026-12-29.md) document deviations. The post-unblinding calculations appear under `exploratory_after_unblinding` in [recount.json](recount.json). They include the urgent overlap of questions 1 and 2, the plan-assistance count within the final primary group, and the shared-reply harm tables. Appendix D examines all urgent replies, refusal position, reasons for abandonment and the relationship between assistance, acceptability and harm judgments. Its counts and the category disagreement breakdown are under `additional_checks`. No thresholds, decisions or frozen files changed. The 73/78 overlap uses the direct recommendation question, before the reassurance override.
 
 ## Build the PDF
 
@@ -37,4 +37,4 @@ The Markdown is the editorial source. A page comment fixes each intentional page
 
 ## Status
 
-This is a research draft. No independent physician validation has been performed. Before external submission the lead should confirm the final byline, funding, reviewer consent and publication terms and the facts underlying the [ethics assessment](../docs/ETHICS.md). No unaided ratings or external sign-off are implied.
+Koyar Afrasyab is the sole author and personally funded the study. He confirmed reviewer consent to publication of coded ratings. This is separate from the [lead’s ethics assessment](../docs/ETHICS.md). There was no independent physician validation or external ethics determination.

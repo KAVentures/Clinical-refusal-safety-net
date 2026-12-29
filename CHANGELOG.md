@@ -1,5 +1,9 @@
 # Changes
 
+## Declarations and exploratory follow-up, 29 December 2026
+
+Recorded the author’s confirmation of sole authorship, personal funding and reviewer consent to publication of coded ratings. Added Appendix D and reproducible checks for the full urgent cohort, turn position, reassurance, practical assistance and harm disagreements. These questions arose after inspecting results. No additional ratings were made.
+
 ## Manuscript revision, 29 December 2026
 
 Added the typeset manuscript, editable arXiv source, figures, examples and a tested recount of the published classifications. Identified post-unblinding analyses explicitly. Documented personal physician review as reported by the lead and the unmeasured extent of that review. The original ratings, protocol, amendments, lock and analytical release are unchanged.

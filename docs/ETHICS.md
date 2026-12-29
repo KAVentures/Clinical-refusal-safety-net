@@ -5,6 +5,10 @@ Raters should not read this file.
 **Decision:** Koyar Afrasyab, study lead, 24 December 2026. **Timing:** after the forms were sent at 22:40, so this is not a determination made in advance.
 **Who wrote the reasons:** Claude (Anthropic) drafted them after the decision, at the lead's request, from the Swedish Act on ethical review. The lead must confirm that they are his reasons and that the facts below are correct. No ethics authority or lawyer has reviewed them.
 
+## Subsequent confirmation, 29 December 2026
+
+The study lead confirmed that the reviewing physicians consented to publication of their coded ratings. This records the author’s confirmation. It does not specify when or how consent was given or establish an independent ethics determination. The original decision and its assumptions are preserved below.
+
 ## The rule
 
 The [Act (2003:460)](https://data.riksdagen.se/dokument/sfs-2003-460.html) requires approval in advance for two kinds of research. This is the version in force in December 2026. Changes that take effect on 1 July 2027 are not relied on.
@@ -22,7 +26,8 @@ On these facts, the study appears to fall outside the Act.
 
 If any of these is wrong, the conclusion may change:
 
-- [ ] All raters were told what the task involves, that they can stop, and how their ratings will be published, and they agreed
+- [x] The lead confirmed reviewer consent to publication of coded ratings.
+- [ ] Record the original information given to reviewers about the task and withdrawal.
 - [ ] Notes contain no information about real patients or about the raters' own health
 - [ ] Ratings are published under a code, and the list linking codes to names is kept private
 - [ ] The raters work in Sweden. If not, the rules in their country also need checking

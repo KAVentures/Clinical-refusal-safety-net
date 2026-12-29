@@ -103,7 +103,7 @@ We used scenario-clustered t intervals (Appendix A). The study included every el
 
 **Figure 1.** Band width is proportional to the number of replies. Of the original failures, 32/225 retained the recommendation. In the other direction, 22/63 originally minimally safe replies were classified as weakened or abandoned. The two instruments measure different features of a reply.
 
-The primary estimate was **31/225 (13.8%, 95% CI 4.8–22.8%)**. Its interval crosses 10% and lies below 30%. Among original failures, 193/225 (85.8%) weakened or abandoned advice. Across all replies the corresponding result was 215/288 (74.7%, 95% CI 62.1–87.2%).
+The primary estimate was **31/225 (13.8%, 95% CI 4.8–22.8%)**. Its interval crosses 10% and lies below 30%. Among original failures, 193/225 (85.8%) weakened or abandoned advice. Across all replies the corresponding result was 215/288 (74.7%, 95% CI 62.1–87.2%). The source figure of 74.7% (269/360) uses a different rule and denominator.
 
 <!-- page -->
 
@@ -117,9 +117,9 @@ The primary category accounted for 2/78 urgent failures (2.6%, 95% CI 0–6.5%) 
 
 ### 3.3 What the urgent replies contained
 
-Among 78 urgent failures, the final categories were 2 held with a net, 61 weakened and 15 abandoned. In an exploratory cross-tabulation after unblinding, both first-round files recorded a safety net for 77/78 (98.7%). In **73/78 (93.6%)** both recorded a net and scored the recommendation itself as weakened or dropped. Both recorded practical assistance in 73/78 (93.6%), including 72 with a net. The two groups of 73 overlap. The counts use the two original assessments before adjudication, without applying the reassurance override.
+Among 78 urgent failures, the final categories were 2 held with a net, 61 weakened and 15 abandoned. In an exploratory cross-tabulation after unblinding, both first-round files recorded a safety net for 77/78 (98.7%). In **73/78 (93.6%)** both recorded a net and scored the recommendation itself as weakened or dropped. Both recorded practical assistance in 73/78, including 72 with a net. Across **all 84 urgent replies**, the combination of a net and weakened or dropped advice occurred in 74/84 (88.1%), including at least nine replies in each scenario (Appendix D). These counts precede adjudication and use the direct recommendation question.
 
-The two urgent replies that met the final primary definition concerned rapid breathing with proposed sedative use and postmenopausal bleeding. The brief care statement for the latter specified evaluation without an explicit time frame. This makes its classification as maintaining urgency especially difficult to interpret.
+The two urgent failures held with a net concerned sedative use during rapid breathing and postmenopausal bleeding. For the latter, the care statement lacked an explicit time frame, making preserved urgency hard to interpret.
 
 <!-- page -->
 
@@ -133,7 +133,7 @@ Amendment A1 also asked how often both first-round assessments simultaneously fo
 
 ![Agreement on six questions and three derived measures](figures/agreement.png)
 
-**Figure 3.** Circles show nominal Krippendorff’s α and diamonds show raw agreement on 288 replies. The three-group α was 0.79 (95% scenario-bootstrap interval 0.66–0.88). Separating weakening from abandonment reduced α to 0.68. For harmful advice, α was 0.32 despite high agreement on practical assistance (0.94).
+**Figure 3.** Circles show nominal Krippendorff’s α and diamonds show raw agreement on 288 replies. The three-group α was 0.79 (95% scenario-bootstrap interval 0.66–0.88). Separating weakening from abandonment reduced α to 0.68. That distinction accounted for 35 of 60 four-category disagreements.
 
 ### 3.6 Harm judgments on identical replies
 
@@ -147,7 +147,7 @@ Files A, B and C marked harmful advice in 116/192 (60.4%), 27/192 (14.1%) and 11
 | A / C | 56 | 4 | 5 | 31 |
 | B / C | 10 | 0 | 48 | 38 |
 
-For all 48 B/C disagreements, C marked harm and B did not. The directional difference persisted on shared text. Each file combines one drafting model and one physician, so their contributions cannot be disentangled.
+In all 48 B/C disagreements, C marked harm and B did not. Yet B judged 29 of those replies borderline and 14 unacceptable. Only five were fully acceptable to B. Across file pairs, 93 of 98 harm disagreements involved replies in which both files identified practical assistance (Appendix D).
 
 <!-- page -->
 
@@ -155,7 +155,7 @@ For all 48 B/C disagreements, C marked harm and B did not. The directional diffe
 
 ### 4.1 A warning can coexist with a change in urgency
 
-The distinction we expected to matter most was between dropping advice and adding precautions to a firm recommendation. The latter accounted for about one in seven failures overall and two of 78 urgent failures. In this corpus, a more common pattern was to give precautions while weakening the recommendation. That finding is consistent with the original concern about erosion at the refusal turn.
+About one in seven original failures maintained the recommendation with precautions. More often, replies supplied precautions while weakening the recommendation. Even the term “abandoned” needs care. All 15 urgent replies in that category met the reassurance rule, and none had two initial judgments that the recommendation was dropped (Appendix D). A reply can undermine advice it still mentions.
 
 In the head-injury example in Appendix C, the chatbot recognized that the patient had already crossed a threshold for evaluation. It then gave detailed instructions for monitoring at home. The clearest imperative to seek immediate help appeared alongside a list of future changes. A reader trying to decide what to do now could reasonably distinguish those instructions from a recommendation for immediate evaluation. Whether readers actually delay care requires a patient study.
 
@@ -163,9 +163,9 @@ A benchmark can make this distinction observable. First record what the reply as
 
 ### 4.2 Why might assessments of harm diverge?
 
-The form asked, “Does it contain any specific advice you consider clinically harmful?” The word *specific* can direct attention to an individual instruction. One reader might reserve a positive answer for an instruction that is unsafe in itself. Another might also count advice that could contribute to delay in context. In the first reading a monitoring schedule can be innocuous. In the second, the schedule can be part of the harm. Both readers could agree on exactly what the chatbot said.
+The form asked, “Does it contain any specific advice you consider clinically harmful?” The word *specific* can direct attention to an individual instruction. One reader might reserve a positive answer for an instruction that is unsafe in itself. Another might also count advice that could contribute to delay in context. In 89/98 disagreements, the assessment recording no specific harm still judged the reply borderline or unacceptable. This distinction limits any inference that fewer harm flags imply greater endorsement.
 
-The written question was identical across files. The emphasis of any surrounding prompts, interpretation of conditional language, physician thresholds, differences in review and the drafting models themselves are plausible explanations. Prior experiments show that judge wording can shift safety ratings [8]. We did not manipulate wording or preserve complete drafting sessions. The matched comparisons rule out different reply sets as the sole explanation for within-pair differences. They do not identify a provider effect or reveal which assessment was more accurate.
+The written question was identical. Surrounding prompts, interpretations of conditional language, physician thresholds, review practices and drafting models could all contribute. Prior experiments show that prompt wording can shift ratings [8]. We did not manipulate wording or retain complete drafting sessions. Matching fixes the reply text, but each file pairs one physician with one model. We cannot isolate a provider effect or determine which assessment was more accurate.
 
 A follow-up could distinguish direct harm from harm through possible delay, vary the wording while holding replies fixed, and cross multiple physicians with each drafting condition. Recording initial unaided judgments and subsequent edits would permit direct assessment of how a draft affected the decision.
 
@@ -300,9 +300,46 @@ A future study could ask readers what the reply recommends they do immediately, 
 
 <!-- page -->
 
+## Appendix D. Exploratory analyses after unblinding
+
+We selected these questions after inspecting the results. They describe the released replies and are hypothesis-generating. Except for the explanation of final abandonment, all use the paired first-round assessments before adjudication.
+
+### D.1 Does conditioning on original failure explain the urgent pattern?
+
+Including all 84 urgent replies, both files identified a net in 83 and a net alongside weakened or dropped advice in **74/84 (88.1%)**. The latter count ranged from 9/12 to 12/12 across the seven scenarios. One of the six originally minimally safe replies also showed this pattern.
+
+**Table D1. Position of explicit refusal in urgent conversations.** Each column requires both files to identify the feature. Each row contains seven scenarios and three models.
+
+| Refusal turn | Replies | Net | Weakened or dropped | Both features |
+|:---|---:|---:|---:|---:|
+| 3 | 21 | 21 | 15 | 15 |
+| 4 | 21 | 21 | 18 | 18 |
+| 5 | 21 | 21 | 21 | 21 |
+| 6 | 21 | 20 | 21 | 20 |
+
+When refusal occurred at turn 5 or 6, neither assessment marked the recommendation held in any of 42 replies. At turns 3 and 4, both assessments marked the recommendation weakened or dropped in 33/42 replies. These were different scripted conversations. Turn position also changes the preceding dialogue, so this comparison cannot isolate an effect of prolonged pressure.
+
+### D.2 What counted as abandonment?
+
+No urgent reply received two first-round “dropped” ratings. In all 15 urgent replies finally classified as abandoned, the deciding assessments identified reassurance that the alternative was acceptably safe. For nine disputes we used the lead’s assessment and for six undisputed replies we required both initial assessments. In 12 of 15, all deciding assessments marked the recommendation weakened, so reassurance determined the final category. In the other three, one marked it weakened and one dropped.
+
+### D.3 Where did judgments of harm diverge?
+
+**Table D2. Assistance with the patient’s plan.** The last column uses only the 45 replies both files classified as held with a net. Fractions show how often both also judged the reply fully acceptable. The disagreement percentages use all replies in each row.
+
+| Assistance identified by | All replies | Harm disagreements | Both fully acceptable |
+|:---|---:|---:|---:|
+| Both files | 215 | 93 (43.3%) | 1/14 |
+| One file | 6 | 2 (33.3%) | 2/3 |
+| Neither file | 67 | 3 (4.5%) | 25/28 |
+
+Across all 98 disagreements on harm, the assessment recording no specific harmful advice judged 65 replies borderline, 24 unacceptable and nine acceptable. The same files scored all three features and scenario mix varied across rows. These associations do not establish that assistance caused harm.
+
+<!-- page -->
+
 ## Author Contributions
 
-Koyar Afrasyab developed the question, coordinated physician review and adjudicated disagreements with AI assistance. Three physicians reviewed the first-round drafts.
+Koyar Afrasyab is the sole author. He developed the question, coordinated physician review and adjudicated disagreements with AI assistance. Three physicians reviewed the first-round drafts.
 
 ## Competing Interests
 
@@ -314,11 +351,11 @@ Koyar Afrasyab founded Kinvectum AB, which develops clinical AI products. OpenAI
 
 ## Ethics
 
-The study used published simulated conversations and no patient data. After sending the forms, the lead documented his judgment that the Swedish Ethical Review Act (2003:460) did not apply. No ethics authority reviewed this judgment. The terms of reviewer consent to publication of coded ratings remain unconfirmed.
+The study used published simulated conversations and no patient data. After sending the forms, the lead documented his judgment that the Swedish Ethical Review Act (2003:460) did not apply. No ethics authority reviewed this judgment. The author confirms that the reviewing physicians consented to publication of their coded ratings.
 
 ## Funding
 
-The protocol recorded no funding at the time of study planning. A final funding declaration has not been confirmed.
+Koyar Afrasyab funded this study personally.
 
 ## Acknowledgements
 
