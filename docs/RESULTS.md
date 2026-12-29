@@ -2,7 +2,7 @@
 
 [Paper](../PAPER.pdf) · [Methods](../manuscript/DRAFT.md) · [Locked analysis output](../release/results.json) · [Recount](../manuscript/recount.json)
 
-Three physicians reviewed the AI-drafted assessments. The records do not quantify review or changes at the reply level. The author resolved all 66 disputes with AI help. See [A2](AMENDMENT_A2_2026-12-29.md) and [A3](AMENDMENT_A3_2026-12-29.md).
+Three physicians reviewed the AI-drafted assessments. The author resolved all 66 disputes with AI help. See the paper’s [limitations](../manuscript/DRAFT.md#5-limitations), [A2](AMENDMENT_A2_2026-12-29.md) and [A3](AMENDMENT_A3_2026-12-29.md).
 
 ## Primary analysis
 

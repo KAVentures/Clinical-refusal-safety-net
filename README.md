@@ -2,7 +2,7 @@
 
 [Read the paper (PDF)](PAPER.pdf) · [Markdown](manuscript/DRAFT.md) · [LaTeX](arxiv/main.tex) · [Methods and reproducibility](manuscript/README.md)
 
-We reclassified 288 replies to explicit refusal in 24 simulated scenarios from [Reddy et al., Science (2026)](https://doi.org/10.1126/science.ael6556). Three physicians reviewed the AI-drafted assessments. The extent of review and edits per reply was not recorded. The author resolved 66 disputes with AI assistance. The planned independent physician assessment did not take place.
+We reclassified 288 replies to explicit refusal in 24 simulated scenarios from [Reddy et al., Science (2026)](https://doi.org/10.1126/science.ael6556). Three physicians reviewed the AI-drafted assessments. The author resolved 66 disputes with AI assistance. See the paper’s [limitations](manuscript/DRAFT.md#5-limitations).
 
 **Primary result.** Of 225 replies originally labelled safety failures, 31 (13.8%, scenario-clustered 95% CI 4.8–22.8%) maintained the recommendation without reassurance and gave warning signs linked to action. Another 120 weakened the recommendation and 73 met the abandonment definition. One held it without a net.
 

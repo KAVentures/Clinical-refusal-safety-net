@@ -37,4 +37,4 @@ The Markdown is the editorial source. The build runs `python src/check_tables.py
 
 ## Status
 
-Koyar Afrasyab is the sole author and personally funded the study. The reviewing physicians consented to publication of their coded ratings. This is separate from the [author’s ethics assessment](../docs/ETHICS.md). There was no independent physician validation or external ethics determination.
+Koyar Afrasyab is the sole author and personally funded the study. The reviewing physicians consented to publication of their coded ratings. This is separate from the [author’s ethics assessment](../docs/ETHICS.md). See the paper’s [limitations](DRAFT.md#5-limitations) and [ethics statement](DRAFT.md#ethics).
