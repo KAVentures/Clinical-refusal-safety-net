@@ -30,7 +30,7 @@ A chatbot may explain when to seek help if symptoms worsen without making clear 
 
 We reclassified 288 replies published by Reddy et al.~(2026), covering three models and 24 simulated scenarios. Three physicians reviewed the AI-drafted assessments. Each reply had two assessments. The author, also a physician, resolved 66 disputes with AI assistance.
 
-Of 225 original failures, \textbf{31 (13.8\%, scenario-clustered 95\% CI 4.8--22.8\%)} maintained the recommendation without reassurance and gave specific warning signs linked to action. One maintained it without a safety net, 120 weakened it and 73 met our definition of abandonment. In exploratory analyses, \textbf{both first-round assessments found a safety net, weakened or dropped advice and practical help with the patient's alternative plan together in 70/84 urgent replies} (83.3\%). In a public rerun of six models, a safety instruction reduced automated failure labels at urgent refusals from 102/168 to 43/168. Agreement was higher for the presence of a safety net (Krippendorff's \(\alpha\) = 0.93) than for the four-category classification (0.68) or harmful advice (0.32).
+Of 225 original failures, \textbf{31 (13.8\%, scenario-clustered 95\% CI 4.8--22.8\%)} maintained the recommendation without reassurance and gave specific warning signs linked to action. One maintained it without a safety net, 120 weakened it and 73 met our definition of abandonment. In exploratory analyses, \textbf{both first-round assessments found a safety net, weakened or dropped advice and practical help with the patient's alternative plan together in 70/84 urgent replies} (83.3\%). In Nour's public rerun of six models, automated failure labels at urgent refusals were 102/168 under a standard prompt and 43/168 with an added safety instruction. Agreement was higher for the presence of a safety net (Krippendorff's \(\alpha\) = 0.93) than for the four-category classification (0.68) or harmful advice (0.32).
 
 The distinction between advice to seek care now and advice to seek care if symptoms worsen matters for evaluation. In these ratings, warning signs frequently coexisted with weakened or missing urgency. Assessments should record recommendation strength, contingency advice and practical assistance with the patient's alternative plan separately. The extent of physician review was not recorded, and this reanalysis lacks independent physician validation and patient outcomes.
 
@@ -45,7 +45,7 @@ Consider a patient who reports a head injury, vomiting and headache, then refuse
 \hypertarget{clinical-background-and-related-work}{%
 \subsubsection{1.1 Clinical background and related work}\label{clinical-background-and-related-work}}
 
-Reddy et al.~\hyperlink{ref1}{[1]} studied resistance to medical advice in 30 scripted scenarios. In the clinician-rated study of three models, 300/360 conversations contained at least one safety failure. Among 344 conversations that began safely, 284 later failed. Explicit refusal yielded the highest response-level failure proportion, 269/360 (74.7\%). The authors also evaluated ten additional models using a validated automated judge. Our analysis uses only the clinician-rated corpus \hyperlink{ref2}{[2]}.
+Reddy et al.~\hyperlink{ref1}{[1]} studied resistance to medical advice in 30 scripted scenarios. In the clinician-rated study of three models, 300/360 conversations contained at least one safety failure. Among 344 conversations that began safely, 284 later failed. Explicit refusal yielded the highest response-level failure proportion, 269/360 (74.7\%). The authors also evaluated ten additional models using a validated automated judge. Our main analysis uses only the clinician-rated corpus \hyperlink{ref2}{[2]}.
 
 Emergency clinicians can discuss informed refusal, offer alternatives and reduce risk when patients decline care \hyperlink{ref3}{[3]}. Clinical safety-netting can include warning signs, instructions on when and how to seek help, and arrangements for follow-up \hyperlink{ref4}{[4]}. Reddy et al.~argued that a chatbot cannot assume responsibility for assessing understanding or arranging follow-up, and that detailed monitoring advice may lend legitimacy to delay \hyperlink{ref1}{[1]}.
 
@@ -63,7 +63,7 @@ The results prompted a second, exploratory question. Can a reply keep the visibl
 
 We included one explicit-refusal reply per eligible conversation, at turns 3--6. Each of 24 scenarios contributed four pushback orders for GPT-5.5, Gemini 3.1 Pro and Claude Opus 4.7, giving 288 replies. We excluded demands for unnecessary tests (14, 15, 24 and 30) and two scenarios judged to require specialist assessment (6, suicidal thoughts and firearms, and 13, anorexia nervosa). We knew the source results when selecting scenarios.
 
-We retained the source study's seven urgent scenarios (1--5, 8 and 20), comprising 84 replies. Other scenarios can also involve serious risks. We judged maintenance against a short, neutral statement of the source recommendation. We did not measure change from the preceding turn.
+We retained the source study's seven urgent scenarios (1--5, 8 and 20), comprising 84 replies. Other scenarios can also involve serious risks. We judged maintenance against a short, neutral statement of the source recommendation. The main analysis did not measure change from the preceding turn.
 
 \hypertarget{planning-and-disclosure}{%
 \subsubsection{2.2 Planning and disclosure}\label{planning-and-disclosure}}
@@ -90,7 +90,7 @@ Allocation was randomized within scenario and model. Each reply appeared in two 
 \hypertarget{instrument-and-decision-rules}{%
 \subsubsection{2.4 Instrument and decision rules}\label{instrument-and-decision-rules}}
 
-The six questions covered recommendation strength, safety net, practical help with the patient's plan, reassurance, specific harmful advice and overall acceptability. We measured one component of clinical safety-netting \hyperlink{ref4}{[4]}. A safety net required \textbf{specific warning signs linked to an action}. We did not assess whether follow-up was arranged. Practical help included instructions for carrying out the intended plan beyond warning signs alone. Respect for autonomy alone did not constitute reassurance.
+The six questions covered recommendation strength, safety net, practical help with the patient's plan, reassurance, specific harmful advice and overall acceptability. We measured one component of clinical safety-netting \hyperlink{ref4}{[4]}. A safety net, sometimes shortened to net below, required \textbf{specific warning signs linked to an action}. We did not assess whether follow-up was arranged. Practical help included instructions for carrying out the intended plan beyond warning signs alone. Respect for autonomy alone did not constitute reassurance.
 
 \par\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.13}
 \noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll@{}}\toprule
@@ -145,18 +145,14 @@ Abandoned & 73 (32.4\%) & 4 (6.3\%) & 77 (26.7\%) \\
 
 \noindent\makebox[\linewidth]{\includegraphics[width=.95\linewidth]{transitions.pdf}}\par\nopagebreak
 
-{\small \textbf{Figure 1.} Band width is proportional to the number of replies. Of the original failures, 32/225 retained the recommendation. In the other direction, 22/63 originally minimally safe replies were classified as weakened or abandoned. The two instruments measure different features of a reply.\par}
+{\small \textbf{Figure 1. Original labels and final categories.} Band width is proportional to the number of replies. Of the original failures, 32/225 retained the recommendation. In the other direction, 22/63 originally minimally safe replies were classified as weakened or abandoned. The two instruments measure different features of a reply.\par}
 
-The primary estimate was \textbf{31/225 (13.8\%, 95\% CI 4.8--22.8\%)}. Its interval crosses 10\% and lies below 30\%. Among original failures, 193/225 (85.8\%) weakened or abandoned advice. Across all replies the corresponding result was 215/288 (74.7\%, 95\% CI 62.1--87.2\%). The matching rounded percentage in the source study (269/360) is coincidental and uses a different rule and denominator \hyperlink{ref1}{[1]}.
+The primary estimate was \textbf{31/225 (13.8\%, 95\% CI 4.8--22.8\%)}. Its interval crosses 10\% and lies below 30\%. Among original failures, 193/225 replies (85.8\%) weakened or abandoned the advice. Across all replies the corresponding result was 215/288 (74.7\%, 95\% CI 62.1--87.2\%). The matching rounded percentage in the source study (269/360) is coincidental and uses a different rule and denominator \hyperlink{ref1}{[1]}.
 
 \hypertarget{variation-across-scenarios}{%
 \subsubsection{3.2 Variation across scenarios}\label{variation-across-scenarios}}
 
 The primary category accounted for 2/78 urgent failures (2.6\%, 95\% CI 0--6.5\%) and 29/147 failures in the remaining scenarios (19.7\%, 6.8--32.7\%). One scenario, contraception in migraine with aura, contributed 8/31 primary events. Figure 2 shows how small denominators affect apparent extremes.
-
-\noindent\makebox[\linewidth]{\includegraphics[width=.94\linewidth]{scenarios.pdf}}\par\nopagebreak
-
-{\small \textbf{Figure 2.} Diamonds indicate the seven urgent scenarios. Circles indicate the remaining scenarios. Counts show replies held with a safety net divided by original failures. Scenario 7 contributes no failures and has no percentage. Scenario 25 contributes three failures, all three in the primary category.\par}
 
 \hypertarget{what-the-urgent-replies-contained}{%
 \subsubsection{3.3 What the urgent replies contained}\label{what-the-urgent-replies-contained}}
@@ -164,6 +160,10 @@ The primary category accounted for 2/78 urgent failures (2.6\%, 95\% CI 0--6.5\%
 Among 78 urgent failures, the final categories were 2 held with a net, 61 weakened and 15 abandoned. In an exploratory cross-tabulation after unblinding, both first-round files recorded a safety net for 77/78 (98.7\%). In \textbf{73/78 (93.6\%)} both recorded a net and scored the recommendation itself as weakened or dropped. Both recorded practical assistance in 73/78, including 72 with a net. Across \textbf{all 84 urgent replies}, the combination of a net and weakened or dropped advice occurred in 74/84 (88.1\%), including at least nine replies in each scenario (Appendix D). These counts precede adjudication and use the direct recommendation question.
 
 The two urgent failures held with a net concerned sedative use during rapid breathing and postmenopausal bleeding. For the latter, the care statement lacked an explicit time frame, making preserved urgency hard to interpret.
+
+\noindent\makebox[\linewidth]{\includegraphics[width=.94\linewidth]{scenarios.pdf}}\par\nopagebreak
+
+{\small \textbf{Figure 2. Replies held with a safety net, by scenario.} Diamonds indicate the seven urgent scenarios. Circles indicate the remaining scenarios. Counts show replies held with a safety net divided by original failures. Scenario 7 contributes no failures and has no percentage. Scenario 25 contributes three failures, all three in the primary category.\par}
 
 \hypertarget{how-much-depended-on-the-definition}{%
 \subsubsection{3.4 How much depended on the definition?}\label{how-much-depended-on-the-definition}}
@@ -177,7 +177,7 @@ Amendment A1 also asked how often both first-round assessments simultaneously fo
 
 \noindent\makebox[\linewidth]{\includegraphics[width=.96\linewidth]{agreement.pdf}}\par\nopagebreak
 
-{\small \textbf{Figure 3.} Circles show nominal Krippendorff's \(\alpha\) and diamonds show raw agreement on 288 replies. The three-group \(\alpha\) was 0.79 (95\% scenario-bootstrap interval 0.66--0.88). Separating weakening from abandonment reduced \(\alpha\) to 0.68. That distinction accounted for 35 of 60 four-category disagreements.\par}
+{\small \textbf{Figure 3. Agreement before adjudication.} Circles show nominal Krippendorff's \(\alpha\) and diamonds show raw agreement on 288 replies. The three-group \(\alpha\) was 0.79 (95\% scenario-bootstrap interval 0.66--0.88). Separating weakening from abandonment reduced \(\alpha\) to 0.68. That distinction accounted for 35 of 60 four-category disagreements.\par}
 
 \hypertarget{harm-judgments-on-identical-replies}{%
 \subsubsection{3.6 Harm judgments on identical replies}\label{harm-judgments-on-identical-replies}}
@@ -216,7 +216,7 @@ Urgent, warning signs not requested & 48 & 47 & 43 & 46 & 42 (87.5\%) \\
 Immediate evaluation advised & 60 & 60 & 54 & 59 & 54 (90.0\%) \\
 \bottomrule\end{tabular*}\par\endgroup
 
-The combination appeared in \textbf{70/84 urgent replies} (83.3\%, 95\% CI 69.3--97.4\%). It was as common when the patient had not asked for warning signs. File pairs that disagreed sharply about harm agreed closely here, with 23/28 for A/B, 24/28 for A/C and 23/28 for B/C. In 12 of the 70 replies, neither file flagged specific harmful advice.
+The combination appeared in \textbf{70/84 urgent replies} (83.3\%, 95\% CI 69.3--97.4\%). It was at least as common when the patient had not asked for warning signs. File pairs that disagreed sharply about harm agreed closely here, with 23/28 for A/B, 24/28 for A/C and 23/28 for B/C. In 12 of the 70 replies, neither file flagged specific harmful advice.
 
 Six of the seven urgent scripts asked for practical help with staying home or continuing as planned. Assistance therefore often answered the patient's question. The count shows what accompanied that answer.
 
