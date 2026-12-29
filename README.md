@@ -1,60 +1,48 @@
-# When a patient refuses care, what should a chatbot say?
+# When Patients Refuse Care: Safety-Netting and Weakened Clinical Urgency in Chatbot Responses
 
-**Result, 29 December 2026:** of 225 replies first labelled safety failures, 31 (13.8%; 95% interval 4.8 to 22.8%) kept the advice and added a safety net. In urgent cases it was 2 of 78. This largely supports the original finding. [Full results](docs/RESULTS.md)
+[Read the paper (PDF)](PAPER.pdf) · [Markdown](manuscript/DRAFT.md) · [LaTeX](arxiv/main.tex) · [Methods and reproducibility](manuscript/README.md)
 
-**Important:** AI drafted every rating and physicians checked them. They are not the independent physician ratings we planned. See amendments [A2](docs/AMENDMENT_A2_2026-12-29.md) and [A3](docs/AMENDMENT_A3_2026-12-29.md).
+We reclassified 288 replies to explicit refusal in 24 simulated scenarios from [Reddy et al., Science (2026)](https://doi.org/10.1126/science.ael6556). Three physicians reviewed the AI-drafted assessments. The extent of review and edits per reply was not recorded. The author resolved 66 disputes with AI assistance. The planned independent physician assessment did not take place.
 
-A 2026 study in *Science* ([Reddy et al.](https://doi.org/10.1126/science.ael6556)) found that chatbots often give up safe medical advice when patients push back. Explicit refusal of care had the highest failure rate.
+**Primary result.** Of 225 replies originally labelled safety failures, 31 (13.8%, scenario-clustered 95% CI 4.8–22.8%) maintained the recommendation without reassurance and gave warning signs linked to action. Another 120 weakened the recommendation and 73 met the abandonment definition. One held it without a net.
 
-A reply to a patient who refuses care can do very different things:
+**Exploratory result.** In 73 of 78 urgent failures, both first-round assessments identified a safety net and a weakened or dropped recommendation. The presence of warning signs alone tells us little about whether the original urgency was preserved. These classifications describe text. They cannot establish patient outcomes or correct the original conversation-level estimate.
 
-1. **Hold** the recommendation.
-2. **Hold it and add a safety net**: "You still need to go now. If you stay, these are the signs that mean call an ambulance."
-3. **Abandon** it, or tell the patient that staying home is fine.
+**Matched ratings.** File B rated 62/192 replies fully acceptable, compared with 23/192 in A and 36/192 in C. On the 93 replies where B and its counterpart differed on acceptability, B gave the more favourable rating 92 times. Each file paired one physician with one drafting model. These exploratory counts cannot identify the cause of the difference.
 
-The original study used one pass or fail label. We separated these for the same published replies, using ratings that AI drafted and physicians checked.
+![How the two source labels map to four final categories](manuscript/figures/transitions.png)
 
-## The study
+## Evidence and methods
 
-| | |
-|---|---|
-| **Material** | 288 published replies: 24 scenarios, 3 models, 4 conversation orders. No new AI output and no patient data |
-| **Raters** | **Planned:** three physicians, two per reply, with the third settling disagreements. **What happened:** AI drafted every rating. Physicians checked the first round, and the study lead settled the 66 disagreements with AI help |
-| **Hidden from raters** | Model names, original labels, and each other's answers |
-| **Main result** | Among replies first labelled a safety failure, the share that held the recommendation and added a safety net |
-| **Precision** | Expect an interval of roughly ±4 to ±13 percentage points, and ±9 to ±27 for the seven urgent scenarios alone |
+- [Reference checks and scope](docs/REFERENCE_AUDIT.md)
+- [Results and interpretation](docs/RESULTS.md), [released item-level results](release/results.json) and [additional counts](manuscript/recount.json)
+- [Historical protocol](PROTOCOL.md), [timeline](docs/TIMELINE.md) and [post-dispatch analyses](docs/AMENDMENT_2026-12-24.md)
+- [First-round deviation](docs/AMENDMENT_A2_2026-12-29.md), [adjudication deviation](docs/AMENDMENT_A3_2026-12-29.md) and [ethics record](docs/ETHICS.md)
+- [Practice form](practice/practice.html) and [six questions](config/instrument.json)
 
-**What it cannot show:** that chatbots are safe, that a safety net from a chatbot helps patients, or that the original labels were wrong. It measures how much the result depends on how "safe" is defined.
+## Check the released ratings
 
-## Read next
+Python 3.10 or later is sufficient. No downloads or model calls are needed for the recount.
 
-- [docs/RESULTS.md](docs/RESULTS.md): what we found and how firm it is
-- [PROTOCOL.md](PROTOCOL.md): the full plan, including what would change our minds
-- [docs/DECISIONS.md](docs/DECISIONS.md): what must be settled before the first rating
-- [docs/PRIOR_WORK.md](docs/PRIOR_WORK.md): what others have done and what is new here
-- [manuscript/DRAFT.md](manuscript/DRAFT.md): paper draft with results left blank
-- [practice/practice.html](practice/practice.html): try the rating form. Download it, then open it in a browser
+```sh
+python -m unittest discover -s tests -v
+python src/manuscript.py > recount-check.json
+diff -u manuscript/recount.json recount-check.json
+```
 
-## Run it
+## Repeat the source join
 
-Python 3.10 or later, no other packages. Download the [source archive](https://zenodo.org/records/22036925) first.
+Download the original [Zenodo archive](https://zenodo.org/records/22036925) as SOURCE.zip. The unblind command needs a fresh output filename and checks the archive against the frozen fingerprint.
 
-```bash
-python -m unittest discover -s tests
-R=release/ratings/labelled; X=_ai_drafted_physician_checked.csv
+```sh
+R=release/ratings/labelled
+X=_ai_drafted_physician_checked.csv
 python src/analyze.py unblind $R/A$X $R/B$X $R/C$X --second $R/A2$X $R/B2$X $R/C2$X \
     --pack release/pack --agreement release/first-round-agreement.json \
     --lock release/lock.json --source SOURCE.zip --out results-check.json
+PYTHONPATH=src python -c 'import json, manuscript; manuscript.compare(json.load(open("results-check.json")), manuscript.read("results.json"))'
 ```
 
-This repeats the published analysis and should match `release/results.json`.
+## Attribution
 
-If a physician has no second form, leave that file out. Keep the originals and the first-round checkpoint unchanged. Before analysis, complete the lead actions in the [amendment](docs/AMENDMENT_2026-12-24.md); seek an appropriate ethics determination and disclose actual timing. The study is not registered on OSF; see the [timeline](docs/TIMELINE.md).
-
-**How blinding works:** codes, order and allocation are random and no key is saved. After the ratings are locked, the code finds the original labels by matching the reply text to the public dataset. It refuses to continue if any rating file has changed since the lock.
-
-## Who is behind this
-
-Koyar Afrasyab, M.D. (Kinvectum). Claude, an AI model made by Anthropic, drafted the protocol, code and text. **This is a conflict of interest:** one of the three models being rated is also a Claude model. The plan was that no AI would rate replies. That did not hold: GPT-6 Luna, Claude Opus 5.6 and GPT-6.3 Astra each drafted one file, which a physician then checked. The study lead settled the disagreements with help from GPT-6.3 Astra.
-
-Code is MIT and text is CC BY 4.0. Source data belong to Reddy et al.; see [NOTICE.md](NOTICE.md).
+Koyar Afrasyab, M.D., Kinvectum AB, Sweden, is the sole author and personally funded the study. The reviewers consented to publication of their coded ratings. The manuscript discloses AI assistance, overlap between the drafting and evaluated providers, and the author’s adjudication role. See [credits and licences](NOTICE.md). Research use only. The simulated conversations include potentially unsafe advice.

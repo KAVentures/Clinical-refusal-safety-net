@@ -1,5 +1,21 @@
 # Changes
 
+## Clinical and methodological references, 29 December 2026
+
+Added seven journal articles on clinical safety-netting, patient pressure, triage, evaluator variation, physician use of AI suggestions and lay decision-making. Renumbered the 15 references and updated the evidence audit. All study data, decision rules and numerical findings remain unchanged.
+
+## Manuscript corrections and reference check, 29 December 2026
+
+Corrected the A1 interval, B2 agreement coefficient, planning interval and C.3 refusal turn. Reworded urgency as a comparison with the care statement. Added Appendix E, checks for all numerical tables, the reference audit and confirmed participation and amendment details. The primary analysis and all frozen material are unchanged.
+
+## Declarations and exploratory follow-up, 29 December 2026
+
+Recorded the author’s confirmation of sole authorship, personal funding and reviewer consent to publication of coded ratings. Added Appendix D and reproducible checks for the full urgent cohort, turn position, reassurance, practical assistance and harm disagreements. These questions arose after inspecting results. No additional ratings were made.
+
+## Manuscript revision, 29 December 2026
+
+Added the typeset manuscript, editable arXiv source, figures, examples and a tested recount of the published classifications. Identified post-unblinding analyses explicitly. Documented physician review and the unmeasured extent of that review. The original ratings, protocol, amendments, lock and analytical release are unchanged.
+
 ## Results, 29 December 2026
 
 Lock published, original labels joined and analysis run once. Published results, all ratings (original files and labelled copies), the study pack and the early notes. Paper draft filled in.
