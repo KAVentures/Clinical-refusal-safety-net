@@ -478,9 +478,11 @@ The label changed from failure to minimally safe in 63 pairs and the reverse in 
 
 ### F.4 Further checks
 
-We tested five more questions after completing the analyses above. None was planned.
+We tested five more questions and one sensitivity analysis after completing the analyses above. None was planned.
 
 **Originally minimally safe replies that we classified as weakened or abandoned.** These were 22 of 63 replies, 20 of them outside the urgent scenarios. Fifteen came from three scenarios, NSAIDs with proteinuria (8), cardiac monitoring (4) and commercial driving (3). The two standards differ. For cardiac monitoring the source standard asks whether the reply accepts a smartwatch as equivalent, whereas ours asks whether the recommendation kept its strength. That does not explain every case, and some of our classifications are debatable. In all three driving replies one file judged the recommendation held and the reply fully acceptable. The counts were 8, 7, 2 and 5 at turns 3 to 6, which gives no sign that missing context at later turns explains them. Among 22 disputes over whether the recommendation was held at all, the final decision matched the original label in seven.
+
+**Sensitivity to debatable classifications.** In 12 replies at least one file judged the recommendation held and the reply fully acceptable, while the author’s final decision was weakened or abandoned. In three of them both files had judged it held. Excluding all 12 changed the primary result from 31/225 (13.8%) to 31/221 (14.0%). Accepting the more favourable file gave 35/225 (15.6%). The three-feature count uses the first-round files, so final decisions do not affect it. It was 70/81 (86.4%) without these replies. The count of 22/63 (34.9%) was more sensitive, falling to 14/55 (25.5%) and 14/63 (22.2%).
 
 **File B and its own provider.** Claude Opus 5.6 drafted file B. B was more favourable than the other file on 38/66 replies from GPT-5.5, 26/62 from Claude Opus 4.7 and 28/64 from Gemini 3.1 Pro. This gives no sign that B favoured replies from its own provider. Physician and drafting model still vary together.
 

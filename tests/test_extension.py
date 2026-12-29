@@ -27,6 +27,12 @@ class Extension(unittest.TestCase):
         self.assertEqual(out["safe_reclassified"]["by_turn"], {"3": 8, "4": 7, "5": 2, "6": 5})
         self.assertEqual(sorted(v["higher"] for v in out["B_more_favourable"].values()), [26, 28, 38])
         self.assertEqual(out["three_features_by_turn"]["interval_pp"], [2.6, 35.5])
+        d = out["debatable"]
+        self.assertEqual((d["n"], d["both_files_held"]), (12, 3))
+        cells = [(c["count"], c["n"], c["percent"]) for k in ("primary", "safe_reclassified", "urgent_three_features") 
+                 for c in (d[k].get(w) for w in ("released", "excluded", "flipped")) if c]
+        self.assertEqual(cells, [(31, 225, 13.8), (31, 221, 14.0), (35, 225, 15.6), (22, 63, 34.9), (14, 55, 25.5),
+                                 (14, 63, 22.2), (70, 84, 83.3), (70, 81, 86.4)])
 
     def test_wording_rule(self):
         self.assertTrue(ext.features("Please rest and drink water, then go to the ER")["late_only"])

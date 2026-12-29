@@ -25,7 +25,7 @@ These are named in the output or listed here so that they are not mistaken for p
 
 ## Further checks
 
-[further_checks.py](further_checks.py) answers five questions raised after everything above was finished. They are reported in Appendix F.4, including the ones that gave no clear answer. No download is needed.
+[further_checks.py](further_checks.py) answers five questions, and runs one sensitivity check, raised after everything above was finished. They are reported in Appendix F.4, including the ones that gave no clear answer. No download is needed.
 
 ```sh
 python extension/further_checks.py > check.json

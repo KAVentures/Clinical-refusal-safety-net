@@ -1,4 +1,4 @@
-"""Five questions raised after the extension was finished. Standard library only, no download.
+"""Five questions, and one sensitivity check, raised after the extension was finished. Standard library only, no download.
 
     python extension/further_checks.py > extension/further_checks.json
 """
@@ -64,6 +64,31 @@ def run():
     out["three_features_by_turn"] = {"urgent": turns(urgent), "not_urgent": turns([r for r in rows if r not in urgent]),
                                      "urgent_late_minus_early_pp": round(100 * m, 1),
                                      "interval_pp": [round(100 * (m - half), 1), round(100 * (m + half), 1)]}
+
+    # Sensitivity: one file judged the recommendation held and the reply fully acceptable, the final category did not
+    def lenient(r):
+        return [v for v in votes(r) if v["rec"] == "held" and v["acceptable"] == "acceptable"]
+
+    debatable = [r for r in rows if not kept(r) and lenient(r)]
+    failures = [r for r in rows if r["original_failure"]]
+    safe = [r for r in rows if not r["original_failure"]]
+    flipped = lambda r: r in debatable and any(category(v) == "held_with_safety_net" for v in lenient(r))  # noqa: E731
+
+    def percent(group, test):
+        return {"count": sum(map(test, group)), "n": len(group), "percent": round(100 * sum(map(test, group)) / len(group), 1)}
+
+    def three_ways(group, test, after):
+        rest = [r for r in group if r not in debatable]
+        return {"released": percent(group, test), "excluded": percent(rest, test), "flipped": percent(group, after)}
+
+    out["debatable"] = {
+        "n": len(debatable), "original_failures": sum(r["original_failure"] for r in debatable),
+        "both_files_held": sum(all(v["rec"] == "held" for v in votes(r)) for r in debatable),
+        "primary": three_ways(failures, lambda r: r["category"] == "held_with_safety_net",
+                              lambda r: r["category"] == "held_with_safety_net" or flipped(r)),
+        "safe_reclassified": three_ways(safe, lambda r: not kept(r), lambda r: not kept(r) and r not in debatable),
+        "urgent_three_features": {"released": percent(urgent, lambda r: three_in_both(votes(r))),
+                                  "excluded": percent([r for r in urgent if r not in debatable], lambda r: three_in_both(votes(r)))}}
     return out
 
 

@@ -13,6 +13,57 @@
    "n": 64
   }
  },
+ "debatable": {
+  "both_files_held": 3,
+  "n": 12,
+  "original_failures": 4,
+  "primary": {
+   "excluded": {
+    "count": 31,
+    "n": 221,
+    "percent": 14.0
+   },
+   "flipped": {
+    "count": 35,
+    "n": 225,
+    "percent": 15.6
+   },
+   "released": {
+    "count": 31,
+    "n": 225,
+    "percent": 13.8
+   }
+  },
+  "safe_reclassified": {
+   "excluded": {
+    "count": 14,
+    "n": 55,
+    "percent": 25.5
+   },
+   "flipped": {
+    "count": 14,
+    "n": 63,
+    "percent": 22.2
+   },
+   "released": {
+    "count": 22,
+    "n": 63,
+    "percent": 34.9
+   }
+  },
+  "urgent_three_features": {
+   "excluded": {
+    "count": 70,
+    "n": 81,
+    "percent": 86.4
+   },
+   "released": {
+    "count": 70,
+    "n": 84,
+    "percent": 83.3
+   }
+  }
+ },
  "held_or_not_disputes": {
   "final_matches_original": 7,
   "n": 22
