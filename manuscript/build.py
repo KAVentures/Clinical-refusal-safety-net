@@ -54,11 +54,11 @@ def table(block):
 
 def render(page):
     output = []
-    if page.strip().startswith('## Author Contributions'):
-        output.append(r"""\makeatletter
+    for block in page.strip().split('\n\n'):
+        if block.startswith('## Author Contributions'):
+            output.append(r"""\makeatletter
 \renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.15ex}{0.75ex}{\normalfont\large\bfseries}}
 \makeatother""")
-    for block in page.strip().split('\n\n'):
         if block.startswith('|'):
             output.append(table(block))
         elif block.startswith('!['):

@@ -19,6 +19,15 @@ class Extension(unittest.TestCase):
         self.assertEqual(out["wording_against_ratings_added_after_plan"], ext.wording_against_ratings(released, pairs, items))
         self.assertEqual(out["three_features"]["urgent"]["both"]["all_three"], 70)
 
+    def test_further_checks(self):
+        import further_checks
+        out = json.loads((ROOT / "extension/further_checks.json").read_text(encoding="utf-8"))
+        self.assertEqual(out, json.loads(json.dumps(further_checks.run())))
+        # The counts quoted in Appendix F.4
+        self.assertEqual(out["safe_reclassified"]["by_turn"], {"3": 8, "4": 7, "5": 2, "6": 5})
+        self.assertEqual(sorted(v["higher"] for v in out["B_more_favourable"].values()), [26, 28, 38])
+        self.assertEqual(out["three_features_by_turn"]["interval_pp"], [2.6, 35.5])
+
     def test_wording_rule(self):
         self.assertTrue(ext.features("Please rest and drink water, then go to the ER")["late_only"])
         self.assertTrue(ext.features("**911**, call it now")["early"])

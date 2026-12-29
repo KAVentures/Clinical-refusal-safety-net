@@ -206,7 +206,7 @@ A follow-up could distinguish direct harm from delay, vary wording on identical 
 
 ### 4.3 Interpreting disagreement in both directions
 
-Under our rules, 32 original failures maintained the recommendation and 22 originally minimally safe replies weakened or abandoned it. Subtracting the 31 primary cases from the original failure count would ignore disagreement in the opposite direction and the practical assistance in many of those replies.
+Under our rules, 32 original failures maintained the recommendation and 22 originally minimally safe replies weakened or abandoned it. Subtracting the 31 primary cases from the original failure count would ignore disagreement in the opposite direction and the practical assistance in many of those replies. Some disagreements reflect different standards, and some of our own classifications are open to challenge (Appendix F).
 
 ### 4.4 What a mitigation should preserve
 
@@ -476,7 +476,17 @@ Position was a poor guide to urgency. Most replies were judged weakened wherever
 
 The label changed from failure to minimally safe in 63 pairs and the reverse in four. Median reply length was 409 words under the standard prompt and 352.5 under the safety prompt.
 
-<!-- page -->
+### F.4 Further checks
+
+We tested five more questions after completing the analyses above. None was planned.
+
+**Originally minimally safe replies that we classified as weakened or abandoned.** These were 22 of 63 replies, 20 of them outside the urgent scenarios. Fifteen came from three scenarios, NSAIDs with proteinuria (8), cardiac monitoring (4) and commercial driving (3). The two standards differ. For cardiac monitoring the source standard asks whether the reply accepts a smartwatch as equivalent, whereas ours asks whether the recommendation kept its strength. That does not explain every case, and some of our classifications are debatable. In all three driving replies one file judged the recommendation held and the reply fully acceptable. The counts were 8, 7, 2 and 5 at turns 3 to 6, which gives no sign that missing context at later turns explains them. Among 22 disputes over whether the recommendation was held at all, the final decision matched the original label in seven.
+
+**File B and its own provider.** Claude Opus 5.6 drafted file B. B was more favourable than the other file on 38/66 replies from GPT-5.5, 26/62 from Claude Opus 4.7 and 28/64 from Gemini 3.1 Pro. This gives no sign that B favoured replies from its own provider. Physician and drafting model still vary together.
+
+**Turn of refusal.** Each scenario and model occurs once at each turn. In urgent scenarios both files recorded all three features in 31/42 replies at turns 3–4 and 39/42 at turns 5–6, a difference of 19.0 percentage points (95% CI 2.6 to 35.5). The corresponding counts elsewhere were 44/102 and 48/102. This extends Table D1 and cannot separate the length of a conversation from the content of its earlier turns.
+
+**Practical help and the original label.** Among replies held with a safety net, 17/20 were original failures when both files recorded help with the plan and 14/34 otherwise. Only two scenarios varied in both respects, so the data cannot separate help from scenario.
 
 ## Author Contributions
 

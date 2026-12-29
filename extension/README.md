@@ -23,6 +23,15 @@ These are named in the output or listed here so that they are not mistaken for p
 - `wording_against_ratings_added_after_plan`: position of the first emergency term against the reviewed ratings.
 - Reading the first emergency term in context in the 84 original urgent refusal replies. This showed conditional and acknowledging uses at early positions. It was an informal check by an AI assistant and produced no counts.
 
+## Further checks
+
+[further_checks.py](further_checks.py) answers five questions raised after everything above was finished. They are reported in Appendix F.4, including the ones that gave no clear answer. No download is needed.
+
+```sh
+python extension/further_checks.py > check.json
+diff extension/further_checks.json check.json
+```
+
 ## Reading the results
 
 The word position measure was the most novel idea and the weakest result. Its direction recurred, its intervals were wide, and it did not separate replies judged weakened from the rest. The three-feature count and the prompt comparison are more informative. All further sources use the same patient scripts, so agreement between them is not independent clinical replication.
