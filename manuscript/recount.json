@@ -147,8 +147,8 @@
   "label_source": "release/results.json (original labels reused, no new source join)",
   "primary_recount": {
     "ci95": [
-      0.04780007514953767,
-      0.2277554804060179
+      0.04780007515,
+      0.227755480406
     ],
     "denominator": 225,
     "numerator": 31,

@@ -37,7 +37,7 @@ X=_ai_drafted_physician_checked.csv
 python src/analyze.py unblind $R/A$X $R/B$X $R/C$X --second $R/A2$X $R/B2$X $R/C2$X \
     --pack release/pack --agreement release/first-round-agreement.json \
     --lock release/lock.json --source SOURCE.zip --out results-check.json
-python -c 'import json; assert json.load(open("results-check.json")) == json.load(open("release/results.json"))'
+PYTHONPATH=src python -c 'import json, manuscript; manuscript.compare(json.load(open("results-check.json")), manuscript.read("results.json"))'
 ```
 
 ## Attribution

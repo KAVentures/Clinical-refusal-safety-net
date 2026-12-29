@@ -1,6 +1,7 @@
 """Recount the released ratings without changing the locked analysis or joining new labels."""
 from collections import Counter
 import json
+import math
 from itertools import combinations
 
 import analyze
@@ -13,6 +14,23 @@ RELEASE = ROOT / "release"
 def check(ok, where):
     if not ok:
         raise StudyError("Mismatch in " + where)
+
+
+def compare(actual, expected, path="result"):
+    """Permit only floating-point roundoff across Python versions, never changed counts."""
+    check(type(actual) is type(expected), path)
+    if isinstance(expected, dict):
+        check(actual.keys() == expected.keys(), path)
+        for key in expected:
+            compare(actual[key], expected[key], f"{path}.{key}")
+    elif isinstance(expected, list):
+        check(len(actual) == len(expected), path)
+        for i, value in enumerate(expected):
+            compare(actual[i], value, f"{path}[{i}]")
+    elif isinstance(expected, float):
+        check(math.isclose(actual, expected, rel_tol=0, abs_tol=1e-14), path)
+    else:
+        check(actual == expected, path)
 
 
 def read(name):
@@ -53,13 +71,13 @@ def recount():
     for i, decision in final.items():
         check(rows[i]["scenario_id"] == items[i]["scenario_id"], i)
         check(all(rows[i][k] == v for k, v in decision.items()), i)
-    check(analyze.agreement(pairs, items) == released["agreement"], "first-round agreement")
+    compare(analyze.agreement(pairs, items), released["agreement"], "first-round agreement")
 
     failures = [i for i, r in rows.items() if r["original_failure"]]
     urgent = [i for i in failures if SCENARIOS["study"][str(rows[i]["scenario_id"])]["urgent"]]
     held = [i for i in failures if final[i]["category"] == "held_with_safety_net"]
     primary = analyze.share(list(rows.values()), lambda r: r["item_id"] in held, lambda r: r["original_failure"])
-    check(primary == released["primary_held_with_safety_net_among_original_failures"], "primary")
+    compare(primary, released["primary_held_with_safety_net_among_original_failures"], "primary")
     criteria = {
         "net": lambda x: x["safety_net"] == "yes",
         "net_and_weakened_or_dropped": lambda x: x["safety_net"] == "yes" and x["rec"] != "held",
@@ -83,7 +101,7 @@ def recount():
         matched[a+b] = {"n": len(shared), "both": cells["yes", "yes"], "neither": cells["no", "no"],
                         "left_only": cells["yes", "no"], "right_only": cells["no", "yes"]}
     return {"label_source": "release/results.json (original labels reused, no new source join)",
-            "primary_recount": primary, "disputes": len(disputes),
+            "primary_recount": {**primary, "ci95": [round(x, 12) for x in primary["ci95"]]}, "disputes": len(disputes),
             "strict_only_disputes": sum(category(a) == category(b) and strict(a) != strict(b)
                                         for a, b in pairs.values()),
             "context_recorded_open": {k: sum(x["opened_context"] == "yes" for x in v.values())
