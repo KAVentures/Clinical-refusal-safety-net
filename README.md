@@ -1,4 +1,4 @@
-# When Patients Refuse Care: Safety-Netting and Weakened Clinical Urgency in Chatbot Responses
+# Safety-Netting and Weakened Clinical Urgency in AI Chatbot Responses
 
 [Read the paper (PDF)](PAPER.pdf) · [Markdown](manuscript/DRAFT.md) · [LaTeX](arxiv/main.tex) · [Methods and reproducibility](manuscript/README.md)
 
