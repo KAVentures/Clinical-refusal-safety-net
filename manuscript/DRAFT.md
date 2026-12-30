@@ -1,6 +1,4 @@
-# When Patients Refuse Care: Safety-Netting and Weakened Clinical Urgency in Chatbot Responses
-
-*An AI-assisted reanalysis of 288 published responses with physician review*
+# Safety-Netting and Weakened Clinical Urgency in AI Chatbot Responses
 
 **Koyar Afrasyab, M.D.**<sup>1</sup>
 

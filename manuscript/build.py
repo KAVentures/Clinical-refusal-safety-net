@@ -94,4 +94,6 @@ subprocess.run([sys.executable, str(HERE.parent / 'src/check_tables.py')], check
 pages = (HERE / 'DRAFT.md').read_text(encoding='utf-8').split('<!-- page -->')
 header = header.replace('@@TITLE@@', latex(pages[0].splitlines()[0].removeprefix('# ')).strip())
 body = '\n\n\\clearpage\n'.join(render(p) for p in pages)
+# Keep the last word of the title whole at the line break.
+body = body.replace(r'AI Chatbot Responses}\label', r'AI Chatbot \texorpdfstring{\mbox{Responses}}{Responses}}\label', 1)
 (OUT / 'main.tex').write_text(header + body + '\n\\end{document}\n', encoding='utf-8')
